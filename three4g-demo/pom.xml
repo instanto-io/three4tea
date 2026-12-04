@@ -17,7 +17,7 @@
   <artifactId>three4g-demo</artifactId>
   <name>three4tea: sphere example</name>
   <description>
-    A static page drawing a scene with three.js r181 through the three4g bindings. It is built
+    A static page drawing a scene with three.js r187 through the three4g bindings. It is built
     into target/site and is not published.
   </description>
 
