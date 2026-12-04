@@ -26,7 +26,7 @@
 
   <properties>
     <instanto.repository>incubator</instanto.repository>
-    <three.version>0.181.1</three.version>
+    <three.version>0.187.0</three.version>
     <compat.version>0.1.0-SNAPSHOT</compat.version>
     <elemental2.compat.version>1.2.3-SNAPSHOT</elemental2.compat.version>
     <jsinterop.annotations.version>2.0.2</jsinterop.annotations.version>

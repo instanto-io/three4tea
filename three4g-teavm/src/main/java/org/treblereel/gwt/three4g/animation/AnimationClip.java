@@ -6,7 +6,6 @@ import jsinterop.annotations.JsMethod;
 import jsinterop.annotations.JsType;
 import org.treblereel.gwt.three4g.core.MorphTarget;
 import org.treblereel.gwt.three4g.core.PropertyHolder;
-import org.treblereel.gwt.three4g.objects.Bone;
 
 /**
  * @author Dmitrii Tikhomirov Created by treblereel on 3/12/18.
@@ -24,10 +23,9 @@ public class AnimationClip extends PropertyHolder {
 
   /**
    * Note: Instead of instantiating an AnimationClip directly with the constructor, you can use one
-   * of its static methods to create AnimationClips: from JSON (parse), from morph target sequences
-   * (CreateFromMorphTargetSequence, CreateClipsFromMorphTargetSequences) or from animation
-   * hierarchies (parseAnimation) - if your model doesn't already hold AnimationClips in its
-   * geometry's animations array.
+   * of its static methods to create AnimationClips: from JSON (parse) or from morph target
+   * sequences (CreateFromMorphTargetSequence, CreateClipsFromMorphTargetSequences), if your model
+   * doesn't already hold AnimationClips in its geometry's animations array.
    *
    * @param name - a name for this clip.
    * @param duration - the duration of this clip (in seconds). If a negative value is passed, the
@@ -104,15 +102,6 @@ public class AnimationClip extends PropertyHolder {
    * @return AnimationClip
    */
   public static native AnimationClip parse(Object json);
-
-  /**
-   * Parses the animation.hierarchy format and returns an AnimationClip.
-   *
-   * @param json as String value
-   * @param bones array of bones
-   * @return AnimationClip
-   */
-  public static native AnimationClip parseAnimation(Object json, Bone[] bones);
 
   /**
    * Takes an AnimationClip and returns a JSON object.
