@@ -79,7 +79,9 @@ public final class SpheresDemo {
         new LineSegments(
             new EdgesGeometry(new BoxGeometry(2, 2, 2)), new LineBasicMaterial(edges)));
     GridHelper grid = new GridHelper(2, 10, 0x314155, 0x213140);
-    grid.position.y = -1;
+    // The grid's outer lines are coplanar with the box's bottom edges; drop it a hair to stop
+    // them z-fighting as the camera auto-rotates.
+    grid.position.y = -1.01f;
     scene.add(grid);
 
     MeshStandardMaterialParameters sphere = new MeshStandardMaterialParameters();
