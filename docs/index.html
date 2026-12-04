@@ -11,6 +11,9 @@
   <style>
     html, body { margin: 0; height: 100%; background: #101820; color: #d7e3ef; font: 14px system-ui, sans-serif; }
     #status { position: absolute; top: 12px; left: 16px; }
+    #demos { position: absolute; top: 12px; right: 16px; display: flex; gap: 14px; }
+    #demos a { color: #8fd0a8; text-decoration: none; }
+    #demos a:hover { text-decoration: underline; }
     #view { position: absolute; inset: 0; }
   </style>
   <script src="demo.js"></script>
@@ -18,5 +21,6 @@
 <body onload="main()">
   <div id="view"></div>
   <div id="status" data-state="loading">Loading three.js...</div>
+  <nav id="demos"><a href="logos/">Logo demo</a><a href="teapot/">Teapot demo →</a></nav>
 </body>
 </html>

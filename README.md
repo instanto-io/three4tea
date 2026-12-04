@@ -69,7 +69,9 @@ See [`three4g-demo`](three4g-demo) for the complete sphere example, and
 demo.
 
 The static builds live in [`docs/`](docs) and are ready for GitHub Pages:
-`https://instanto-io.github.io/three4tea/` (sphere demo) and
+`https://instanto-io.github.io/three4tea/` (sphere demo),
+`https://instanto-io.github.io/three4tea/logos/` (brand logo demo),
+`https://instanto-io.github.io/three4tea/teapot/` (Utah teapot) and
 `https://instanto-io.github.io/projections/` (projection demo).
 
 ## Modules
@@ -78,6 +80,8 @@ The static builds live in [`docs/`](docs) and are ready for GitHub Pages:
 |---|---|
 | [`three4g-teavm`](three4g-teavm) | The bindings; published as `io.instanto:three4g-teavm`. |
 | [`three4g-demo`](three4g-demo) | A TeaVM-compiled sphere scene used as the browser smoke test. |
+| [`three4g-logos`](three4g-logos) | Instanto, Sarto and Verrai marks as textured planes at `/logos/`. See [its README](three4g-logos/README.md). |
+| [`three4g-teapot`](three4g-teapot) | The Utah teapot addon geometry at `/teapot/`. See [its README](three4g-teapot/README.md). |
 
 ## Documentation
 
