@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Copyright 2026 Carl Stainton
+    SPDX-License-Identifier: Apache-2.0
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>io.instanto</groupId>
+    <artifactId>three4g-teavm-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>three4g-teavm</artifactId>
+  <name>three4g for TeaVM</name>
+  <description>
+    three.js bindings for TeaVM. The sources are three4g's JsInterop declarations, adapted to
+    TeaVM JSO at build time by teavm-compat. The three.js runtime comes from its WebJar.
+  </description>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.webjars.npm</groupId>
+      <artifactId>three</artifactId>
+      <version>${three.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.instanto</groupId>
+      <artifactId>elemental2-compat</artifactId>
+      <version>${elemental2.compat.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.instanto</groupId>
+      <artifactId>gwt-user-compat</artifactId>
+      <version>${compat.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.instanto</groupId>
+      <artifactId>jsinterop-base-compat</artifactId>
+      <version>${compat.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.google.jsinterop</groupId>
+      <artifactId>jsinterop-annotations</artifactId>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <sourceDirectory>${project.build.directory}/teavm-sources</sourceDirectory>
+    <resources>
+      <resource>
+        <directory>${project.basedir}</directory>
+        <targetPath>META-INF</targetPath>
+        <includes>
+          <include>LICENSE</include>
+          <include>NOTICE</include>
+        </includes>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>io.instanto</groupId>
+        <artifactId>gwt-resources-compat-maven-plugin</artifactId>
+        <version>${compat.version}</version>
+        <executions>
+          <execution>
+            <id>adapt-three4g</id>
+            <goals>
+              <goal>adapt-sources</goal>
+            </goals>
+            <configuration>
+              <sourceRoot>${project.basedir}/src/main/java</sourceRoot>
+              <outputRoot>${project.build.directory}/teavm-sources</outputRoot>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
