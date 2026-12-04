@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!--
+    Copyright 2026 Carl Stainton
+    SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>three4g for TeaVM</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #101820; color: #d7e3ef; font: 14px system-ui, sans-serif; }
+    #status { position: absolute; top: 12px; left: 16px; }
+    #view { position: absolute; inset: 0; }
+  </style>
+  <script src="demo.js"></script>
+</head>
+<body onload="main()">
+  <div id="view"></div>
+  <div id="status" data-state="loading">Loading three.js...</div>
+</body>
+</html>
