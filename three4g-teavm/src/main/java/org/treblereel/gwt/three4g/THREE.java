@@ -11,11 +11,11 @@ import org.treblereel.gwt.three4g.core.Mouse;
 import org.treblereel.gwt.three4g.core.Touch;
 
 /**
- * The constants three.js exports from its r181 module.
+ * The constants three.js exports from its r187 module.
  *
  * <p>These are declared as static fields on the global {@code THREE} object, which {@link
  * ThreeResources} populates from the module's exports. Numeric constants use the primitive type
- * TeaVM passes to JavaScript; string constants such as the colour spaces keep the values r181
+ * TeaVM passes to JavaScript; string constants such as the colour spaces keep the values r187
  * expects.
  *
  * @author Dmitrii Tikhomirov Created by treblereel on 3/5/18.
@@ -50,7 +50,6 @@ public class THREE {
   public static int ConstantColorFactor;
   public static int CubeReflectionMapping;
   public static int CubeRefractionMapping;
-  public static int CubeUVReflectionMapping;
   public static int CullFaceBack;
   public static int CullFaceFront;
   public static int CullFaceFrontBack;
@@ -126,8 +125,11 @@ public class THREE {
   public static int NeverStencilFunc;
   public static int NoBlending;
   public static String NoColorSpace;
+  public static int NoNormalPacking;
   public static int NormalAnimationBlendMode;
   public static int NormalBlending;
+  public static int NormalGAPacking;
+  public static int NormalRGPacking;
   public static int NotEqualCompare;
   public static int NotEqualDepth;
   public static int NotEqualStencilFunc;
@@ -142,6 +144,7 @@ public class THREE {
   public static int OneMinusSrcColorFactor;
   public static int PCFShadowMap;
   public static int PCFSoftShadowMap;
+  public static int R11_EAC_Format;
   public static int RED_GREEN_RGTC2_Format;
   public static int RED_RGTC1_Format;
   public static int RedFormat;
@@ -151,11 +154,13 @@ public class THREE {
   public static int ReplaceStencilOp;
   public static int ReverseSubtractEquation;
 
-  /** The three.js revision, a string such as "181". */
+  /** The three.js revision, a string such as "187". */
   public static String REVISION;
 
   public static int RGB_BPTC_SIGNED_Format;
   public static int RGB_BPTC_UNSIGNED_Format;
+  public static int SIGNED_R11_EAC_Format;
+  public static int SIGNED_RG11_EAC_Format;
   public static int RGB_ETC1_Format;
   public static int RGB_ETC2_Format;
   public static int RGB_PVRTC_2BPPV1_Format;
@@ -181,6 +186,7 @@ public class THREE {
   public static int RGBA_PVRTC_4BPPV1_Format;
   public static int RGBA_S3TC_DXT1_Format;
   public static int RGBA_S3TC_DXT3_Format;
+  public static int RG11_EAC_Format;
   public static int RGBA_S3TC_DXT5_Format;
   public static int RGBADepthPacking;
   public static int RGBAFormat;

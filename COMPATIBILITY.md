@@ -2,10 +2,10 @@
 
 ## three.js
 
-- **Target:** r181, npm `three@0.181.1` (late 2025).
-- **Renderer:** WebGL 2. r181 removed the WebGL 1 compatibility path, so the browser must expose
+- **Target:** r187, npm `three@0.187.0` (late 2026).
+- **Renderer:** WebGL 2. r187 removed the WebGL 1 compatibility path, so the browser must expose
   WebGL 2. WebGPU renderer and node materials are not bound.
-- **Coverage:** 207 of the 219 core exports. The library covers the core scene graph, cameras,
+- **Coverage:** The core scene graph, cameras,
   geometries, materials, textures, render targets, lights, renderers, animation and the OrbitControls
   addon. The missing surface is listed below.
 - **Not bound yet:** `BatchedMesh`, `GLTFLoader` and most `examples/jsm` addons,
@@ -43,4 +43,4 @@ three4tea is **TeaVM-only**. It is not a drop-in GWT artifact.
 
 The port keeps three4g's package names, class names and Apache-2.0 licence on purpose. That is a
 source-compatibility promise, not a claim that every inherited member has been exercised. See the
-main project notes for the r181 API audit and the list of intentional removals.
+main project notes for the r187 API audit and the list of intentional removals.

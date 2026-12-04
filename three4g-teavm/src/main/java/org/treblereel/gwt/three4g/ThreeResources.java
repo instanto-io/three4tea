@@ -18,16 +18,16 @@ import org.teavm.jso.JSBody;
 /**
  * Loads three.js and exposes it as the global {@code THREE} the bindings address.
  *
- * <p>three.js r181 is published only as ES modules, so it is imported rather than added as a
+ * <p>three.js r187 is published only as ES modules, so it is imported rather than added as a
  * script, and its exports are copied onto one global {@code THREE} object. Addons, such as {@code
  * examples/jsm/controls/OrbitControls.js}, import three.js by the name {@code three}; an import map
  * written before anything is imported resolves that name to the same module, and each addon's
  * exports join the same object. Paths are relative to the three.js directory, by default the
- * WebJar's {@code webjars/three/0.181.1/} beside the page.
+ * WebJar's {@code webjars/three/0.187.0/} beside the page.
  */
 public final class ThreeResources {
 
-  public static final String DEFAULT_BASE_URL = "webjars/three/0.181.1/";
+  public static final String DEFAULT_BASE_URL = "webjars/three/0.187.0/";
 
   private static final String MODULE = "build/three.module.js";
 

@@ -33,7 +33,7 @@ import org.treblereel.gwt.three4g.renderers.WebGLRenderer;
 import org.treblereel.gwt.three4g.scenes.Scene;
 
 /**
- * A periodic box of lit spheres with a cloud of points, drawn with three.js r181 through the
+ * A periodic box of lit spheres with a cloud of points, drawn with three.js r187 through the
  * three4g bindings: geometry, materials, lights, helpers, a buffer geometry built from Java arrays,
  * the renderer's animation loop, and the OrbitControls addon: drag to turn the box, scroll to zoom.
  */
@@ -79,7 +79,9 @@ public final class SpheresDemo {
         new LineSegments(
             new EdgesGeometry(new BoxGeometry(2, 2, 2)), new LineBasicMaterial(edges)));
     GridHelper grid = new GridHelper(2, 10, 0x314155, 0x213140);
-    grid.position.y = -1;
+    // The grid's outer lines are coplanar with the box's bottom edges; drop it a hair to stop
+    // them z-fighting as the camera auto-rotates.
+    grid.position.y = -1.01f;
     scene.add(grid);
 
     MeshStandardMaterialParameters sphere = new MeshStandardMaterialParameters();

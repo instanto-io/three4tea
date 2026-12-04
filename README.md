@@ -1,6 +1,6 @@
 # three4tea
 
-**three.js r181 bindings for TeaVM.**
+**three.js r187 bindings for TeaVM.**
 
 three4tea lets Java code compiled with [TeaVM](https://teavm.org/) drive
 [three.js](https://threejs.org/) in the browser. It is the TeaVM continuation of
@@ -9,12 +9,12 @@ for three.js r108 in GWT. The packages and class names stay
 `org.treblereel.gwt.three4g`, so existing three4g-shaped application code carries over.
 
 > **Status: private incubator.** The API may change and the artifact is not on Maven Central yet.
-> **Target:** three.js **r181** (npm `three@0.181.1`, late 2025). The [r187 update](MIGRATION.md) is
+> **Target:** three.js **r187** (npm `three@0.187.0`, late 2026). The [r187 update](MIGRATION.md) is
 > the next milestone.
 
 ## Why
 
-- **A modern three.js baseline.** r181 is a 2025 release: BufferGeometry only, ES-module addons,
+- **A modern three.js baseline.** r187 is a 2026 release: BufferGeometry only, ES-module addons,
   modern colour management, the r170 Controls API and WebGL 2 only. Upstream three4g stopped at
   r108 (2019).
 - **TeaVM, not GWT.** The sources are still JsInterop declarations, but the build adapts them to
@@ -22,7 +22,7 @@ for three.js r108 in GWT. The packages and class names stay
   in TeaVM's JavaScript backend without GWT's compiler or module system.
 - **Source-shaped like three4g.** Kept packages and class names make the migration from three4g
   mostly mechanical for the parts that are bound.
-- **A real API surface.** 207 of the 219 core three.js exports are bound and audited against r181;
+- **A real API surface.** The core scene graph, renderers, materials, textures, animation and OrbitControls are bound and audited against r187;
   the gaps are listed in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ## Quick start
@@ -37,7 +37,7 @@ The artifact is not published yet. Install it locally with [BUILDING.md](BUILDIN
 </dependency>
 ```
 
-Load three.js once, then create the scene. `ThreeResources` imports the r181 ES modules from the
+Load three.js once, then create the scene. `ThreeResources` imports the r187 ES modules from the
 WebJar, puts their exports on a global `THREE` and resolves addon modules such as `OrbitControls`:
 
 ```java
@@ -68,6 +68,10 @@ See [`three4g-demo`](three4g-demo) for the complete sphere example, and
 [`instanto-io/projections`](https://github.com/instanto-io/projections) for a larger Sarto-backed
 demo.
 
+The static builds live in [`docs/`](docs) and are ready for GitHub Pages:
+`https://instanto-io.github.io/three4tea/` (sphere demo) and
+`https://instanto-io.github.io/projections/` (projection demo).
+
 ## Modules
 
 | Module | Purpose |
@@ -79,9 +83,9 @@ demo.
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — how the JsInterop sources become TeaVM JSO, and how the
   runtime loads three.js.
-- [COMPATIBILITY.md](COMPATIBILITY.md) — r181 coverage, TeaVM/GWT compatibility, limitations.
+- [COMPATIBILITY.md](COMPATIBILITY.md) — r187 coverage, TeaVM/GWT compatibility, limitations.
 - [BUILDING.md](BUILDING.md) — prerequisites, local build, demo, release checklist.
-- [MIGRATION.md](MIGRATION.md) — r181 → r187 plan and breaking-change checklist.
+- [MIGRATION.md](MIGRATION.md) — r187 → r187 plan and breaking-change checklist.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — audit, tests, formatting and PR expectations.
 
 ## Credits and lineage
@@ -97,7 +101,7 @@ adapter rewrites JsInterop declarations into TeaVM JSO classes, and its GWT API 
 layers let three4g-shaped code compile under TeaVM. [Tealeaf](https://github.com/instanto-io/tealeaf)
 is the earlier Instanto project that established the same adapter approach for Leaflet.
 
-three.js is by the three.js authors and is MIT-licensed. The r181 runtime is consumed from the
+three.js is by the three.js authors and is MIT-licensed. The r187 runtime is consumed from the
 `org.webjars.npm:three` WebJar. See [NOTICE](NOTICE) for the formal attribution.
 
 ## Licence
