@@ -49,6 +49,7 @@
   <modules>
     <module>three4g-teavm</module>
     <module>three4g-demo</module>
+    <module>three4g-logos</module>
   </modules>
 
   <build>
