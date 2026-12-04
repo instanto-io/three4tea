@@ -1,7 +1,7 @@
 # Architecture
 
 three4tea is a thin Java API over the real three.js runtime. There is no Java reimplementation of
-the renderer: Java objects are JavaScript objects, and TeaVM emits the calls that drive r181.
+the renderer: Java objects are JavaScript objects, and TeaVM emits the calls that drive r187.
 
 ## The source-adapter approach
 
@@ -29,7 +29,7 @@ of GWT-shaped APIs, not GWT itself.
 
 `ThreeResources` handles the browser side:
 
-1. It locates the three.js WebJar (`org.webjars.npm:three:0.181.1`).
+1. It locates the three.js WebJar (`org.webjars.npm:three:0.187.0`).
 2. It imports `build/three.module.js` and its `build/three.core.js` dependency as ES modules.
 3. It copies the module exports onto a global `THREE` object, which the bindings address.
 4. Addon modules listed by the caller (for example `OrbitControls.MODULE`) are imported through an
@@ -42,10 +42,10 @@ Java API (three4g package names)
 teavm-compat source adapter
         │  JsInterop → TeaVM JSO
         ▼
-TeaVM JavaScript output ───► global THREE ───► three.js r181 ES modules
+TeaVM JavaScript output ───► global THREE ───► three.js r187 ES modules
 ```
 
-The constants in `THREE` are generated from the r181 module exports, so values such as colour
+The constants in `THREE` are generated from the r187 module exports, so values such as colour
 spaces, tone mapping, shadow-map types and texture formats match the runtime rather than r108.
 
 ## Repository map
@@ -62,6 +62,6 @@ spaces, tone mapping, shadow-map types and texture formats match the runtime rat
 
 A bound class is a Java type with the members the demo or a downstream project needs. The audit
 script reports declarations that no longer exist in the target three.js release; the remaining
-reports for r181 are checked exceptions documented in the main project notes (objects, internal
+reports for r187 are checked exceptions documented in the main project notes (objects, internal
 types and properties that the script cannot read statically). It is a maintenance tool, not a
 proof of behavioural coverage. Browser tests are the proof for the paths the demo exercises.

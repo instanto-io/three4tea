@@ -33,7 +33,7 @@ import org.treblereel.gwt.three4g.renderers.WebGLRenderer;
 import org.treblereel.gwt.three4g.scenes.Scene;
 
 /**
- * A periodic box of lit spheres with a cloud of points, drawn with three.js r181 through the
+ * A periodic box of lit spheres with a cloud of points, drawn with three.js r187 through the
  * three4g bindings: geometry, materials, lights, helpers, a buffer geometry built from Java arrays,
  * the renderer's animation loop, and the OrbitControls addon: drag to turn the box, scroll to zoom.
  */
