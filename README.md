@@ -9,8 +9,8 @@ for three.js r108 in GWT. The packages and class names stay
 `org.treblereel.gwt.three4g`, so existing three4g-shaped application code carries over.
 
 > **Status: incubating.** Public source; the API may change and the artifact is not on Maven Central yet.
-> **Target:** three.js **r187** (npm `three@0.187.0`, late 2026). The [r187 update](MIGRATION.md) is
-> the next milestone.
+> **Target:** three.js **r187** (npm `three@0.187.0`, late 2026). See the
+> [migration notes](MIGRATION.md) for the r181 → r187 baseline change.
 
 ## Why
 
@@ -18,8 +18,8 @@ for three.js r108 in GWT. The packages and class names stay
   modern colour management, the r170 Controls API and WebGL 2 only. Upstream three4g stopped at
   r108 (2019).
 - **TeaVM, not GWT.** The sources are still JsInterop declarations, but the build adapts them to
-  TeaVM JSO through [teavm-compat](https://github.com/instanto-io/teavm-compat). The result runs
-  in TeaVM's JavaScript backend without GWT's compiler or module system.
+  TeaVM JSO through [teavm-compat](https://github.com/instanto-io/teavm-compat). The result is a
+  TeaVM-only build of the same declarations.
 - **Source-shaped like three4g.** Kept packages and class names make the migration from three4g
   mostly mechanical for the parts that are bound.
 - **A real API surface.** The core scene graph, renderers, materials, textures, animation and OrbitControls are bound and audited against r187;
@@ -91,12 +91,12 @@ The static builds live in [`docs/`](docs) and are ready for GitHub Pages:
   runtime loads three.js.
 - [COMPATIBILITY.md](COMPATIBILITY.md) — r187 coverage, TeaVM/GWT compatibility, limitations.
 - [BUILDING.md](BUILDING.md) — prerequisites, local build, demo, release checklist.
-- [MIGRATION.md](MIGRATION.md) — r187 → r187 plan and breaking-change checklist.
+- [MIGRATION.md](MIGRATION.md) — r181 → r187 migration notes and breaking-change checklist.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — audit, tests, formatting and PR expectations.
 
 ## Credits and lineage
 
-three4tea would not exist without the original
+three4tea is built on the original
 [three4g](https://github.com/treblereel/three4g) by **Dmitrii Tikhomirov** and the treblereel
 project. Its JsInterop declarations, class layout, naming and Apache-2.0 licensing are the
 foundation of this port. The approach — declare the three.js surface in Java, then adapt those
