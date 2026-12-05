@@ -70,7 +70,8 @@ demo.
 
 The static builds live in [`docs/`](docs) and are ready for GitHub Pages:
 `https://instanto-io.github.io/three4tea/` (sphere demo),
-`https://instanto-io.github.io/three4tea/logos/` (brand logo demo),
+`https://instanto-io.github.io/three4tea/logos/` (planar marks),
+`https://instanto-io.github.io/three4tea/logos3d/` (extruded marks),
 `https://instanto-io.github.io/three4tea/teapot/` (Utah teapot) and
 `https://instanto-io.github.io/projections/` (projection demo).
 
@@ -82,6 +83,7 @@ The static builds live in [`docs/`](docs) and are ready for GitHub Pages:
 | [`three4g-demo`](three4g-demo) | A TeaVM-compiled sphere scene used as the browser smoke test. |
 | [`three4g-logos`](three4g-logos) | Instanto, Sarto and Verrai marks as textured planes at `/logos/`. See [its README](three4g-logos/README.md). |
 | [`three4g-teapot`](three4g-teapot) | The Utah teapot addon geometry at `/teapot/`. See [its README](three4g-teapot/README.md). |
+| [`three4g-logos3d`](three4g-logos3d) | The marks rebuilt as extruded 3D objects at `/logos3d/`. See [its README](three4g-logos3d/README.md). |
 
 ## Documentation
 
