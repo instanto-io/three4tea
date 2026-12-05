@@ -10,8 +10,9 @@
 - [teavm-compat](https://github.com/instanto-io/teavm-compat) installed locally:
   `mvn install` in that repository.
 
-The parent POMs and the compat snapshots are currently private. Publishing them is a prerequisite
-for a fully public, one-command build; until then, build against the internal snapshots.
+The parent POMs and `teavm-compat` are public, but their versions are still snapshots. A public
+release of those parents and compat artifacts is the prerequisite for a fully public,
+one-command build; until then, build against the snapshots.
 
 ## Build the library and example
 

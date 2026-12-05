@@ -8,7 +8,7 @@ three4tea lets Java code compiled with [TeaVM](https://teavm.org/) drive
 for three.js r108 in GWT. The packages and class names stay
 `org.treblereel.gwt.three4g`, so existing three4g-shaped application code carries over.
 
-> **Status: private incubator.** The API may change and the artifact is not on Maven Central yet.
+> **Status: incubating.** Public source; the API may change and the artifact is not on Maven Central yet.
 > **Target:** three.js **r187** (npm `three@0.187.0`, late 2026). The [r187 update](MIGRATION.md) is
 > the next milestone.
 
@@ -65,8 +65,8 @@ ThreeResources.whenReady(
 ```
 
 See [`three4g-demo`](three4g-demo) for the complete sphere example, and
-[`instanto-io/projections`](https://github.com/instanto-io/projections) for a larger Sarto-backed
-demo.
+A larger projection demo is published at
+<https://instanto-io.github.io/projections/>.
 
 The static builds live in [`docs/`](docs) and are ready for GitHub Pages:
 `https://instanto-io.github.io/three4tea/` (sphere demo),
