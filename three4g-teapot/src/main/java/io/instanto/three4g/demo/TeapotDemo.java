@@ -56,8 +56,8 @@ public final class TeapotDemo {
     scene.background = new Color(0x0b1118);
 
     PerspectiveCamera camera = new PerspectiveCamera(42, (float) (width / height), 0.1f, 100);
-    camera.position.set(3.8f, 2.5f, 5.6f);
-    camera.lookAt(0.0f, -0.2f, 0.0f);
+    camera.position.set(3.0f, 1.6f, 4.6f);
+    camera.lookAt(0.0f, -0.05f, 0.0f);
 
     WebGLRenderer renderer = new WebGLRenderer();
     renderer.setPixelRatio(DomGlobal.window.devicePixelRatio);
@@ -93,7 +93,7 @@ public final class TeapotDemo {
     pedestalSettings.metalness = 0.12f;
     Mesh pedestal =
         new Mesh(
-            new CylinderGeometry(1.9f, 2.05f, 0.14f, 64),
+            new CylinderGeometry(1.15f, 1.28f, 0.14f, 64),
             new MeshStandardMaterial(pedestalSettings));
     pedestal.position.y = -0.95f;
     scene.add(pedestal);
@@ -105,8 +105,8 @@ public final class TeapotDemo {
     MeshStandardMaterial teapotMaterial = new MeshStandardMaterial(teapotSettings);
     teapotMaterial.side = 2;
     Mesh teapot =
-        new Mesh(new TeapotGeometry(1.25f, 14, true, true, true, true, true), teapotMaterial);
-    teapot.position.y = -0.38f;
+        new Mesh(new TeapotGeometry(0.72f, 14, true, true, true, true, true), teapotMaterial);
+    teapot.position.y = -0.15f;
     scene.add(teapot);
 
     OrbitControls controls = new OrbitControls(camera, renderer.domElement);
@@ -114,7 +114,7 @@ public final class TeapotDemo {
     controls.enablePan = false;
     controls.minDistance = 3.0;
     controls.maxDistance = 9.0;
-    controls.target.set(0.0f, -0.2f, 0.0f);
+    controls.target.set(0.0f, -0.05f, 0.0f);
 
     double[] size = {width, height};
     renderer.setAnimationLoop(
