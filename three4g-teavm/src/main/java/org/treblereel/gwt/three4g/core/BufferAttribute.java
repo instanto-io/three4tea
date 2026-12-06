@@ -5,8 +5,8 @@
  */
 package org.treblereel.gwt.three4g.core;
 
+import elemental2.core.ArrayBufferView;
 import elemental2.core.JsArray;
-import elemental2.core.TypedArray;
 import jsinterop.annotations.JsConstructor;
 import jsinterop.annotations.JsType;
 import org.treblereel.gwt.three4g.math.Matrix3;
@@ -26,7 +26,7 @@ import org.treblereel.gwt.three4g.math.Matrix4;
 public class BufferAttribute<T extends BufferAttribute> {
 
   /** The array holding data stored in the buffer. */
-  public TypedArray array;
+  public ArrayBufferView array;
 
   /** The array's length divided by itemSize. */
   public int count;
@@ -72,12 +72,12 @@ public class BufferAttribute<T extends BufferAttribute> {
   /**
    * @see #BufferAttribute(float[], int)
    */
-  public BufferAttribute(TypedArray array, int itemSize) {}
+  public BufferAttribute(ArrayBufferView array, int itemSize) {}
 
   /**
    * @see #BufferAttribute(float[], int)
    */
-  public BufferAttribute(TypedArray array, int itemSize, boolean normalized) {}
+  public BufferAttribute(ArrayBufferView array, int itemSize, boolean normalized) {}
 
   /**
    * @see #BufferAttribute(float[], int)
@@ -115,7 +115,7 @@ public class BufferAttribute<T extends BufferAttribute> {
   public native T copyArray(JsArray array);
 
   /** Copies a typed array into {@link #array}. */
-  public native T copyArray(TypedArray array);
+  public native T copyArray(ArrayBufferView array);
 
   /** Copies a vector from {@code bufferAttribute[index2]} to {@code array[index1]}. */
   public native void copyAt(int index1, BufferAttribute bufferAttribute, int index2);
@@ -184,10 +184,10 @@ public class BufferAttribute<T extends BufferAttribute> {
   public native T setUsage(int usage);
 
   /** Sets the array contents. */
-  public native T set(TypedArray value);
+  public native T set(ArrayBufferView value);
 
   /** Sets the array contents starting at an offset. */
-  public native T set(TypedArray value, int offset);
+  public native T set(ArrayBufferView value, int offset);
 
   /** Sets the array contents. */
   public native T set(float[] array);
