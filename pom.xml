@@ -28,16 +28,25 @@
     <instanto.repository>incubator</instanto.repository>
     <three.version>0.187.0</three.version>
     <compat.version>0.1.0-SNAPSHOT</compat.version>
-    <elemental2.compat.version>1.2.3-SNAPSHOT</elemental2.compat.version>
     <jsinterop.annotations.version>2.0.2</jsinterop.annotations.version>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <teavm.optimization>SIMPLE</teavm.optimization>
     <google-java-format.version>1.35.0</google-java-format.version>
+    <teavm-compat.version>0.1.0-SNAPSHOT</teavm-compat.version>
+
   </properties>
 
   <dependencyManagement>
     <dependencies>
+      <dependency>
+        <groupId>io.instanto</groupId>
+        <artifactId>teavm-compat-bom</artifactId>
+        <version>${teavm-compat.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
       <dependency>
         <groupId>com.google.jsinterop</groupId>
         <artifactId>jsinterop-annotations</artifactId>
