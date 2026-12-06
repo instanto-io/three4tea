@@ -5,8 +5,8 @@
  */
 package org.treblereel.gwt.three4g.core.bufferattributes;
 
+import elemental2.core.ArrayBufferView;
 import elemental2.core.JsArray;
-import elemental2.core.TypedArray;
 import elemental2.core.Uint16Array;
 import jsinterop.annotations.JsConstructor;
 import jsinterop.annotations.JsType;
@@ -23,10 +23,10 @@ public class Float16BufferAttribute extends BufferAttribute<Float16BufferAttribu
   public Float16BufferAttribute(Uint16Array array, int itemSize) {}
 
   @JsConstructor
-  public Float16BufferAttribute(TypedArray array, int itemSize) {}
+  public Float16BufferAttribute(ArrayBufferView array, int itemSize) {}
 
   @JsConstructor
-  public Float16BufferAttribute(TypedArray array, int itemSize, boolean normalized) {}
+  public Float16BufferAttribute(ArrayBufferView array, int itemSize, boolean normalized) {}
 
   @JsConstructor
   public Float16BufferAttribute(JsArray array, int itemSize) {}

@@ -1,6 +1,6 @@
 package org.treblereel.gwt.three4g.core;
 
-import elemental2.core.TypedArray;
+import elemental2.core.ArrayBufferView;
 import jsinterop.annotations.JsType;
 
 /**
@@ -17,5 +17,5 @@ public class InstancedInterleavedBuffer extends InterleavedBuffer<InstancedInter
   /** Default is true. */
   public boolean isInstancedInterleavedBuffer;
 
-  public InstancedInterleavedBuffer(TypedArray array, int itemSize, int meshPerAttribute) {}
+  public InstancedInterleavedBuffer(ArrayBufferView array, int itemSize, int meshPerAttribute) {}
 }

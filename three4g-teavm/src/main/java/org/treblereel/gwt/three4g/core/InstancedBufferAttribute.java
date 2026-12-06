@@ -1,6 +1,6 @@
 package org.treblereel.gwt.three4g.core;
 
-import elemental2.core.TypedArray;
+import elemental2.core.ArrayBufferView;
 import jsinterop.annotations.JsType;
 
 /**
@@ -17,10 +17,10 @@ public class InstancedBufferAttribute extends BufferAttribute<InstancedBufferAtt
   /** Default is true. */
   public boolean isInstancedBufferAttribute;
 
-  public InstancedBufferAttribute(TypedArray array, int itemSize) {}
+  public InstancedBufferAttribute(ArrayBufferView array, int itemSize) {}
 
-  public InstancedBufferAttribute(TypedArray array, int itemSize, boolean normalized) {}
+  public InstancedBufferAttribute(ArrayBufferView array, int itemSize, boolean normalized) {}
 
   public InstancedBufferAttribute(
-      TypedArray array, int itemSize, boolean normalized, int meshPerAttribute) {}
+      ArrayBufferView array, int itemSize, boolean normalized, int meshPerAttribute) {}
 }

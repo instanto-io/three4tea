@@ -1,6 +1,6 @@
 package org.treblereel.gwt.three4g.core;
 
-import elemental2.core.TypedArray;
+import elemental2.core.ArrayBufferView;
 import jsinterop.annotations.JsConstructor;
 import jsinterop.annotations.JsType;
 
@@ -16,7 +16,7 @@ import jsinterop.annotations.JsType;
 public class InterleavedBuffer<T extends InterleavedBuffer> {
 
   /** A typed array with a shared buffer. Stores the geometry data. */
-  public TypedArray array;
+  public ArrayBufferView array;
 
   /** The number of typed-array elements per vertex. */
   public int stride;
@@ -55,7 +55,7 @@ public class InterleavedBuffer<T extends InterleavedBuffer> {
   InterleavedBuffer() {}
 
   @JsConstructor
-  public InterleavedBuffer(TypedArray array, int stride) {}
+  public InterleavedBuffer(ArrayBufferView array, int stride) {}
 
   /**
    * Sets {@link #usage}. Since three.js r112 this replaces setDynamic.
@@ -91,7 +91,7 @@ public class InterleavedBuffer<T extends InterleavedBuffer> {
    *     source array. Default is 0.
    * @return instance of InterleavedBuffer
    */
-  public native T set(TypedArray value, int offset);
+  public native T set(ArrayBufferView value, int offset);
 
   /**
    * Creates a clone of this InterleavedBuffer.

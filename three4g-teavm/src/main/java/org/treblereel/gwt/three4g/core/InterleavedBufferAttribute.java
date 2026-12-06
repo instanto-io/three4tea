@@ -1,6 +1,6 @@
 package org.treblereel.gwt.three4g.core;
 
-import elemental2.core.TypedArray;
+import elemental2.core.ArrayBufferView;
 import jsinterop.annotations.JsType;
 
 /**
@@ -13,7 +13,7 @@ public class InterleavedBufferAttribute extends BufferAttribute<InterleavedBuffe
   public InterleavedBuffer data;
 
   /** The value of data.array. */
-  public TypedArray array;
+  public ArrayBufferView array;
 
   /**
    * The value of data.count. If the buffer is storing a 3-component item (such as a position,

@@ -1,6 +1,6 @@
 package org.treblereel.gwt.three4g.textures;
 
-import elemental2.core.TypedArray;
+import elemental2.core.ArrayBufferView;
 import jsinterop.annotations.JsType;
 
 /**
@@ -18,5 +18,5 @@ public class DataTexture3D extends Texture {
    */
   public boolean isDataTexture3D;
 
-  public DataTexture3D(TypedArray data, float width, float height, float depth) {}
+  public DataTexture3D(ArrayBufferView data, float width, float height, float depth) {}
 }
