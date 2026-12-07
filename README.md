@@ -90,6 +90,8 @@ The static builds live in [`docs/`](docs) and are ready for GitHub Pages:
 - [ARCHITECTURE.md](ARCHITECTURE.md) — how the JsInterop sources become TeaVM JSO, and how the
   runtime loads three.js.
 - [COMPATIBILITY.md](COMPATIBILITY.md) — r187 coverage, TeaVM/GWT compatibility, limitations.
+- [UNITY.md](UNITY.md) — exporting Unity assets to GLB, the metadata manifest, and loading them
+  with the `GLTFLoader` binding.
 - [BUILDING.md](BUILDING.md) — prerequisites, local build, demo, release checklist.
 - [MIGRATION.md](MIGRATION.md) — r181 → r187 migration notes and breaking-change checklist.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — audit, tests, formatting and PR expectations.
