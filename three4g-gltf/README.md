@@ -8,7 +8,7 @@ the reference page for assets exported from Unity; the export contract is in
 
 ```sh
 mvn -o -pl three4g-gltf -am package
-python3 -m http.server 8262 --bind 127.0.0.1 --directory target/site
+java tools/Serve.java 8262 three4g-gltf/target/site
 ```
 
 Open <http://127.0.0.1:8262/gltf/>.
@@ -25,11 +25,14 @@ export. It contains:
 It exercises the same loader path a UnityGLTF asset uses: `loadAsync`, the `GLTF`
 result, `asset.generator`, materials, hierarchy and animation clips.
 
-Regenerate it with:
+Regenerate it with the same Java toolchain as the build:
 
 ```sh
-python3 three4g-gltf/tools/generate_fixture.py
+java three4g-gltf/tools/GenerateFixture.java
 ```
+
+Pass a path to write somewhere else. No Python or Node dependency is
+involved.
 
 Replace the fixture with a real Unity export when one is available; keep the
 manifest next to it as described in [UNITY.md](../UNITY.md).
