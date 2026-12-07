@@ -83,6 +83,7 @@ The static builds live in [`docs/`](docs) and are ready for GitHub Pages:
 | [`three4g-demo`](three4g-demo) | A TeaVM-compiled sphere scene used as the browser smoke test. |
 | [`three4g-logos`](three4g-logos) | The marks as textured planes at `/logos/`. See [its README](three4g-logos/README.md). |
 | [`three4g-teapot`](three4g-teapot) | The Utah teapot addon geometry at `/teapot/`. See [its README](three4g-teapot/README.md). |
+| [`three4g-gltf`](three4g-gltf) | A GLB asset loaded with the `GLTFLoader` addon at `/gltf/`. See [its README](three4g-gltf/README.md) and [UNITY.md](UNITY.md). |
 | [`three4g-logos3d`](three4g-logos3d) | The marks rebuilt as extruded 3D objects at `/logos3d/`. See [its README](three4g-logos3d/README.md). |
 
 ## Documentation
