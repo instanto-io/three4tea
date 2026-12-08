@@ -141,31 +141,130 @@ Each tile set should carry a manifest alongside the GLBs:
 
 ## Point-cloud track
 
-Use this only when the source is raw LAS/LAZ or when 1 m rasters are not enough.
+### The point cloud is available
+
+The EA National LIDAR Programme publishes the discrete returns, not only the
+derived rasters:
+
+- LAZ inside 5 km ZIP tiles, EPSG:27700, ODN.
+- About 1 point/m² or better, ±15 cm RMSE vertical.
+- Classified into ground and low/medium/high vegetation.
+- Open Government Licence, no account; download through the Defra survey portal
+  (`environment.data.gov.uk/survey`).
+- Phase 1 covers England with surveys from 2017–2023; repeat surveys continue.
+
+The Sutton Bridge pilot is covered. The same area selection used for the
+DTM/DSM can be used to find the point-cloud tile, but the portal limits large
+selections, so start with one or two 5 km tiles.
+
+### What it adds
+
+- Ground and vegetation classes let terrain and canopy be separated.
+- Intensity and return attributes improve shading and QA.
+- Canopy height and surface detail go beyond the 1 m rasters.
+- Multiple returns describe structure, not just a surface.
+
+It also adds volume and runtime work: a 5 km tile at 1 point/m² is about 25
+million points; a 1 km crop is about 1 million. Do not load either raw.
+
+### Pipeline
 
 ```text
-LAS/LAZ
-  └─ PDAL: filter returns/classes, classify ground, decimate, colour, normals
-       ├─ COPC / EPT / Potree octree → streaming point renderer
-       └─ PDAL/Open3D mesh → GLB → GLTFLoader
+LAZ
+  ├─ PDAL → ground points → DTM GeoTIFF → raster terrain mesh
+  ├─ PDAL → all points → DSM GeoTIFF → raster surface mesh
+  ├─ PDAL → decimated PLY → three4tea Points
+  └─ PDAL → COPC / EPT / Potree → streaming point renderer
 ```
 
-- `pdal writers.copc` produces a cloud-optimised point cloud that supports range
-  reads; PotreeConverter produces a Potree octree; Entwine produces EPT.
-- Runtime choices are Potree, 3D Tiles point tiles, or COPC readers. three.js
-  r187 has `PLYLoader`, `PCDLoader` and `XYZLoader`, but no LAS/LAZ loader.
-- three4tea does not bind those point loaders or a tiled point renderer yet.
-  Meshing offline and loading GLB is the lower-risk route for this project.
+#### Option A: points to rasters, then the raster pipeline
+
+This reuses the terrain mesher and is the lowest-risk use of the point cloud.
+
+```json
+{
+  "pipeline": [
+    "input.laz",
+    { "type": "filters.range", "limits": "Classification[2:2]" },
+    {
+      "type": "writers.gdal",
+      "filename": "dtm.tif",
+      "resolution": 1.0,
+      "output_type": "min"
+    }
+  ]
+}
+```
+
+For the surface model, omit the ground filter and use `output_type: "max"`.
+Then follow the raster-first track. This is also the best way to compare the
+point-cloud-derived terrain with the published DTM.
+
+#### Option B: decimated point cloud for a direct three4tea demo
+
+```json
+{
+  "pipeline": [
+    "input.laz",
+    { "type": "filters.voxeldownsize", "cell": 2.0 },
+    {
+      "type": "writers.ply",
+      "filename": "cloud.ply",
+      "storage_mode": "little endian",
+      "dims": "X,Y,Z,Red,Green,Blue"
+    }
+  ]
+}
+```
+
+A 2 m voxel keeps roughly one point per 4 m², about 250k points for a 1 km
+square. That is a practical browser budget. Use `X,Y,Z,Intensity` when the tile
+has no RGB.
+
+#### Option C: tiled streaming
+
+- `pdal writers.copc` produces a cloud-optimised point cloud with range reads.
+- PotreeConverter produces a Potree octree; Entwine produces EPT.
+- Runtime choices are Potree, 3D Tiles point tiles, or a COPC reader.
+
+three.js r187 has `PLYLoader`, `PCDLoader` and `XYZLoader`, but no LAS/LAZ
+loader. three4tea binds none of the point loaders yet; `Points` and
+`PointsMaterial` are bound. The streaming renderers are a much larger binding
+than a static PLY demo.
+
+### Budgets
+
+| Output | Points | Rough size | Use |
+|---|---|---|---|
+| 5 km raw | ~25 M | hundreds of MB LAZ | never in the browser |
+| 1 km raw | ~1 M | 10–30 MB LAZ | preprocessing |
+| 1 km, 1 m voxel PLY | ~1 M | ~15 MB | desktop demo |
+| 1 km, 2 m voxel PLY | ~250 k | ~4 MB | web demo |
+| 1 km ground mesh | 500 × 500 grid | ~0.5 M triangles | web terrain tile |
+
+### Classification caveats
+
+- EA classes are ground, low/medium/high vegetation. Do not assume a building
+  class is present.
+- The published DTM is manually edited after classification, so classified
+  ground points will not exactly match the DTM.
+- Water, no-data and mixed survey dates remain explicit unknowns.
+- Classification is a starting point for geometry, not a survey-grade obstacle
+  inventory.
 
 ## What not to do
 
 - Do not stream the full 5 km raster at 1 m to the browser.
-- Do not treat DSM height as a verified obstacle or clearance surface.
+- Do not load 25 million raw points into a browser scene.
+- Do not treat DSM height or classified vegetation as a verified obstacle or
+  clearance surface.
 - Do not convert ODN heights to ellipsoid heights without a geoid model.
 - Do not put absolute BNG coordinates into single-precision vertex positions.
 - Do not download the national 77.5 GiB raster pack for a demo.
 
-## Proposed first prototype
+## Proposed prototypes
+
+### Raster-first
 
 Using one 1 km pilot tile:
 
@@ -177,13 +276,27 @@ Using one 1 km pilot tile:
    elevation service.
 5. Measure tile bytes, triangles and load time.
 
-Open questions before that:
+### Point-cloud
+
+Using one 1 km crop of a 5 km LAZ tile:
+
+1. Run PDAL: ground points → DTM GeoTIFF, all points → DSM GeoTIFF, and a 2 m
+   voxel → PLY.
+2. Compare the PDAL-derived DTM with the published EA DTM.
+3. Bind `PLYLoader` and add a point-cloud demo using the existing `Points` and
+   `PointsMaterial` bindings.
+4. Measure point count, PLY bytes and frame time.
+5. Decide whether COPC/Potree/3D Tiles streaming is worth the larger binding.
+
+Open questions:
 
 - Is the pilot extent the right one, or is a different 1 km square more useful?
-- May a derived, low-resolution tile be published in the public three4tea demo
-  under OGL attribution?
-- What triangle budget and target device should the demo assume?
-- Is there raw LAS/LAZ anywhere, or only the EA DTM/DSM composites?
+- May a derived, low-resolution tile or point cloud be published in the public
+  three4tea demo under OGL attribution?
+- What triangle and point budgets, and which target device, should the demos
+  assume?
+- Do we start with a static PLY demo, or go straight to COPC/Potree streaming?
+- Which point-cloud year or survey phase should be the baseline?
 
 ## Licensing and accuracy
 
