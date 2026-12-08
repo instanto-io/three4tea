@@ -20,7 +20,7 @@ browser smoke test is expected; screenshots are welcome in the PR.
 ## API audit
 
 ```sh
-python3 tools/three-api-audit.py <path-to-three.js-sources>
+java tools/ThreeApiAudit.java <path-to-three.js-sources>
 ```
 
 Review every reported member. Remove declarations that no longer exist, add replacements, and
