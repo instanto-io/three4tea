@@ -28,13 +28,13 @@ import org.treblereel.gwt.three4g.scenes.Scene;
 import org.treblereel.gwt.three4g.textures.Texture;
 
 /**
- * The Instanto, Sarto and Verrai marks as textured three.js planes. This exercises texture loading,
- * transparent materials, plane geometry and the renderer loop through three4tea.
+ * The marks as textured three.js planes. This exercises texture loading, transparent materials,
+ * plane geometry and the renderer loop through three4tea.
  */
 public final class LogosDemo {
 
   private static final String BASE_URL = "../webjars/three/0.187.0/";
-  private static final String[] MARKS = {"instanto", "sarto", "verrai"};
+  private static final String[] MARKS = {"mark-1", "mark-2", "mark-3"};
 
   private LogosDemo() {}
 
@@ -92,7 +92,7 @@ public final class LogosDemo {
       outline.position.z = -0.01f;
       card.add(outline);
 
-      Texture texture = loader.load("assets/" + MARKS[i] + "-mark.png");
+      Texture texture = loader.load("assets/" + MARKS[i] + ".png");
       texture.colorSpace = "srgb";
       MeshBasicMaterialParameters logo = new MeshBasicMaterialParameters();
       logo.map = texture;

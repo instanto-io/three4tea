@@ -18,22 +18,13 @@
                text-transform: uppercase; }
     h1 { margin: 6px 0 4px; font-size: clamp(22px, 3.2vw, 38px); font-weight: 500;
          letter-spacing: -.02em; }
-    h1 span { color: #4f6d86; font-weight: 300; padding: 0 .18em; }
     header p { margin: 0; color: #8fa8bd; max-width: 34em; }
     #status { position: fixed; right: 24px; top: 24px; color: #8fd0a8; font-size: 12px; }
     #status[data-state="error"] { color: #ff8a8a; }
     #back { position: fixed; right: 24px; bottom: 22px; color: #8fd0a8; text-decoration: none; }
     #back:hover { text-decoration: underline; }
-    #legend { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
-              display: flex; gap: 26px; color: #9fb3c8; font-size: 13px; }
-    #legend span { display: flex; align-items: center; gap: 7px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .dot.instanto { background: #f5e47e; }
-    .dot.sarto { background: #58ccb4; }
-    .dot.verrai { background: #6cb4fb; }
     @media (max-width: 620px) {
       header p { display: none; }
-      #legend { gap: 14px; font-size: 12px; }
     }
   </style>
   <script src="logos.js"></script>
@@ -42,14 +33,9 @@
   <div id="view"></div>
   <header>
     <div class="eyebrow">three4tea</div>
-    <h1>Instanto<span>·</span>Sarto<span>·</span>Verrai</h1>
+    <h1>Marks</h1>
     <p>Brand marks as textured three.js planes, rendered through the TeaVM bindings.</p>
   </header>
-  <div id="legend">
-    <span><i class="dot instanto"></i>Instanto</span>
-    <span><i class="dot sarto"></i>Sarto</span>
-    <span><i class="dot verrai"></i>Verrai</span>
-  </div>
   <div id="status" data-state="loading">Loading three.js…</div>
   <a id="back" href="../">← Sphere demo</a>
 </body>

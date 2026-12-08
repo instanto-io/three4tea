@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mark 3">
+  <defs>
+    <linearGradient id="m3-bl-out" x1="8" y1="14" x2="30" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4a8ee4"/>
+      <stop offset="100%" stop-color="#3572c6"/>
+    </linearGradient>
+    <linearGradient id="m3-bl-in" x1="16" y1="8" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6cb4fb"/>
+      <stop offset="100%" stop-color="#4a8ee4"/>
+    </linearGradient>
+    <linearGradient id="m3-lm-in" x1="48" y1="8" x2="30" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5e47e"/>
+      <stop offset="100%" stop-color="#d6bc45"/>
+    </linearGradient>
+    <linearGradient id="m3-lm-out" x1="56" y1="18" x2="32" y2="57" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d6bc45"/>
+      <stop offset="100%" stop-color="#f5e47e"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M 16 8 L 8 19.8 L 14.4 22.8 L 9 25.6 L 28.5 51.8 L 19.2 26.2 Z" fill="url(#m3-bl-out)"/>
+    <path d="M 16 8 L 19.2 26.2 L 28.5 51.8 L 32 37.5 Z" fill="url(#m3-bl-in)"/>
+    <path d="M 27.6 46.2 L 32 37.5 L 33.4 40.5 L 28.8 51.2 Z" fill="#3572c6" opacity="0.65"/>
+    <path d="M 48 8 L 56 19.8 L 49.6 22.8 L 55 25.6 L 32 57 L 44.8 26.2 Z" fill="url(#m3-lm-out)"/>
+    <path d="M 48 8 L 44.8 26.2 L 32 57 L 26.8 48.2 L 32 37.5 Z" fill="url(#m3-lm-in)"/>
+  </g>
+</svg>
