@@ -56,7 +56,7 @@ spaces, tone mapping, shadow-map types and texture formats match the runtime rat
 | `three4g-teavm/src/main/resources` | Resources used by the library. |
 | `three4g-teavm/upstream.json` | Three4g source provenance and omissions. |
 | `three4g-demo` | TeaVM application that exercises the bindings in a browser. |
-| `tools/three-api-audit.py` | Compares declared members with a three.js release's sources. |
+| `tools/ThreeApiAudit.java` | Compares declared members with a three.js release's sources. |
 
 ## What "bound" means
 

@@ -19,7 +19,7 @@ one-command build; until then, build against the snapshots.
 ```sh
 mvn install
 mvn -pl three4g-demo -am package
-python3 -m http.server 8241 --bind 127.0.0.1 --directory three4g-demo/target/site
+java tools/Serve.java 8241 three4g-demo/target/site
 ```
 
 Open <http://127.0.0.1:8241/>. The example is a slowly turning box of lit spheres with a point

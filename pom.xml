@@ -60,6 +60,7 @@
     <module>three4g-demo</module>
     <module>three4g-logos</module>
     <module>three4g-teapot</module>
+    <module>three4g-gltf</module>
     <module>three4g-logos3d</module>
   </modules>
 

@@ -7,7 +7,7 @@ in a separate PR; this is now the release the declarations and API audit target.
 
 ## Updating to the next revision
 
-1. Run `tools/three-api-audit.py` against the new sources and review every report.
+1. Run `java tools/ThreeApiAudit.java` against the new sources and review every report.
 2. Walk the official [migration guide](https://github.com/mrdoob/three.js/wiki/Migration-Guide)
    one release at a time. Do not jump several revisions in one edit.
 3. Update the constants in `THREE` from the new exports.

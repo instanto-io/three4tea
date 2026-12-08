@@ -6,7 +6,7 @@ The Utah teapot, rendered through the three.js `TeapotGeometry` addon and three4
 
 ```sh
 mvn -o -pl three4g-teapot -am package
-python3 -m http.server 8252 --bind 127.0.0.1 --directory target/site
+java tools/Serve.java 8252 three4g-teapot/target/site
 ```
 
 Open <http://127.0.0.1:8252/teapot/>.
