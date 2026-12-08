@@ -1,14 +1,11 @@
 # Brand marks
 
-`src/main/webapp/assets/instanto-mark.png`, `sarto-mark.png` and `verrai-mark.png` are trademarks
-of Instanto, Sarto and Verrai respectively. They are included only to demonstrate texture loading
-and rendering in this example. The Apache-2.0 licence for the code does not grant rights to these
-marks.
+`src/main/webapp/assets/mark-1.png`, `mark-2.png` and `mark-3.png` are trademarks of their
+respective owners. They are included only to demonstrate texture loading and rendering in this
+example. The Apache-2.0 licence for the code does not grant rights to these marks.
 
-Source SVGs:
+The PNGs were rasterised at 512 × 512 with an alpha channel for use as three.js textures. The 3D
+demo uses `mark-2.svg` and `mark-3.svg`; the first mark is rebuilt as rectangular prisms from the
+proportions of its isometric drawing.
 
-- `instanto-site/brand/instanto/instanto-mark.svg`
-- `sarto-site/assets/brand/sarto-mark.svg`
-- `verrai-site/assets/brand/verrai-mark.svg`
-
-The PNGs were rasterised at 512 × 512 with an alpha channel for use as three.js textures.
+Do not reuse the marks outside this demonstration without permission from their owners.

@@ -24,16 +24,8 @@
     nav { position: fixed; right: 24px; bottom: 22px; display: flex; gap: 16px; }
     nav a { color: #8fd0a8; text-decoration: none; }
     nav a:hover { text-decoration: underline; }
-    #legend { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
-              display: flex; gap: 26px; color: #9fb3c8; font-size: 13px; }
-    #legend span { display: flex; align-items: center; gap: 7px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .dot.instanto { background: #f5e47e; }
-    .dot.sarto { background: #58ccb4; }
-    .dot.verrai { background: #6cb4fb; }
     @media (max-width: 720px) {
       header p { display: none; }
-      #legend { gap: 12px; font-size: 12px; }
       nav { gap: 10px; font-size: 12px; }
     }
   </style>
@@ -44,13 +36,8 @@
   <header>
     <div class="eyebrow">three4tea</div>
     <h1>Marks in three dimensions</h1>
-    <p>The Instanto, Sarto and Verrai SVGs parsed by <code>SVGLoader</code>, then extruded path by path.</p>
+    <p>Three marks rebuilt as extruded 3D objects.</p>
   </header>
-  <div id="legend">
-    <span><i class="dot instanto"></i>Instanto</span>
-    <span><i class="dot sarto"></i>Sarto</span>
-    <span><i class="dot verrai"></i>Verrai</span>
-  </div>
   <div id="status" data-state="loading">Loading three.js…</div>
   <nav>
     <a href="../">Sphere demo</a>

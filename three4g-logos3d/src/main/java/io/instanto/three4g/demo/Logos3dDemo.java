@@ -14,6 +14,7 @@ import org.treblereel.gwt.three4g.cameras.PerspectiveCamera;
 import org.treblereel.gwt.three4g.extensions.controls.OrbitControls;
 import org.treblereel.gwt.three4g.extras.core.Shape;
 import org.treblereel.gwt.three4g.extras.core.ShapePath;
+import org.treblereel.gwt.three4g.geometries.BoxGeometry;
 import org.treblereel.gwt.three4g.geometries.CylinderGeometry;
 import org.treblereel.gwt.three4g.geometries.ExtrudeGeometry;
 import org.treblereel.gwt.three4g.geometries.PlaneGeometry;
@@ -23,6 +24,7 @@ import org.treblereel.gwt.three4g.lights.DirectionalLight;
 import org.treblereel.gwt.three4g.lights.HemisphereLight;
 import org.treblereel.gwt.three4g.loaders.SVGLoader;
 import org.treblereel.gwt.three4g.loaders.SVGResult;
+import org.treblereel.gwt.three4g.materials.Material;
 import org.treblereel.gwt.three4g.materials.MeshStandardMaterial;
 import org.treblereel.gwt.three4g.materials.parameters.MeshStandardMaterialParameters;
 import org.treblereel.gwt.three4g.math.Color;
@@ -32,16 +34,17 @@ import org.treblereel.gwt.three4g.renderers.WebGLRenderer;
 import org.treblereel.gwt.three4g.scenes.Scene;
 
 /**
- * The Instanto, Sarto and Verrai marks rebuilt as extruded 3D objects. The SVGs are parsed with the
- * three.js SVGLoader addon; every SVG path becomes an extruded Shape with its own brand colour.
+ * The marks rebuilt as extruded 3D objects. The first mark is an isometric drawing of two boxes, so
+ * it is rebuilt from rectangular prisms with flat top and bottom faces. The other two SVGs are
+ * parsed with the three.js SVGLoader addon and extruded path by path.
  */
 public final class Logos3dDemo {
 
   private static final String BASE_URL = "../webjars/three/0.187.0/";
-  private static final String[] FILES = {"instanto", "sarto", "verrai"};
+  private static final int MARK_COUNT = 3;
+  private static final String[] FILES = {"mark-2", "mark-3"};
 
   private static final int[][] PALETTES = {
-    {0x5ea3f5, 0xf5e47e, 0x58ccb4, 0xd6bc45, 0xf5e47e, 0xf5e47e},
     {0x3574c4, 0x5ea3f5, 0x3574c4, 0x3574c4, 0x4a90e2, 0x4a90e2, 0x58ccb4, 0x7ae8c8, 0x58ccb4},
     {0x4a8ee4, 0x6cb4fb, 0x3572c6, 0xd6bc45, 0xf5e47e}
   };
@@ -103,10 +106,10 @@ public final class Logos3dDemo {
     Group stage = new Group();
     scene.add(stage);
 
-    Group[] spinners = new Group[FILES.length];
+    Group[] spinners = new Group[MARK_COUNT];
     final int[] loaded = {0};
 
-    for (int i = 0; i < FILES.length; i++) {
+    for (int i = 0; i < MARK_COUNT; i++) {
       Group card = new Group();
       card.position.x = (i - 1) * 3.05f;
       stage.add(card);
@@ -126,18 +129,21 @@ public final class Logos3dDemo {
       card.add(spinner);
       spinners[i] = spinner;
 
-      final int index = i;
-      new SVGLoader()
-          .load(
-              "assets/" + FILES[i] + ".svg",
-              result -> {
-                addMark(result, spinner, PALETTES[index]);
-                loaded[0]++;
-                if (loaded[0] == FILES.length) {
-                  status.textContent = "three.js " + revision() + " · 3D marks";
-                  status.setAttribute("data-state", "ready");
-                }
-              });
+      if (i == 0) {
+        addBoxMark(spinner);
+        loaded[0]++;
+        markLoaded(status, loaded);
+      } else {
+        final int index = i - 1;
+        new SVGLoader()
+            .load(
+                "assets/" + FILES[index] + ".svg",
+                result -> {
+                  addMark(result, spinner, PALETTES[index]);
+                  loaded[0]++;
+                  markLoaded(status, loaded);
+                });
+      }
     }
 
     OrbitControls controls = new OrbitControls(camera, renderer.domElement);
@@ -173,6 +179,68 @@ public final class Logos3dDemo {
         });
 
     status.textContent = "Loading marks…";
+  }
+
+  /**
+   * Rebuilds the isometric mark as two rectangular prisms. Extruding its projected SVG facets would
+   * give rhombic prisms with diamond-shaped tops and bottoms; boxes keep the flat rectangular faces
+   * the drawing represents.
+   */
+  private static void addBoxMark(Group spinner) {
+    Group mark = new Group();
+    mark.rotation.y = (float) (Math.PI / 4.0);
+    mark.position.y = -0.14f;
+    spinner.add(mark);
+
+    float unit = 0.05f;
+    float side = 15.0f * unit;
+    float dotHeight = 8.0f * unit;
+    float stemHeight = 24.0f * unit;
+    float gap = 6.0f * unit;
+    float bottom = -(dotHeight + gap + stemHeight) / 2.0f;
+
+    Mesh dot =
+        new Mesh(
+            new BoxGeometry(side, dotHeight, side),
+            new Material[] {
+              material(0xc9ad3c),
+              material(0xc9ad3c),
+              material(0xf5e47e),
+              material(0xc9ad3c),
+              material(0xf5e47e),
+              material(0xd6bc45)
+            });
+    dot.position.y = bottom + stemHeight + gap + dotHeight / 2.0f;
+    mark.add(dot);
+
+    Mesh stem =
+        new Mesh(
+            new BoxGeometry(side, stemHeight, side),
+            new Material[] {
+              material(0x5ea3f5),
+              material(0x3574c4),
+              material(0x58ccb4),
+              material(0x3574c4),
+              material(0xf5e47e),
+              material(0xd6bc45)
+            });
+    stem.position.y = bottom + stemHeight / 2.0f;
+    mark.add(stem);
+  }
+
+  private static Material material(int colour) {
+    MeshStandardMaterialParameters settings = new MeshStandardMaterialParameters();
+    settings.color = new Color(colour);
+    settings.roughness = 0.34f;
+    settings.metalness = 0.22f;
+    return new MeshStandardMaterial(settings);
+  }
+
+  private static void markLoaded(HTMLElement status, int[] loaded) {
+    if (loaded[0] == MARK_COUNT) {
+      status.textContent = "three.js " + revision() + " · 3D marks";
+      status.setAttribute("data-state", "ready");
+    }
   }
 
   private static void addMark(SVGResult result, Group spinner, int[] palette) {
