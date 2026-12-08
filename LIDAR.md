@@ -31,6 +31,31 @@ Two different inputs therefore exist:
 2. **Raw point cloud** — LAS/LAZ/COPC, if higher detail or classification is
    needed later.
 
+## Study areas
+
+Two different jobs:
+
+| Area | Why | Data |
+|---|---|---|
+| Sutton Bridge | Operational pilot; flat, coastal, 2022 composite | 1 m DTM/DSM rasters; no raw point cloud |
+| Central London | Showcase; dense buildings, parks, Thames, bridges | Point cloud tiles from 2012–2015, 0.4–0.7 m spacing, 3–9 M points per 5 km tile; 2022 raster coverage to confirm |
+
+The EA point-cloud catalogue for central London includes, for example:
+
+- `TQ3080` — Westminster/Charing Cross, 2012, about 4.8 M points, 0.45 m spacing
+- `TQ3079` — Westminster/Waterloo, 2011, about 5.6 M points, 0.42 m spacing
+- `TQ3280` — Tower Bridge/City, 2012, about 4.7 M points, 0.46 m spacing
+- `TQ3082` — King's Cross area, 2015, about 8.4 M points, 0.69 m spacing
+
+London is the better visual demonstration: the Thames gives a natural no-data
+test, the bridges test mixed ground/water returns, and the built-up surface tests
+DSM − DTM. It is not a substitute for the Sutton Bridge operational comparison:
+the point cloud tiles are older than the 2022 composite, and new buildings and
+vegetation since then will be missing.
+
+A sensible split is London for the geometry and appearance demo, Sutton Bridge
+for accuracy and operational validation.
+
 ## Open-source tools
 
 The transformation is well covered; no single project does the whole chain.
