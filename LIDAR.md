@@ -382,6 +382,34 @@ Open questions:
 - Do we start with a static PLY demo, or go straight to COPC/Potree streaming?
 - Which point-cloud year or survey phase should be the baseline?
 
+## First London experiment
+
+On 2026-12-08 we tested the National LIDAR Programme 2020 tile `TQ3075`
+(Waterloo / Thames):
+
+- 47,375,179 points in the 5 km tile; **1,585,632** in a 1 km crop
+  (`530000..531000`, `179000..180000`).
+- 5.5 MB LAZ after cropping; no RGB in the source, but intensity and
+  classification are present.
+- PDAL produced 1 m DTM and DSM GeoTIFFs and hillshades.
+- A 6 m DSM mesh is about 337 KB; a 4 m version is about 2.4 MB.
+
+What the experiment showed:
+
+- The **hillshade is immediately readable**: Thames, bridges, buildings and
+  trees are all visible.
+- Ground-only DTM leaves holes under buildings; ground + building classes leaves
+  holes under trees; the all-points `max` DSM is continuous but spiky.
+- A 2 m `mean` DSM is continuous and less noisy. It is the best simple surface
+  so far, but still reads as rough terrain rather than a clean city model.
+- The 3D mesh needs a better appearance pass: hillshade-derived vertex colours
+  or a hillshade texture, softer lighting, and a water plane.
+- No RGB means colour must come from height, classification, hillshade or a
+  separate orthophoto.
+
+The generated LAZ, GeoTIFFs and GLB are not committed. The conversion tool is
+`three4g-lidar/tools/MakeTerrainGlb.java`.
+
 ## Licensing and accuracy
 
 - EA LiDAR is Open Government Licence; retain attribution and source dates.
