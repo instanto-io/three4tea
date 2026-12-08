@@ -252,7 +252,66 @@ than a static PLY demo.
 - Classification is a starting point for geometry, not a survey-grade obstacle
   inventory.
 
-## What not to do
+## Appearance: colours, textures and imagery
+
+LiDAR is geometry plus measurements, not a photograph. A bare terrain mesh is
+grey unless colour is added.
+
+What the source may contain:
+
+- per-point RGB colour (not every survey)
+- intensity — reflected laser strength, a grayscale signal, not a photo
+- classification — ground, vegetation, building
+- return number and scan angle
+
+Meshes built from DTM/DSM rasters have none of that. The options, cheapest
+first:
+
+1. **Vertex colours** — bake height, slope, hillshade or DSM − DTM into a colour
+   per vertex. No texture files, no UV work, small and robust. This is the right
+   first look for a terrain demo.
+2. **Hillshade or hypsometric tint** — a classic map look: grey relief or a
+   green-to-brown height ramp. It reads terrain well without pretending to be a
+   photograph.
+3. **Orthophoto drape** — a georeferenced aerial or drone photograph stretched
+   over the mesh. This is the realistic option, but it needs imagery in the same
+   CRS, at a sensible resolution, with a compatible licence.
+4. **Synthetic materials** — tiled grass/rock/asphalt chosen by slope or height.
+   Useful for a stylised demo, not for survey presentation.
+5. **Point-cloud colours** — per-point RGB, intensity or class colour, drawn as
+   round sprites. No UVs and no mesh; the dots carry their own colour.
+
+Building facades are a special case: top-down LiDAR captures roofs, not vertical
+walls. Textured walls need oblique imagery, photogrammetry or a BIM model.
+
+### Textures in three4tea
+
+- A **texture** is a picture wrapped over triangles; UVs say which part of the
+  picture belongs to each corner.
+- `MeshStandardMaterial` can use a base colour texture, normal map, roughness
+  map and vertex colours.
+- `PointsMaterial` can use per-point colours or a small round sprite.
+- glTF supports base colour, normal and metallic-roughness textures; the existing
+  `GLTFLoader` handles them.
+- Colour textures are sRGB; data textures such as normals and roughness are
+  linear. Mixing them up makes surfaces look washed out or too dark.
+- Textures are often the largest part of a web asset. Prefer JPEG for colour,
+  PNG only when alpha is needed, and KTX2 when GPU memory matters.
+
+A rough budget for a 1 km tile:
+
+| Item | Size |
+|---|---|
+| 4 m terrain mesh | a few hundred thousand triangles |
+| 1 m/pixel orthophoto | 1000 × 1000 pixels, roughly 0.5–1.5 MB JPEG |
+| 25 tiles for a 5 km square | 12–37 MB of imagery plus geometry |
+| 0.5 m/pixel orthophoto | four times the pixels and bytes |
+
+The practical first step is vertex-colour hillshade. Add an orthophoto only when
+a licensed image of the pilot exists; do not stretch a random web map over
+survey geometry.
+
+
 
 - Do not stream the full 5 km raster at 1 m to the browser.
 - Do not load 25 million raw points into a browser scene.
