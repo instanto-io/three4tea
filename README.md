@@ -93,6 +93,8 @@ The static builds live in [`docs/`](docs) and are ready for GitHub Pages:
 - [COMPATIBILITY.md](COMPATIBILITY.md) — r187 coverage, TeaVM/GWT compatibility, limitations.
 - [UNITY.md](UNITY.md) — exporting Unity assets to GLB, the metadata manifest, and loading them
   with the `GLTFLoader` binding.
+- [LIDAR.md](LIDAR.md) — turning LiDAR DTM/DSM rasters or point clouds into terrain geometry,
+  the open-source toolchain, tiling and runtime options.
 - [BUILDING.md](BUILDING.md) — prerequisites, local build, demo, release checklist.
 - [MIGRATION.md](MIGRATION.md) — r181 → r187 migration notes and breaking-change checklist.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — audit, tests, formatting and PR expectations.
