@@ -62,8 +62,9 @@ audit lists Java declarations that three.js does not have, apart from the known 
 
 ## Publishing
 
-CI publishes snapshots to `packages.instanto.io` when `main` changes, and publishes the site to
-GitHub Pages when the workflow is run by hand on `main`.
+When `main` changes, CI publishes snapshots to `packages.instanto.io`, and publishes the site to
+GitHub Pages once the browser tests pass. Running the workflow by hand on `main` publishes the
+site again.
 
 Before a release to Maven Central:
 
