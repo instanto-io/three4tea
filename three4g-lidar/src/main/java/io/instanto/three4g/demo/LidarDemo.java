@@ -5,7 +5,9 @@
  */
 package io.instanto.three4g.demo;
 
+import elemental2.dom.CanvasRenderingContext2D;
 import elemental2.dom.DomGlobal;
+import elemental2.dom.HTMLCanvasElement;
 import elemental2.dom.HTMLElement;
 import java.util.List;
 import jsinterop.base.Js;
@@ -25,6 +27,8 @@ import org.treblereel.gwt.three4g.math.Color;
 import org.treblereel.gwt.three4g.objects.Mesh;
 import org.treblereel.gwt.three4g.renderers.WebGLRenderer;
 import org.treblereel.gwt.three4g.scenes.Scene;
+import org.treblereel.gwt.three4g.textures.CanvasTexture;
+import org.treblereel.gwt.three4g.textures.Texture;
 
 /**
  * Five views of the same 1 km LiDAR square: a mean surface, an all-points surface, ground plus
@@ -96,24 +100,9 @@ public final class LidarDemo {
     controls.maxDistance = 2200.0f;
 
     if ("points".equals(mode)) {
-      new PCDLoader()
-          .loadAsync("models/waterloo-points-2m.pcd")
-          .then(
-              points -> {
-                PointsMaterialParameters settings = new PointsMaterialParameters();
-                settings.size = 2.2;
-                settings.sizeAttenuation = false;
-                settings.color = new Color(0xffffff);
-                settings.vertexColors = 1;
-                points.material = new PointsMaterial(settings);
-                scene.add(points);
-                ready(status, "point cloud · 2 m");
-                return null;
-              },
-              failure -> {
-                error(status, failure);
-                return null;
-              });
+      loadPoints("models/waterloo-points-grey-2m.pcd", "neutral surface · 2 m", scene, status);
+    } else if ("points-class".equals(mode)) {
+      loadPoints("models/waterloo-points-2m.pcd", "classification colours · 2 m", scene, status);
     } else {
       new GLTFLoader()
           .loadAsync("models/waterloo-" + mode + "-6m.glb")
@@ -144,6 +133,42 @@ public final class LidarDemo {
           controls.update();
           renderer.render(scene, camera);
         });
+  }
+
+  private static void loadPoints(String url, String label, Scene scene, HTMLElement status) {
+    new PCDLoader()
+        .loadAsync(url)
+        .then(
+            points -> {
+              PointsMaterialParameters settings = new PointsMaterialParameters();
+              settings.size = 3.0;
+              settings.sizeAttenuation = false;
+              settings.color = new Color(0xffffff);
+              settings.vertexColors = 1;
+              settings.map = pointTexture();
+              settings.alphaTest = 0.5f;
+              points.material = new PointsMaterial(settings);
+              scene.add(points);
+              ready(status, label);
+              return null;
+            },
+            failure -> {
+              error(status, failure);
+              return null;
+            });
+  }
+
+  private static Texture pointTexture() {
+    HTMLCanvasElement canvas = (HTMLCanvasElement) DomGlobal.document.createElement("canvas");
+    canvas.width = 32;
+    canvas.height = 32;
+    CanvasRenderingContext2D context =
+        (CanvasRenderingContext2D) Js.uncheckedCast(canvas.getContext("2d"));
+    context.beginPath();
+    context.arc(16.0, 16.0, 14.0, 0.0, Math.PI * 2.0);
+    context.fillStyle = elemental2.dom.BaseRenderingContext2D.FillStyleUnionType.of("#ffffff");
+    context.fill();
+    return new CanvasTexture(canvas);
   }
 
   private static Object error(HTMLElement status, Object failure) {
@@ -181,7 +206,7 @@ public final class LidarDemo {
       mode = mode.substring(0, end);
     }
     return switch (mode) {
-      case "all", "built", "ground", "points" -> mode;
+      case "all", "built", "ground", "points", "points-class" -> mode;
       default -> "mean";
     };
   }

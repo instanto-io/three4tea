@@ -41,8 +41,14 @@
     {
       "id": "points",
       "label": "Point cloud",
+      "url": "waterloo-points-grey-2m.pcd",
+      "surface": "points sampled on a 2 m voxel grid, height-shaded neutral grey"
+    },
+    {
+      "id": "points-class",
+      "label": "Class colours",
       "url": "waterloo-points-2m.pcd",
-      "surface": "classified points sampled on a 2 m voxel grid"
+      "surface": "the same points coloured by classification"
     }
   ],
   "appearance": "height and hillshade vertex colours; points coloured by classification",
