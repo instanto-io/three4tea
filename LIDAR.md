@@ -393,6 +393,8 @@ On 2026-12-08 we tested the National LIDAR Programme 2020 tile `TQ3075`
   classification are present.
 - PDAL produced 1 m DTM and DSM GeoTIFFs and hillshades.
 - A 6 m DSM mesh is about 337 KB; a 4 m version is about 2.4 MB.
+- The demo now has five comparison modes: mean, all points, ground plus
+  buildings, ground only, and a 2 m PCD point cloud.
 
 What the experiment showed:
 

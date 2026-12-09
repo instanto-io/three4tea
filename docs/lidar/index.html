@@ -21,13 +21,20 @@
     header p { margin: 0; color: #8fa8bd; max-width: 38em; }
     #status { position: fixed; right: 24px; top: 24px; color: #8fd0a8; font-size: 12px; }
     #status[data-state="error"] { color: #ff8a8a; }
+    #modes { position: fixed; left: 26px; top: 156px; display: flex; gap: 7px; flex-wrap: wrap;
+             max-width: 44em; }
+    #modes a { color: #b8cbd9; text-decoration: none; border: 1px solid #2a4052;
+               border-radius: 999px; padding: 5px 11px; background: #0e1a23; font-size: 12px; }
+    #modes a:hover { border-color: #58ccb4; color: #d7e3ef; }
+    #modes a.active { border-color: #58ccb4; color: #0b1118; background: #58ccb4; }
     nav { position: fixed; right: 24px; bottom: 22px; display: flex; gap: 16px; }
     nav a { color: #8fd0a8; text-decoration: none; }
     nav a:hover { text-decoration: underline; }
     #meta { position: fixed; left: 26px; bottom: 22px; color: #7f9ab0; font-size: 11px;
-            max-width: 44em; }
+            max-width: 46em; }
     @media (max-width: 720px) {
       header p { display: none; }
+      #modes { top: 96px; left: 20px; }
       #meta { display: none; }
       nav { gap: 10px; font-size: 12px; }
     }
@@ -39,12 +46,19 @@
   <header>
     <div class="eyebrow">three4tea</div>
     <h1>Waterloo from LiDAR</h1>
-    <p>A 1 km square of the Thames and South Bank rebuilt from the 2020 National LIDAR
-       Programme point cloud.</p>
+    <p>Five views of the same 1 km square: smoothed surfaces, all returns, buildings only,
+       bare ground and the original point cloud.</p>
   </header>
+  <div id="modes">
+    <a href="?mode=mean">Mean surface</a>
+    <a href="?mode=all">All points</a>
+    <a href="?mode=built">Ground + buildings</a>
+    <a href="?mode=ground">Ground only</a>
+    <a href="?mode=points">Point cloud</a>
+  </div>
   <div id="status" data-state="loading">Loading three.js…</div>
   <div id="meta">Contains Environment Agency LiDAR data © Crown copyright and database right 2020.
-    Open Government Licence. 6 m surface mesh, hillshade-coloured.</div>
+    Open Government Licence. Surfaces are 6 m; the point cloud is a 2 m sample.</div>
   <nav>
     <a href="../">Sphere demo</a>
     <a href="../logos/">Logo demo</a>

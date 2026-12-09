@@ -6,8 +6,8 @@
 - **Renderer:** WebGL 2. r187 removed the WebGL 1 compatibility path, so the browser must expose
   WebGL 2. WebGPU renderer and node materials are not bound.
 - **Coverage:** The core scene graph, cameras,
-  geometries, materials, textures, render targets, lights, renderers, animation, the OrbitControls
-  addon and the `GLTFLoader` addon. The missing surface is listed below.
+  geometries, materials, textures, render targets, lights, renderers, animation, the OrbitControls,
+  `GLTFLoader` and `PCDLoader` addons. The missing surface is listed below.
 - **Not bound yet:** `BatchedMesh`, most other `examples/jsm` addons, the Draco, KTX2 and meshopt
   decoders, `PropertyBinding`/`PropertyMixer`, `WebXRController`, `WebGLUtils`, some text/parametric
   geometry and loader helpers, and a number of internal renderer types.
