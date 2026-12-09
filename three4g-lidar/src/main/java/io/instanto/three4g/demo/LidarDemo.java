@@ -103,7 +103,8 @@ public final class LidarDemo {
                 PointsMaterialParameters settings = new PointsMaterialParameters();
                 settings.size = 2.2;
                 settings.sizeAttenuation = false;
-                settings.color = new Color(0xb8c4cc);
+                settings.color = new Color(0xffffff);
+                settings.vertexColors = 1;
                 points.material = new PointsMaterial(settings);
                 scene.add(points);
                 ready(status, "point cloud · 2 m");
