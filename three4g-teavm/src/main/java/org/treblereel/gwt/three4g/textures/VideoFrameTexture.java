@@ -14,8 +14,6 @@ public class VideoFrameTexture extends Texture {
 
   public boolean isVideoFrameTexture;
 
-  public Object image;
-
   @JsConstructor
   public VideoFrameTexture(
       int mapping,

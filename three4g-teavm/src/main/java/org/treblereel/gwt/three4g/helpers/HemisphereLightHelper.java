@@ -25,17 +25,16 @@ public class HemisphereLightHelper extends Object3D {
    * @param sphereSize -- The size of the mesh used to visualize the light.
    */
   @JsConstructor
-  public HemisphereLightHelper(HemisphereLight light, int sphereSize) {}
+  public HemisphereLightHelper(HemisphereLight light, double sphereSize) {}
 
   /**
    * @param light -- The light being visualized.
    * @param sphereSize -- The size of the mesh used to visualize the light.
-   * @param hex -- if this is not the set the helper will take the color of the light.
+   * @param hex the helper's colour as {@code 0xRRGGBB}; without it the helper uses the light's
+   *     colours
    */
   @JsConstructor
-  public HemisphereLightHelper(
-      HemisphereLight light, int sphereSize, int hex) { // TODO check color is color
-  }
+  public HemisphereLightHelper(HemisphereLight light, double sphereSize, int hex) {}
 
   /** Dispose of the hemisphereLightHelper. */
   public native void dispose();

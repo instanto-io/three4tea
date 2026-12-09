@@ -9,11 +9,11 @@ import jsinterop.annotations.JsType;
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Object")
 public class BoxGeometryParameters {
 
-  public float width;
+  public double width;
 
-  public float height;
+  public double height;
 
-  public float depth;
+  public double depth;
 
   public int widthSegments;
 

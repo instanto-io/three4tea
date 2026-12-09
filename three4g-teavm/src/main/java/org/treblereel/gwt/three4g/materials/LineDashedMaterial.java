@@ -13,16 +13,16 @@ import org.treblereel.gwt.three4g.materials.parameters.LineDashedMaterialParamet
 public class LineDashedMaterial extends LineBasicMaterial {
 
   /** The size of the dash. This is both the gap with the stroke. Default is 3. */
-  public float dashSize;
+  public double dashSize;
 
   /** The size of the gap. Default is 1. */
-  public float gapSize;
+  public double gapSize;
 
   /** Used to check whether this or derived classes are line dashed materials. Default is true. */
   public boolean isLineDashedMaterial;
 
   /** The scale of the dashed part of a line. Default is 1. */
-  public float scale;
+  public double scale;
 
   @JsConstructor
   public LineDashedMaterial(LineDashedMaterialParameters lineDashedMaterialParameters) {}

@@ -37,7 +37,7 @@ public class TubeGeometry extends BufferGeometry<TubeGeometry> {
    */
   @JsConstructor
   public TubeGeometry(
-      Curve path, int tubularSegments, float radius, int radialSegments, boolean closed) {}
+      Curve path, int tubularSegments, double radius, int radialSegments, boolean closed) {}
 
   /**
    * Create a JSON structure with details of this TubeGeometry object.

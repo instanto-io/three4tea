@@ -24,10 +24,10 @@ public class PMREMGenerator {
   public native WebGLRenderTarget fromScene(Scene scene);
 
   /** Renders a scene into a PMREM cube render target with a blur sigma. */
-  public native WebGLRenderTarget fromScene(Scene scene, float sigma);
+  public native WebGLRenderTarget fromScene(Scene scene, double sigma);
 
   /** Renders a scene into a PMREM cube render target with near and far planes. */
-  public native WebGLRenderTarget fromScene(Scene scene, float sigma, float near, float far);
+  public native WebGLRenderTarget fromScene(Scene scene, double sigma, double near, double far);
 
   /** Converts an equirectangular texture into a PMREM cube render target. */
   public native WebGLRenderTarget fromEquirectangular(Texture equirectangular);

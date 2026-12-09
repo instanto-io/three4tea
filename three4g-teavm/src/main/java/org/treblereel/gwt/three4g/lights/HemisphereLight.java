@@ -53,14 +53,14 @@ public class HemisphereLight extends Light {
    * @param skyColor - hexadecimal color of the sky. Default is 0xffffff.
    * @param groundColor - hexadecimal color of the ground. Default is 0xffffff.
    */
-  public HemisphereLight(int skyColor, float groundColor) {}
+  public HemisphereLight(int skyColor, double groundColor) {}
 
   /**
    * @param skyColor - hexadecimal color of the sky. Default is 0xffffff.
    * @param groundColor - hexadecimal color of the ground. Default is 0xffffff.
    * @param intensity - numeric value of the light's strength/intensity. Default is 1.
    */
-  public HemisphereLight(int skyColor, int groundColor, float intensity) {}
+  public HemisphereLight(int skyColor, int groundColor, double intensity) {}
 
   /**
    * Copies the value of color, intensity and groundColor from the source light into this one.

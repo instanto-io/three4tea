@@ -11,5 +11,5 @@ import org.treblereel.gwt.three4g.core.Object3D;
 public class LODLevel {
 
   public Object3D object;
-  public float distance;
+  public double distance;
 }

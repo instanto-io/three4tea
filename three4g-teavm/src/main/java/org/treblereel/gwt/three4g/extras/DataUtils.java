@@ -13,9 +13,9 @@ public class DataUtils {
 
   private DataUtils() {}
 
-  /** Converts a number to a half-precision float bit pattern. */
-  public static native int toHalfFloat(float value);
+  /** Converts a number to a half-precision double bit pattern. */
+  public static native int toHalfFloat(double value);
 
-  /** Converts a half-precision float bit pattern to a number. */
-  public static native float fromHalfFloat(int value);
+  /** Converts a half-precision double bit pattern to a number. */
+  public static native double fromHalfFloat(int value);
 }

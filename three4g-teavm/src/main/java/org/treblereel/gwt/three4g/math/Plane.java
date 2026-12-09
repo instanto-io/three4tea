@@ -16,13 +16,13 @@ public class Plane {
   public Vector3 normal;
 
   /** the signed distance from the origin to the plane. Default is 0. */
-  public float constant;
+  public double constant;
 
   @JsConstructor
   public Plane() {}
 
   @JsConstructor
-  public Plane(Vector3 vector3, float constant) {}
+  public Plane(Vector3 vector3, double constant) {}
 
   /**
    * Apply a Matrix4 to the plane. The matrix must be an affine, homogeneous transform.
@@ -71,20 +71,23 @@ public class Plane {
    * Returns the signed distance from the point to the plane.
    *
    * @param point target Place
-   * @return float distance
+   * @return double distance
    */
-  public native float distanceToPoint(Vector3 point);
+  public native double distanceToPoint(Vector3 point);
 
   /**
    * Returns the signed distance from the sphere to the plane.
    *
    * @param sphere target Sphere
-   * @return float distance
+   * @return double distance
    */
-  public native float distanceToPoint(Sphere sphere);
+  public native double distanceToPoint(Sphere sphere);
 
   /**
    * Checks to see if two planes are equal (their normal and constant properties match).
+   *
+   * <p>This is three.js's own comparison. It does not override {@link Object#equals(Object)}, which
+   * still compares identity, so call it with this type, not {@code Object}.
    *
    * @param plane target Plane
    * @return boolean is equal
@@ -157,7 +160,7 @@ public class Plane {
    * @param constant - the signed distance from the origin to the plane. Default is 0.
    * @return Plane
    */
-  public native Plane set(Vector3 normal, float constant);
+  public native Plane set(Vector3 normal, double constant);
 
   /**
    * Set the individual components that define the plane.
@@ -168,7 +171,7 @@ public class Plane {
    * @param w - w value of the unit length normal vector.
    * @return Plane
    */
-  public native Plane setComponents(float x, float y, float z, float w);
+  public native Plane setComponents(double x, double y, double z, double w);
 
   /**
    * Defines the plane based on the 3 provided points. The winding order is assumed to be
@@ -203,5 +206,5 @@ public class Plane {
   public native Plane copy(Plane plane);
 
   /** Returns the signed distance from this plane to a sphere's surface. */
-  public native float distanceToSphere(Sphere sphere);
+  public native double distanceToSphere(Sphere sphere);
 }

@@ -21,7 +21,7 @@ public class Matrix2 {
   public Matrix2() {}
 
   @JsConstructor
-  public Matrix2(float n11, float n12, float n21, float n22) {}
+  public Matrix2(double n11, double n12, double n21, double n22) {}
 
   /** Sets this matrix to the 2x2 identity. */
   public native Matrix2 identity();
@@ -33,5 +33,5 @@ public class Matrix2 {
   public native Matrix2 fromArray(float[] array, int offset);
 
   /** Sets the matrix elements in row-major order. */
-  public native Matrix2 set(float n11, float n12, float n21, float n22);
+  public native Matrix2 set(double n11, double n12, double n21, double n22);
 }

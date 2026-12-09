@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Copyright 2026 Carl Stainton
+    SPDX-License-Identifier: Apache-2.0
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>io.instanto</groupId>
+    <artifactId>three4g-teavm-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>three4g-demo-parent</artifactId>
+  <packaging>pom</packaging>
+  <name>three4tea: demo parent</name>
+  <description>
+    The build every demo page shares. A demo sets the properties below; this parent compiles its
+    main class with TeaVM, copies its page and the three.js files it needs into
+    target/demo-site, and leaves the JavaScript readable with source maps. The release profile
+    minifies it.
+  </description>
+
+  <properties>
+    <maven.deploy.skip>true</maven.deploy.skip>
+    <!-- Set by each demo. -->
+    <demo.main></demo.main>
+    <!-- The page's folder in the published site, such as "logos/", or empty for the root. -->
+    <demo.path></demo.path>
+    <demo.script>demo.js</demo.script>
+    <!-- Extra three.js files the page imports, as WebJar paths, comma-separated. -->
+    <demo.three.addons>${three.webjar}/LICENSE</demo.three.addons>
+
+    <three.webjar>META-INF/resources/webjars/three/${three.version}</three.webjar>
+    <demo.site>${project.build.directory}/demo-site</demo.site>
+    <instanto.terser.phase>prepare-package</instanto.terser.phase>
+    <instanto.terser.directory>${demo.site}/${demo.path}</instanto.terser.directory>
+    <instanto.terser.file>${demo.script}</instanto.terser.file>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.instanto</groupId>
+      <artifactId>three4g-teavm</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.instanto</groupId>
+      <artifactId>three4g-demo-support</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.instanto</groupId>
+      <artifactId>elemental2-compat</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.teavm</groupId>
+      <artifactId>teavm-classlib</artifactId>
+      <version>${teavm.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.teavm</groupId>
+      <artifactId>teavm-jso-apis</artifactId>
+      <version>${teavm.version}</version>
+    </dependency>
+  </dependencies>
+
+  <!-- The build runs only in a demo, a module with a page. This parent has none, so it builds
+       nothing itself; Maven evaluates the activation for each child. -->
+  <profiles>
+    <profile>
+      <id>demo-page</id>
+      <activation>
+        <file>
+          <exists>${basedir}/src/main/webapp/index.html</exists>
+        </file>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-dependency-plugin</artifactId>
+            <version>3.9.0</version>
+            <executions>
+              <execution>
+                <id>three-webjar</id>
+                <phase>generate-resources</phase>
+                <goals>
+                  <goal>unpack</goal>
+                </goals>
+                <configuration>
+                  <artifactItems>
+                    <artifactItem>
+                      <groupId>org.webjars.npm</groupId>
+                      <artifactId>three</artifactId>
+                      <version>${three.version}</version>
+                      <outputDirectory>${project.build.directory}/three-webjar</outputDirectory>
+                      <includes>${three.webjar}/build/three.module.js,${three.webjar}/build/three.core.js,${three.webjar}/examples/jsm/controls/OrbitControls.js,${three.webjar}/LICENSE,${demo.three.addons}</includes>
+                    </artifactItem>
+                  </artifactItems>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.teavm</groupId>
+            <artifactId>teavm-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <phase>prepare-package</phase>
+                <goals>
+                  <goal>compile</goal>
+                </goals>
+              </execution>
+            </executions>
+            <configuration>
+              <mainClass>${demo.main}</mainClass>
+              <targetDirectory>${demo.site}/${demo.path}</targetDirectory>
+              <targetFileName>${demo.script}</targetFileName>
+              <optimizationLevel>${teavm.optimization}</optimizationLevel>
+            </configuration>
+          </plugin>
+          <!-- Declared after TeaVM: minifies only under -Prelease (instanto-teavm-pom). -->
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-resources-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>demo-page</id>
+                <phase>prepare-package</phase>
+                <goals>
+                  <goal>copy-resources</goal>
+                </goals>
+                <configuration>
+                  <outputDirectory>${demo.site}/${demo.path}</outputDirectory>
+                  <resources>
+                    <resource>
+                      <directory>${project.basedir}/src/main/webapp</directory>
+                    </resource>
+                  </resources>
+                </configuration>
+              </execution>
+              <execution>
+                <id>three-files</id>
+                <phase>prepare-package</phase>
+                <goals>
+                  <goal>copy-resources</goal>
+                </goals>
+                <configuration>
+                  <outputDirectory>${demo.site}</outputDirectory>
+                  <resources>
+                    <resource>
+                      <directory>${project.build.directory}/three-webjar/META-INF/resources</directory>
+                    </resource>
+                  </resources>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

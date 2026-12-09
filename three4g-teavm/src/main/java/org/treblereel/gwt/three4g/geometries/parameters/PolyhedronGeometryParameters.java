@@ -11,6 +11,6 @@ public class PolyhedronGeometryParameters {
 
   public int[] vertices;
   public int[] indices;
-  public float radius;
+  public double radius;
   public int detail;
 }

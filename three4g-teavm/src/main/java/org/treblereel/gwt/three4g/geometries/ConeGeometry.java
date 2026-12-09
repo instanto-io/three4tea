@@ -22,7 +22,7 @@ public class ConeGeometry extends BufferGeometry<ConeGeometry> {
    *     is 8
    */
   @JsConstructor
-  public ConeGeometry(float radius, float height, int radialSegments) {}
+  public ConeGeometry(double radius, double height, int radialSegments) {}
 
   /**
    * @param radius — Radius of the cone base. Default is 1.
@@ -32,7 +32,7 @@ public class ConeGeometry extends BufferGeometry<ConeGeometry> {
    * @param heightSegments — Number of rows of faces along the height of the cone. Default is 1.
    */
   @JsConstructor
-  public ConeGeometry(float radius, float height, int radialSegments, int heightSegments) {}
+  public ConeGeometry(double radius, double height, int radialSegments, int heightSegments) {}
 
   /**
    * @param radius — Radius of the cone base. Default is 1.
@@ -45,7 +45,7 @@ public class ConeGeometry extends BufferGeometry<ConeGeometry> {
    */
   @JsConstructor
   public ConeGeometry(
-      float radius, float height, int radialSegments, int heightSegments, boolean openEnded) {}
+      double radius, double height, int radialSegments, int heightSegments, boolean openEnded) {}
 
   /**
    * @param radius — Radius of the cone base. Default is 1.
@@ -59,12 +59,12 @@ public class ConeGeometry extends BufferGeometry<ConeGeometry> {
    */
   @JsConstructor
   public ConeGeometry(
-      float radius,
-      float height,
+      double radius,
+      double height,
       int radialSegments,
       int heightSegments,
       boolean openEnded,
-      float thetaStart) {}
+      double thetaStart) {}
 
   /**
    * @param radius — Radius of the cone base. Default is 1.
@@ -80,11 +80,11 @@ public class ConeGeometry extends BufferGeometry<ConeGeometry> {
    */
   @JsConstructor
   public ConeGeometry(
-      float radius,
-      float height,
+      double radius,
+      double height,
       int radialSegments,
       int heightSegments,
       boolean openEnded,
-      float thetaStart,
-      float thetaLength) {}
+      double thetaStart,
+      double thetaLength) {}
 }

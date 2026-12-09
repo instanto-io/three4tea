@@ -18,16 +18,16 @@ import org.treblereel.gwt.three4g.textures.Texture;
 public class MeshPhysicalMaterial extends MeshStandardMaterial {
 
   /** Anisotropy strength, from 0.0 to 1.0. Default is 0.0. */
-  public float anisotropy;
+  public double anisotropy;
 
   /** The rotation of the anisotropy in radians. Default is 0. */
-  public float anisotropyRotation;
+  public double anisotropyRotation;
 
   /** The anisotropy map. Default is null. */
   public Texture anisotropyMap;
 
   /** ClearCoat level, from 0.0 to 1.0. Default is 0.0. */
-  public float clearcoat;
+  public double clearcoat;
 
   /** The clearcoat map. Default is null. */
   public Texture clearcoatMap;
@@ -42,19 +42,19 @@ public class MeshPhysicalMaterial extends MeshStandardMaterial {
   public Texture clearcoatRoughnessMap;
 
   /** Dispersion strength. Default is 0. */
-  public float dispersion;
+  public double dispersion;
 
   /** Index of refraction, from 1.0 to 2.333. Default is 1.5. */
-  public float ior;
+  public double ior;
 
   /** Iridescence strength, from 0.0 to 1.0. Default is 0.0. */
-  public float iridescence;
+  public double iridescence;
 
   /** The iridescence map. Default is null. */
   public Texture iridescenceMap;
 
   /** The index of refraction for iridescence. Default is 1.3. */
-  public float iridescenceIOR;
+  public double iridescenceIOR;
 
   /** The minimum and maximum thickness for iridescence, in nanometres. */
   public int[] iridescenceThicknessRange;
@@ -63,7 +63,7 @@ public class MeshPhysicalMaterial extends MeshStandardMaterial {
   public Texture iridescenceThicknessMap;
 
   /** Sheen strength, from 0.0 to 1.0. Default is 0.0. */
-  public float sheen;
+  public double sheen;
 
   /** The sheen colour. */
   public Color sheenColor;
@@ -72,31 +72,31 @@ public class MeshPhysicalMaterial extends MeshStandardMaterial {
   public Texture sheenColorMap;
 
   /** The sheen roughness. Default is 1.0. */
-  public float sheenRoughness;
+  public double sheenRoughness;
 
   /** The sheen roughness map. Default is null. */
   public Texture sheenRoughnessMap;
 
   /** Transmission strength, from 0.0 to 1.0. Default is 0.0. */
-  public float transmission;
+  public double transmission;
 
   /** The transmission map. Default is null. */
   public Texture transmissionMap;
 
   /** The thickness of the material, for transmission. Default is 0. */
-  public float thickness;
+  public double thickness;
 
   /** The thickness map. Default is null. */
   public Texture thicknessMap;
 
   /** The distance at which the attenuation colour is reached. */
-  public float attenuationDistance;
+  public double attenuationDistance;
 
   /** The colour the material attenuates towards. */
   public Color attenuationColor;
 
   /** Specular intensity. Default is 1.0. */
-  public float specularIntensity;
+  public double specularIntensity;
 
   /** The specular intensity map. Default is null. */
   public Texture specularIntensityMap;
@@ -108,7 +108,7 @@ public class MeshPhysicalMaterial extends MeshStandardMaterial {
   public Texture specularColorMap;
 
   /** How rough the clearCoat appears, from 0.0 to 1.0. Default is 0.0. */
-  public float clearcoatRoughness;
+  public double clearcoatRoughness;
 
   /**
    * Used to check whether this or derived classes are mesh physical materials. Default is true. You
@@ -126,7 +126,7 @@ public class MeshPhysicalMaterial extends MeshStandardMaterial {
    * Degree of reflectivity, from 0.0 to 1.0. Default is 0.5. This models the reflectivity of
    * non-metallic materials. It has no effect when metalness is 1.0
    */
-  public float reflectivity;
+  public double reflectivity;
 
   public MeshPhysicalMaterial() {}
 

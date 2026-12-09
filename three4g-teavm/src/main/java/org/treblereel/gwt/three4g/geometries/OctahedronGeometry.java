@@ -19,5 +19,5 @@ public class OctahedronGeometry extends BufferGeometry<OctahedronGeometry> {
    * @param detail — Default is 0. Setting this to a value greater than zero add vertices making it
    *     no longer an octahedron.
    */
-  public OctahedronGeometry(float radius, int detail) {}
+  public OctahedronGeometry(double radius, int detail) {}
 }

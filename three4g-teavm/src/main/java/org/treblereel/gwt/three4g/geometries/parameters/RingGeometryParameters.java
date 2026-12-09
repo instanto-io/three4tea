@@ -9,10 +9,10 @@ import jsinterop.annotations.JsType;
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Object")
 public class RingGeometryParameters {
 
-  public float innerRadius;
-  public float outerRadius;
+  public double innerRadius;
+  public double outerRadius;
   public int thetaSegments;
   public int phiSegments;
-  public float thetaStart;
-  public float thetaLength;
+  public double thetaStart;
+  public double thetaLength;
 }

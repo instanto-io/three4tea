@@ -24,7 +24,7 @@ public class TeapotGeometry extends BufferGeometry<TeapotGeometry> {
 
   @JsConstructor
   public TeapotGeometry(
-      float size,
+      double size,
       int segments,
       boolean bottom,
       boolean lid,

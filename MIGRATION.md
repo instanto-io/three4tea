@@ -1,23 +1,57 @@
 # Migration notes
 
-## Current baseline: r187
+## Coming from three4g
 
-The project targets three.js **r187** (`three@0.187.0`, October 2026). The r181 baseline was updated
-in a separate PR; this is now the release the declarations and API audit target.
+three4g targets three.js release 108 and GWT; three4tea targets release 187 and TeaVM. Package and
+class names are the same, so most code compiles after you change the dependency. What changes:
 
-## Updating to the next revision
+- **Loading three.js.** Call `ThreeResources.whenReady` before anything else, and serve the
+  three.js files from the `org.webjars.npm:three` WebJar. three4g loaded three.js through GWT
+  resources.
+- **Geometry.** three.js removed `Geometry` in release 125. Use `BufferGeometry`, and the
+  ready-made geometries such as `BoxGeometry`, which are now all buffer geometries.
+- **Numbers.** Values that can have a fraction are `double`, not `float`. Code that passes `float`s
+  still compiles; code that stores a result in a `float` needs a cast or a `double` variable.
+- **Addons.** Controls and loaders from `examples/jsm`, such as `OrbitControls`, are separate
+  modules. List them when you call `whenReady`, for example `List.of(OrbitControls.MODULE)`.
+- **Everything three.js itself changed** between releases 108 and 187. The three.js
+  [migration guide](https://github.com/mrdoob/three.js/wiki/Migration-Guide) lists it release by
+  release.
 
-1. Run `java tools/ThreeApiAudit.java` against the new sources and review every report.
-2. Walk the official [migration guide](https://github.com/mrdoob/three.js/wiki/Migration-Guide)
-   one release at a time. Do not jump several revisions in one edit.
-3. Update the constants in `THREE` from the new exports.
-4. Re-check the `BufferGeometry`, material and renderer members that changed; remove declarations
-   that no longer exist and add the replacements used by the demo.
-5. Rebuild the sphere demo and the `projections` demo, and run both in a browser.
-6. Bump `three.version` and the WebJar in the demo POM, regenerate the site and update the
-   compatibility notes.
+## Changes in the current snapshot
 
-The r181 → r187 update removed `AnimationClip.parseAnimation` (no longer in three.js) and
-`THREE.CubeUVReflectionMapping` (removed from the exports), and added the r187 normal-packing and
-EAC texture constants. The audit's remaining reports are known false positives: the math classes set
-`isMatrix3`/`isVector*` on their prototypes, and several classes are internal/indirect exports.
+These changes fix declarations that did not match three.js. They can break code that relied on the
+old types:
+
+- `float` became `double` throughout, except `float[]` for `Float32Array` data.
+- `AnimationClip.duration`, `AnimationMixer.time` and `AnimationMixer.timeScale` are `double`.
+- `Intersect.distance` is `double`; `Intersect.object` is an `Object3D`, because a ray can hit
+  lines, points and sprites as well as meshes. `Intersect` also gains `normal`, `uv1` and
+  `instanceId`.
+- `Raycaster.params` is a `RaycasterParameters`, so `raycaster.params.Line.threshold` works.
+- `Color.getHSL` takes and returns an `HSL`.
+- `MaterialLoader.textures` and `setTextures` use a map from name to `Texture`, not an array.
+- `LOD.raycast` returns nothing, as in three.js; `InterleavedBuffer.copyAt` takes an
+  `InterleavedBuffer`; `WebGLRenderer.renderBufferDirect` has release 187's parameters.
+- `KeyframeTrack.ValueTypeName` is a `String` on each track, not a static field.
+- `setColor(int)` on materials now changes the existing `Color` instead of replacing it, and
+  `setColor(Color)` copies the colour instead of sharing the object.
+- `Shape.getHoles` returned nothing useful before: it called itself until the stack overflowed. It
+  now returns the holes.
+
+## Moving to a new three.js release
+
+1. Walk the three.js [migration guide](https://github.com/mrdoob/three.js/wiki/Migration-Guide) one
+   release at a time; do not jump several in one change.
+2. Change `three.version` in the root POM. `ThreeVersion` and the demos follow it.
+3. Update the constants in `THREE` from the new release's exports.
+4. Run the API audit against the new release (see [BUILDING.md](BUILDING.md)). Remove declarations
+   that no longer exist, add replacements, and update `tools/audit-exceptions.json`.
+5. Run `mvn install`: the browser tests open every demo and run the binding checks.
+6. Maintainers also check the [projections demo](https://instanto-io.github.io/projections/),
+   which is built from a separate, private repository.
+7. Update [COMPATIBILITY.md](COMPATIBILITY.md) and this file.
+
+The last update, from release 181 to 187, removed `AnimationClip.parseAnimation` and
+`THREE.CubeUVReflectionMapping`, which three.js no longer has, and added the release 187
+normal-packing and EAC texture constants.

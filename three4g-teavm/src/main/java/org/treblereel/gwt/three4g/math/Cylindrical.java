@@ -11,14 +11,14 @@ import jsinterop.annotations.JsType;
 @JsType(isNative = true, namespace = "THREE")
 public class Cylindrical {
 
-  public float radius;
+  public double radius;
 
-  public float theta;
+  public double theta;
 
-  public float y;
+  public double y;
 
   @JsConstructor
-  public Cylindrical(float radius, float theta, float y) {}
+  public Cylindrical(double radius, double theta, double y) {}
 
   /**
    * Returns a new cylindrical with the same radius, theta and y properties as this one.
@@ -44,7 +44,7 @@ public class Cylindrical {
    * @param theta - theta
    * @return Cylindrical
    */
-  public native Cylindrical set(float radius, float phi, float theta);
+  public native Cylindrical set(double radius, double phi, double theta);
 
   /**
    * Sets values of this cylindrical's radius, theta and y properties from the Vector3. The radius
@@ -64,5 +64,5 @@ public class Cylindrical {
    * @param z - coordinate x
    * @return Cylindrical
    */
-  public native Cylindrical setFromCartesianCoords(float x, float y, float z);
+  public native Cylindrical setFromCartesianCoords(double x, double y, double z);
 }

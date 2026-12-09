@@ -6,6 +6,8 @@ import jsinterop.base.JsArrayLike;
 import org.treblereel.gwt.three4g.core.BufferAttribute;
 
 /**
+ * A four-component vector, with {@code x}, {@code y}, {@code z} and {@code w}.
+ *
  * @author Dmitrii Tikhomirov Created by treblereel on 3/1/18.
  */
 @JsType(isNative = true, namespace = "THREE")
@@ -22,19 +24,19 @@ public class Vector4 implements Vector {
    * x - the x value of the vector. Default is 0. y - the y value of the vector. Default is 0. z -
    * the z value of the vector. Default is 0. w - the w value of the vector. Default is 1.
    */
-  public float x, y, z, w;
+  public double x, y, z, w;
 
   /** Alias for z. */
-  public float width;
+  public double width;
 
   /** Alias for w. */
-  public float height;
+  public double height;
 
   @JsConstructor
   public Vector4() {}
 
   @JsConstructor
-  public Vector4(float x, float y, float z, float w) {}
+  public Vector4(double x, double y, double z, double w) {}
 
   /**
    * Adds v to this vector.
@@ -47,19 +49,19 @@ public class Vector4 implements Vector {
   /**
    * Adds the scalar value s to this vector's x, y and z values.
    *
-   * @param scalar as float value
+   * @param scalar as double value
    * @return Vector4
    */
-  public native Vector4 addScalar(float scalar);
+  public native Vector4 addScalar(double scalar);
 
   /**
    * Adds the multiple of v and s to this vector.
    *
    * @param vector4 instance of Vector4
-   * @param scalar as float value
+   * @param scalar as double value
    * @return Vector4
    */
-  public native Vector4 addScaledVector(Vector4 vector4, float scalar);
+  public native Vector4 addScaledVector(Vector4 vector4, double scalar);
 
   /**
    * Sets this vector to a + b.
@@ -107,7 +109,7 @@ public class Vector4 implements Vector {
    * @param max - the maximum value the length will be clamped to
    * @return Vector4
    */
-  public native Vector4 clampLength(float min, float max);
+  public native Vector4 clampLength(double min, double max);
 
   /**
    * If this vector's x, y, z or w values are greater than the max value, they are replaced by the
@@ -120,7 +122,7 @@ public class Vector4 implements Vector {
    * @param max - the maximum value the components will be clamped to
    * @return Vector4
    */
-  public native Vector4 clampScalar(float min, float max);
+  public native Vector4 clampScalar(double min, double max);
 
   /**
    * Returns a new Vector4 with the same x and y values as this one.
@@ -140,23 +142,26 @@ public class Vector4 implements Vector {
   /**
    * Divides this vector by scalar s. Sets vector to ( 0, 0, 0, 0 ) if *s = 0*.
    *
-   * @param scalar as float value
+   * @param scalar as double value
    * @return Vector4
    */
   public native Vector4 divide(Vector4 vector4);
 
-  public native Vector4 divideScalar(float scalar);
+  public native Vector4 divideScalar(double scalar);
 
   /**
    * Calculates the dot product of this vector and v.
    *
    * @param vector4 instance of Vector4
-   * @return float
+   * @return double
    */
-  public native float dot(Vector4 vector4);
+  public native double dot(Vector4 vector4);
 
   /**
    * Checks for strict equality of this vector and v.
+   *
+   * <p>This is three.js's own comparison. It does not override {@link Object#equals(Object)}, which
+   * still compares identity, so call it with this type, not {@code Object}.
    *
    * @param vector4 instance of Vector4
    * @return boolean
@@ -196,7 +201,7 @@ public class Vector4 implements Vector {
    * @param offset - (optional) offset into the array. Default is 0.
    * @return Vector4
    */
-  public native Vector4 fromArray(float[] array, float offset);
+  public native Vector4 fromArray(float[] array, double offset);
 
   /**
    * Sets this vector's x value to be array[ offset + 0 ], y value to be array[ offset + 1 ] z value
@@ -206,7 +211,7 @@ public class Vector4 implements Vector {
    * @param offset - (optional) offset into the array. Default is 0.
    * @return Vector4
    */
-  public native Vector4 fromArray(JsArrayLike array, float offset);
+  public native Vector4 fromArray(JsArrayLike array, double offset);
 
   /**
    * Sets this vector's x, y, z and w values from the attribute.
@@ -222,32 +227,32 @@ public class Vector4 implements Vector {
    * returns the z value. If index equals 3 returns the w value.
    *
    * @param index - 0, 1, 2 or 3.
-   * @return float
+   * @return double
    */
-  public native float getComponent(int index);
+  public native double getComponent(int index);
 
   /**
    * Computes the Euclidean length (straight-line length) from (0, 0, 0, 0) to (x, y, z, w).
    *
-   * @return float
+   * @return double
    */
-  public native float length();
+  public native double length();
 
   /**
    * Computes the Manhattan length of this vector.
    *
-   * @return float
+   * @return double
    */
-  public native float manhattanLength();
+  public native double manhattanLength();
 
   /**
    * Computes the square of the Euclidean length (straight-line length) from (0, 0, 0, 0) to (x, y,
    * z, w). If you are comparing the lengths of vectors, you should compare the length squared
    * instead as it is slightly more efficient to calculate.
    *
-   * @return float
+   * @return double
    */
-  public native float lengthSq();
+  public native double lengthSq();
 
   /**
    * Linearly interpolates between this vector and v, where alpha is the distance along the line -
@@ -257,7 +262,7 @@ public class Vector4 implements Vector {
    * @param alpha - interpolation factor in the closed interval [0, 1].
    * @return Vector4
    */
-  public native Vector4 lerp(Vector4 v, float alpha);
+  public native Vector4 lerp(Vector4 v, double alpha);
 
   /**
    * v1 - the starting Vector4. v2 - Vector4 to interpolate towards. alpha - interpolation factor in
@@ -272,7 +277,7 @@ public class Vector4 implements Vector {
    * @param alpha - interpolation factor in the closed interval [0, 1].
    * @return Vector4
    */
-  public native Vector4 lerpVectors(Vector4 v1, Vector4 v2, float alpha);
+  public native Vector4 lerpVectors(Vector4 v1, Vector4 v2, double alpha);
 
   /**
    * Inverts this vector - i.e. sets x = -x, y = -y, z = -z and w = -w.
@@ -310,12 +315,12 @@ public class Vector4 implements Vector {
   /**
    * Multiplies this vector by scalar s.
    *
-   * @param scalar as float value
+   * @param scalar as double value
    * @return Vector4
    */
   public native Vector4 multiply(Vector4 vector4);
 
-  public native Vector4 multiplyScalar(float scalar);
+  public native Vector4 multiplyScalar(double scalar);
 
   /**
    * The components of the vector are rounded to the nearest integer value
@@ -341,13 +346,13 @@ public class Vector4 implements Vector {
   /**
    * Sets the x, y and z components of this vector.
    *
-   * @param x as float value
-   * @param y as float value
-   * @param z as float value
-   * @param w as float value
+   * @param x as double value
+   * @param y as double value
+   * @param z as double value
+   * @param w as double value
    * @return Vector4
    */
-  public native Vector4 set(float x, float y, float z, float w);
+  public native Vector4 set(double x, double y, double z, double w);
 
   /**
    * Sets the x, y and z components of this vector to the quaternion's axis and w to the angle.
@@ -370,57 +375,57 @@ public class Vector4 implements Vector {
    * value If index equals 3 set w to value.
    *
    * @param index - 0, 1 or 2.
-   * @param value - float
+   * @param value - double
    */
-  public native void setComponent(int index, float value);
+  public native void setComponent(int index, double value);
 
   /**
    * Sets this vector to the vector with the same direction as this one, but length l.
    *
-   * @param length as float value
+   * @param length as double value
    * @return Vector4
    */
-  public native Vector4 setLength(float length);
+  public native Vector4 setLength(double length);
 
   /**
    * Set the x, y, z and w values of this vector both equal to scalar.
    *
-   * @param scalar as float value
+   * @param scalar as double value
    * @return Vector4
    */
-  public native Vector4 setScalar(float scalar);
+  public native Vector4 setScalar(double scalar);
 
   /**
    * Replaces this vector's x value with x.
    *
-   * @param x as float value
+   * @param x as double value
    * @return Vector4
    */
-  public native Vector4 setX(float x);
+  public native Vector4 setX(double x);
 
   /**
    * Replaces this vector's y value with y.
    *
-   * @param y as float value
+   * @param y as double value
    * @return Vector4
    */
-  public native Vector4 setY(float y);
+  public native Vector4 setY(double y);
 
   /**
    * Replaces this vector's z value with z.
    *
-   * @param z as float value
+   * @param z as double value
    * @return Vector4
    */
-  public native Vector4 setZ(float z);
+  public native Vector4 setZ(double z);
 
   /**
    * Replaces this vector's w value with w.
    *
-   * @param w as float value
+   * @param w as double value
    * @return Vector4
    */
-  public native Vector4 setW(float w);
+  public native Vector4 setW(double w);
 
   /**
    * Subtracts v from this vector.
@@ -433,10 +438,10 @@ public class Vector4 implements Vector {
   /**
    * Subtracts s from this vector's x and y components.
    *
-   * @param scalar as float value
+   * @param scalar as double value
    * @return Vector4
    */
-  public native Vector4 subScalar(float scalar);
+  public native Vector4 subScalar(double scalar);
 
   /**
    * Sets this vector to a - b.

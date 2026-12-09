@@ -22,7 +22,7 @@ public class MeshMatcapMaterial extends Material {
 
   public Texture bumpMap;
 
-  public float bumpScale;
+  public double bumpScale;
 
   public Texture normalMap;
 
@@ -32,9 +32,9 @@ public class MeshMatcapMaterial extends Material {
 
   public Texture displacementMap;
 
-  public float displacementScale;
+  public double displacementScale;
 
-  public float displacementBias;
+  public double displacementBias;
 
   public MeshMatcapMaterial() {}
 

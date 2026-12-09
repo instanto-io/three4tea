@@ -40,7 +40,7 @@ public abstract class Curve {
    * @param t - A position on the curve. Must be in the range [ 0, 1 ].
    * @return Vector
    */
-  public native Vector3 getPoint(float t);
+  public native Vector3 getPoint(double t);
 
   /**
    * Returns a vector for a given position on the curve.
@@ -50,7 +50,7 @@ public abstract class Curve {
    *     otherwise a new Vector will be created.
    * @return Vector
    */
-  public native Vector3 getPoint(float t, Vector3 optionalTarget);
+  public native Vector3 getPoint(double t, Vector3 optionalTarget);
 
   /**
    * Returns a vector for a given position on the curve according to the arc length.
@@ -58,7 +58,7 @@ public abstract class Curve {
    * @param u - A position on the curve according to the arc length. Must be in the range [ 0, 1 ].
    * @return Vector
    */
-  public native Vector3 getPointAt(float u);
+  public native Vector3 getPointAt(double u);
 
   /**
    * Returns a vector for a given position on the curve according to the arc length.
@@ -68,7 +68,7 @@ public abstract class Curve {
    *     otherwise a new Vector3 will be created.
    * @return Vector3
    */
-  public native Vector3 getPointAt(float u, Vector3 optionalTarget);
+  public native Vector3 getPointAt(double u, Vector3 optionalTarget);
 
   /**
    * Returns a set of divisions + 1 points using getPoint( t ).
@@ -96,9 +96,9 @@ public abstract class Curve {
   /**
    * Get total curve arc length.
    *
-   * @return as float value
+   * @return as double value
    */
-  public native float getLength();
+  public native double getLength();
 
   /**
    * Get total curve arc length.
@@ -115,30 +115,30 @@ public abstract class Curve {
    * Given u in the range ( 0 .. 1 ), returns t also in the range ( 0 .. 1 ). u and t can then be
    * used to give you points which are equidistant from the ends of the curve, using .getPoint.
    *
-   * @param u as float value
-   * @param distance as float value
+   * @param u as double value
+   * @param distance as double value
    * @return flaot value, equidistant from the ends of the curve
    */
-  public native float getUtoTmapping(float u, float distance);
+  public native double getUtoTmapping(double u, double distance);
 
   /**
    * Returns a unit Vector3 tangent at t. If the derived curve does not implement its tangent
    * derivation, two points a small delta apart will be used to find its gradient which seems to
    * give a reasonable approximation.
    *
-   * @param t as float value
+   * @param t as double value
    * @return tangent at t
    */
-  public native Vector3 getTangent(float t);
+  public native Vector3 getTangent(double t);
 
   /**
    * Returns tangent at a point which is equidistant to the ends of the curve from the point given
    * in .getTangent.
    *
-   * @param u as float value
+   * @param u as double value
    * @return tangent at t
    */
-  public native Vector3 getTangentAt(float u);
+  public native Vector3 getTangentAt(double u);
 
   @JsProperty
   /** Returns the curve's {@link #type}. */

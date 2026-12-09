@@ -9,6 +9,7 @@ import jsinterop.annotations.JsConstructor;
 import jsinterop.annotations.JsOverlay;
 import jsinterop.annotations.JsType;
 import org.treblereel.gwt.three4g.cameras.Camera;
+import org.treblereel.gwt.three4g.core.BufferGeometry;
 import org.treblereel.gwt.three4g.core.Object3D;
 import org.treblereel.gwt.three4g.core.PropertyHolder;
 import org.treblereel.gwt.three4g.materials.Material;
@@ -18,7 +19,6 @@ import org.treblereel.gwt.three4g.math.Vector2;
 import org.treblereel.gwt.three4g.math.Vector4;
 import org.treblereel.gwt.three4g.renderers.parameters.WebGLRendererParameters;
 import org.treblereel.gwt.three4g.renderers.webgl.WebGLShadowMap;
-import org.treblereel.gwt.three4g.scenes.Fog;
 import org.treblereel.gwt.three4g.scenes.Scene;
 import org.treblereel.gwt.three4g.textures.Texture;
 
@@ -91,8 +91,8 @@ public class WebGLRenderer {
   /** Used internally by the renderer to keep track of various sub object properties. */
   public PropertyHolder properties;
 
-  /** Used internally to handle ordering of scene object rendering. */
-  public PropertyHolder renderLists; // WebGLRenderLists //TODO
+  /** The renderer's internal lists that order objects for drawing. For advanced use only. */
+  public PropertyHolder renderLists;
 
   /** This contains the reference to the shadow map, if used. */
   public WebGLShadowMap shadowMap;
@@ -104,7 +104,7 @@ public class WebGLRenderer {
   public PropertyHolder debug;
 
   /** The scale of the transmission render target. Default is 1. */
-  public float transmissionResolutionScale;
+  public double transmissionResolutionScale;
 
   /** WebXR state exposed by the renderer. */
   public PropertyHolder xr;
@@ -251,18 +251,18 @@ public class WebGLRenderer {
   public native void forceContextLoss();
 
   /**
-   * Returns a float with the current clear alpha. Ranges from 0 to 1.
+   * Returns a double with the current clear alpha. Ranges from 0 to 1.
    *
-   * @return float
+   * @return double
    */
-  public native float getClearAlpha();
+  public native double getClearAlpha();
 
   /**
-   * Sets the clear alpha. Valid input is a float between 0.0 and 1.0.
+   * Sets the clear alpha. Valid input is a double between 0.0 and 1.0.
    *
    * @param alpha the clear alpha
    */
-  public native void setClearAlpha(float alpha);
+  public native void setClearAlpha(double alpha);
 
   /**
    * Returns a Color instance with the current clear color.
@@ -419,11 +419,23 @@ public class WebGLRenderer {
    */
   public native Vector2 getSize(Vector2 target);
 
+  /**
+   * Returns the width of the output canvas, in CSS pixels. Each call allocates a {@link Vector2};
+   * in a render loop, keep one and call {@link #getSize(Vector2)} instead.
+   *
+   * @return the width in CSS pixels
+   */
   @JsOverlay
   public final double getWidth() {
     return getSize(new Vector2()).width;
   }
 
+  /**
+   * Returns the height of the output canvas, in CSS pixels. Each call allocates a {@link Vector2};
+   * in a render loop, keep one and call {@link #getSize(Vector2)} instead.
+   *
+   * @return the height in CSS pixels
+   */
   @JsOverlay
   public final double getHeight() {
     return getSize(new Vector2()).height;
@@ -444,18 +456,18 @@ public class WebGLRenderer {
    * interactive / cubes / gpu example.
    *
    * @param renderTarget instance of WebGLRenderTarget
-   * @param x as float
-   * @param y as float
-   * @param width as float
-   * @param height as float
+   * @param x as double
+   * @param y as double
+   * @param width as double
+   * @param height as double
    * @param buffer instance of Uint8Array
    */
   public native void readRenderTargetPixels(
       WebGLRenderTarget renderTarget,
-      float x,
-      float y,
-      float width,
-      float height,
+      double x,
+      double y,
+      double width,
+      double height,
       Uint8Array buffer);
 
   /**
@@ -465,19 +477,19 @@ public class WebGLRenderer {
    * interactive / cubes / gpu example.
    *
    * @param renderTarget instance of WebGLRenderTarget
-   * @param x as float
-   * @param y as float
-   * @param width as float
-   * @param height as float
+   * @param x as double
+   * @param y as double
+   * @param width as double
+   * @param height as double
    * @param buffer instance of Uint8Array
    * @param readRenderTargetPixels as int
    */
   public native void readRenderTargetPixels(
       WebGLRenderTarget renderTarget,
-      float x,
-      float y,
-      float width,
-      float height,
+      double x,
+      double y,
+      double width,
+      double height,
       Uint8Array buffer,
       int readRenderTargetPixels);
 
@@ -498,22 +510,23 @@ public class WebGLRenderer {
   public native void render(Scene scene, Camera camera);
 
   /**
-   * TODO: Render a buffer geometry group using the camera and with the specified material.
+   * Draws one object's geometry with a material, outside the normal {@link #render} pass. For
+   * advanced use, such as custom render passes.
    *
-   * @param camera instance of Camera
-   * @param lights instance of lights //TODO ???
-   * @param fog instance of Fog
-   * @param material instance of Material
-   * @param geometryGroup instance of Material //TODO ???
-   * @param object instance of Object3D
+   * @param camera the camera to draw from
+   * @param scene the scene, or {@code null}; it supplies lights and fog
+   * @param geometry the geometry to draw
+   * @param material the material to draw it with
+   * @param object the object the geometry belongs to
+   * @param group the geometry group to draw, or {@code null} for all of it
    */
   public native void renderBufferDirect(
       Camera camera,
-      Object lights,
-      Fog fog,
+      Scene scene,
+      BufferGeometry<?> geometry,
       Material material,
-      Object geometryGroup,
-      Object3D object); // TODO*/
+      Object3D object,
+      Object group);
 
   /**
    * Sets the clear color and opacity.
@@ -521,7 +534,7 @@ public class WebGLRenderer {
    * @param alpha the clear alpha
    * @param color instance of String
    */
-  public native void setClearColor(String color, float alpha);
+  public native void setClearColor(String color, double alpha);
 
   /**
    * Sets the clear color and opacity.
@@ -529,7 +542,7 @@ public class WebGLRenderer {
    * @param alpha the clear alpha
    * @param color instance of int
    */
-  public native void setClearColor(int color, float alpha);
+  public native void setClearColor(int color, double alpha);
 
   /**
    * Sets the clear color and opacity.
@@ -537,7 +550,7 @@ public class WebGLRenderer {
    * @param alpha the clear alpha
    * @param color instance of Color
    */
-  public native void setClearColor(Color color, float alpha);
+  public native void setClearColor(Color color, double alpha);
 
   /**
    * This method sets the active rendertarget. If the parameter is omitted the canvas is set as the
@@ -560,7 +573,7 @@ public class WebGLRenderer {
    * @param width as int
    * @param height as int
    */
-  public native void setScissor(int x, int y, int width, int height);
+  public native void setScissor(double x, double y, double width, double height);
 
   /**
    * Resizes the output canvas to (width, height) with device pixel ratio taken into account, and
@@ -593,12 +606,12 @@ public class WebGLRenderer {
   /**
    * Sets the viewport to render from (x, y) to (x + width, y + height).
    *
-   * @param x as int value
-   * @param y as int value
-   * @param width as int value
-   * @param height as int value
+   * @param x left edge, in CSS pixels
+   * @param y bottom edge, in CSS pixels
+   * @param width width, in CSS pixels
+   * @param height height, in CSS pixels
    */
-  public native void setViewport(int x, int y, int width, int height);
+  public native void setViewport(double x, double y, double width, double height);
 
   /** Compiles every material in the scene asynchronously. */
   public native Promise<Object> compileAsync(Scene scene, Camera camera);
@@ -610,7 +623,7 @@ public class WebGLRenderer {
   public native void resetState();
 
   /** Sets the drawing buffer size in pixels, independently of the CSS size. */
-  public native void setDrawingBufferSize(int width, int height, double pixelRatio);
+  public native void setDrawingBufferSize(double width, double height, double pixelRatio);
 
   /** Sets the opaque-object sort function. */
   public native void setOpaqueSort(Object sortFunction);

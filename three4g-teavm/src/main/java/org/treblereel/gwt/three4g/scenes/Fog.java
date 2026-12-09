@@ -20,13 +20,13 @@ public class Fog extends PropertyHolder {
    * The minimum distance to start applying fog. Objects that are less than 'near' units from the
    * active camera won't be affected by fog. Default is 1.
    */
-  public float near;
+  public double near;
 
   /**
    * The maximum distance at which fog stops being calculated and applied. Objects that are more
    * than 'far' units away from the active camera won't be affected by fog. Default is 1000.
    */
-  public float far;
+  public double far;
 
   public Fog() {}
 
@@ -43,19 +43,19 @@ public class Fog extends PropertyHolder {
    * a hexadecimal integer or a CSS-style string.
    *
    * @param color color code
-   * @param near as float value
+   * @param near as double value
    */
-  public Fog(int color, float near) {}
+  public Fog(int color, double near) {}
 
   /**
    * The color parameter is passed to the Color constructor to set the color property. Color can be
    * a hexadecimal integer or a CSS-style string.
    *
    * @param color color code
-   * @param near as float value
-   * @param far as float value
+   * @param near as double value
+   * @param far as double value
    */
-  public Fog(int color, float near, float far) {}
+  public Fog(int color, double near, double far) {}
 
   /**
    * Returns a new fog instance with the same parameters as this one.

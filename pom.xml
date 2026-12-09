@@ -21,20 +21,21 @@
   <name>three4tea</name>
   <description>
     three4tea: three.js bindings for TeaVM, adapted from three4g 0.108 (GWT JsInterop bindings
-    by Dmitrii Tikhomirov) and brought up to three.js r181.
+    by Dmitrii Tikhomirov) and brought up to three.js r187.
   </description>
 
   <properties>
-    <instanto.repository>incubator</instanto.repository>
+    <instanto.repository>three4tea</instanto.repository>
     <three.version>0.187.0</three.version>
-    <compat.version>0.1.0-SNAPSHOT</compat.version>
     <jsinterop.annotations.version>2.0.2</jsinterop.annotations.version>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <teavm.optimization>SIMPLE</teavm.optimization>
     <google-java-format.version>1.35.0</google-java-format.version>
     <teavm-compat.version>0.1.0-SNAPSHOT</teavm-compat.version>
-
+    <junit.version>4.13.2</junit.version>
+    <playwright.version>1.55.0</playwright.version>
+    <maven-failsafe-plugin.version>3.5.6</maven-failsafe-plugin.version>
   </properties>
 
   <dependencyManagement>
@@ -57,11 +58,14 @@
 
   <modules>
     <module>three4g-teavm</module>
+    <module>three4g-demo-support</module>
+    <module>three4g-demo-parent</module>
     <module>three4g-demo</module>
     <module>three4g-logos</module>
     <module>three4g-teapot</module>
     <module>three4g-gltf</module>
     <module>three4g-logos3d</module>
+    <module>three4g-site</module>
   </modules>
 
   <build>
@@ -78,6 +82,27 @@
       </plugins>
     </pluginManagement>
     <plugins>
+      <!-- Reporting, SARIF and HTML configuration are inherited from instanto-org-pom. Only the
+           binding filter and the release gate belong to this repository. -->
+      <plugin>
+        <groupId>com.github.spotbugs</groupId>
+        <artifactId>spotbugs-maven-plugin</artifactId>
+        <configuration>
+          <excludeFilterFile>${maven.multiModuleProjectDirectory}/spotbugs-exclude.xml</excludeFilterFile>
+        </configuration>
+        <executions>
+          <execution>
+            <id>high-priority-analysis-gate</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <configuration>
+              <failThreshold>High</failThreshold>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
@@ -85,6 +110,26 @@
         <configuration>
           <proc>none</proc>
         </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>3.6.3</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <dependencyConvergence />
+                <requireJavaVersion>
+                  <version>[21,22)</version>
+                </requireJavaVersion>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>

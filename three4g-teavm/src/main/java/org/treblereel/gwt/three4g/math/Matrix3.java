@@ -24,8 +24,6 @@ public class Matrix3 implements Matrix {
   @JsConstructor
   public Matrix3() {}
 
-  // TODO
-
   /**
    * Creates a new Matrix3 with identical elements to this one.
    *
@@ -46,10 +44,13 @@ public class Matrix3 implements Matrix {
    *
    * @return determinant of this matrix
    */
-  public native float determinant();
+  public native double determinant();
 
   /**
    * Return true if this matrix and m are equal.
+   *
+   * <p>This is three.js's own comparison. It does not override {@link Object#equals(Object)}, which
+   * still compares identity, so call it with this type, not {@code Object}.
    *
    * @param m - matrix to compare
    * @return is equal
@@ -71,7 +72,7 @@ public class Matrix3 implements Matrix {
    * @param offset - offset into the array. Default is 0.
    * @return instance of Matrix3
    */
-  public native Matrix3 fromArray(float[] array, float offset);
+  public native Matrix3 fromArray(float[] array, double offset);
 
   /**
    * Inverts this matrix in place, or sets it to zero if it has no inverse. Since three.js r123 this
@@ -120,32 +121,32 @@ public class Matrix3 implements Matrix {
    * @param s scalar
    * @return instance of Matrix3
    */
-  public native Matrix3 multiplyScalar(float s);
+  public native Matrix3 multiplyScalar(double s);
 
   /**
    * Sets the 3x3 matrix values to the given row-major sequence of values.
    *
-   * @param n11 float value
-   * @param n12 float value
-   * @param n13 float value
-   * @param n21 float value
-   * @param n22 float value
-   * @param n23 float value
-   * @param n31 float value
-   * @param n32 float value
-   * @param n33 float value
+   * @param n11 double value
+   * @param n12 double value
+   * @param n13 double value
+   * @param n21 double value
+   * @param n22 double value
+   * @param n23 double value
+   * @param n31 double value
+   * @param n32 double value
+   * @param n33 double value
    * @return instance of Matrix3
    */
   public native Matrix3 set(
-      float n11,
-      float n12,
-      float n13,
-      float n21,
-      float n22,
-      float n23,
-      float n31,
-      float n32,
-      float n33);
+      double n11,
+      double n12,
+      double n13,
+      double n21,
+      double n22,
+      double n23,
+      double n31,
+      double n32,
+      double n33);
 
   /**
    * Pre-multiplies this matrix by m.
@@ -176,7 +177,7 @@ public class Matrix3 implements Matrix {
    * @return instance of Matrix3
    */
   public native Matrix3 setUvTransform(
-      float tx, float ty, float sx, float sy, float rotation, float cx, float cy);
+      double tx, double ty, double sx, double sy, double rotation, double cx, double cy);
 
   /**
    * Writes the elements of this matrix to an array in column-major format.
@@ -211,19 +212,19 @@ public class Matrix3 implements Matrix {
   public native Matrix3 extractBasis(Vector3 xAxis, Vector3 yAxis, Vector3 zAxis);
 
   /** Sets this matrix as a rotation matrix. */
-  public native Matrix3 makeRotation(float theta);
+  public native Matrix3 makeRotation(double theta);
 
   /** Sets this matrix as a scale matrix. */
-  public native Matrix3 makeScale(float x, float y);
+  public native Matrix3 makeScale(double x, double y);
 
   /** Sets this matrix as a translation matrix. */
-  public native Matrix3 makeTranslation(float x, float y);
+  public native Matrix3 makeTranslation(double x, double y);
 
   /** Post-multiplies this matrix by a rotation matrix. */
-  public native Matrix3 rotate(float theta);
+  public native Matrix3 rotate(double theta);
 
   /** Post-multiplies this matrix by a translation matrix. */
-  public native Matrix3 translate(float x, float y);
+  public native Matrix3 translate(double x, double y);
 
   public native Matrix3 transpose();
 

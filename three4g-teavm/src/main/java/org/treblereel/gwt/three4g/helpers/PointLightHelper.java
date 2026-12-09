@@ -41,14 +41,14 @@ public class PointLightHelper extends Mesh {
    * @param light -- The light to be visualized.
    * @param sphereSize -- The size of the sphere helper. Default is 1.
    */
-  public PointLightHelper(PointLight light, float sphereSize) {}
+  public PointLightHelper(PointLight light, double sphereSize) {}
 
   /**
    * @param light -- The light to be visualized.
    * @param sphereSize -- The size of the sphere helper. Default is 1.
    * @param color -- if this is not the set the helper will take the color of the light.
    */
-  public PointLightHelper(PointLight light, float sphereSize, Color color) {}
+  public PointLightHelper(PointLight light, double sphereSize, Color color) {}
 
   /** Dispose of the PointLightHelper. */
   public native void dispose();

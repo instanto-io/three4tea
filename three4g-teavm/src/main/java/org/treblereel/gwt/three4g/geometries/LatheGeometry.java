@@ -31,7 +31,7 @@ public class LatheGeometry extends BufferGeometry<LatheGeometry> {
    * @param segments — the number of circumference segments to generate. Default is 12.
    * @param phiStart — the starting angle in radians. Default is 0.
    */
-  public LatheGeometry(Vector2[] points, int segments, float phiStart) {}
+  public LatheGeometry(Vector2[] points, int segments, double phiStart) {}
 
   /**
    * @param points — Array of Vector2s. The x-coordinate of each point must be greater than zero.
@@ -40,5 +40,5 @@ public class LatheGeometry extends BufferGeometry<LatheGeometry> {
    * @param phiLength — the radian (0 to 2PI) range of the lathed section 2PI is a closed lathe,
    *     less than 2PI is a portion. Default is 2PI.
    */
-  public LatheGeometry(Vector2[] points, int segments, float phiStart, float phiLength) {}
+  public LatheGeometry(Vector2[] points, int segments, double phiStart, double phiLength) {}
 }

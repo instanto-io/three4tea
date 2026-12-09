@@ -25,7 +25,7 @@ public class CatmullRomCurve3 extends Curve {
 
   public String curveType;
 
-  public float tension;
+  public double tension;
 
   /**
    * @param points – An array of Vector3 points
@@ -51,5 +51,5 @@ public class CatmullRomCurve3 extends Curve {
    * @param curveType – Type of the curve. Default is centripetal.
    * @param tension – Tension of the curve. Default is 0.5.
    */
-  public CatmullRomCurve3(Vector3[] points, boolean closed, String curveType, float tension) {}
+  public CatmullRomCurve3(Vector3[] points, boolean closed, String curveType, double tension) {}
 }

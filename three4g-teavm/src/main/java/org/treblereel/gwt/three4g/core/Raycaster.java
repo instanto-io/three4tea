@@ -21,19 +21,20 @@ public class Raycaster {
    * The far factor of the raycaster. This value indicates which objects can be discarded based on
    * the distance. This value shouldn't be negative and should be larger than the near property.
    */
-  public float far;
+  public double far;
 
   /**
    * The near factor of the raycaster. This value indicates which objects can be discarded based on
    * the distance. This value shouldn't be negative and should be smaller than the far property.
    */
-  public float near;
+  public double near;
 
   /**
-   * An object with the following properties: { Mesh: {}, Line: {}, LOD: {}, Points: { threshold: 1
-   * }, Sprite: {} }
+   * Settings for each kind of object. For lines and points, {@code params.Line.threshold} and
+   * {@code params.Points.threshold} set how close, in world units, the ray must pass to count as a
+   * hit. Both default to 1.
    */
-  public Object params; // TODO
+  public RaycasterParameters params;
 
   /** The Ray used for the raycasting. */
   public Ray ray;
@@ -52,7 +53,7 @@ public class Raycaster {
    *     value is Infinity.
    */
   @JsConstructor
-  public Raycaster(Vector3 origin, Vector3 direction, float near, float far) {}
+  public Raycaster(Vector3 origin, Vector3 direction, double near, double far) {}
 
   /**
    * Updates the ray with a new origin and direction.

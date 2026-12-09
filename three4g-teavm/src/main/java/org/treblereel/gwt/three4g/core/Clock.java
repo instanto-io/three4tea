@@ -16,15 +16,15 @@ public class Clock {
   public boolean autoStart;
 
   /** Holds the time at which the clock's start method was last called. */
-  public float startTime;
+  public double startTime;
 
   /**
    * Holds the time at which the clock's start, getElapsedTime or getDelta methods were last called.
    */
-  public float oldTime;
+  public double oldTime;
 
   /** Keeps track of the total time that the clock has been running. */
-  public float elapsedTime;
+  public double elapsedTime;
 
   /** Whether the clock is running or not. */
   public boolean running;
@@ -51,15 +51,15 @@ public class Clock {
    * Get the seconds passed since the clock started and sets oldTime to the current time. If
    * autoStart is true and the clock is not running, also starts the clock.
    *
-   * @return float
+   * @return double
    */
-  public native float getElapsedTime();
+  public native double getElapsedTime();
 
   /**
    * Get the seconds passed since the time oldTime was set and sets oldTime to the current time. If
    * autoStart is true and the clock is not running, also starts the clock.
    *
-   * @return float
+   * @return double
    */
-  public native float getDelta();
+  public native double getDelta();
 }

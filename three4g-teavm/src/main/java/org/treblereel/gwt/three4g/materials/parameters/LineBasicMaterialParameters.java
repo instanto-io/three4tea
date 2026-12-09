@@ -19,7 +19,7 @@ public class LineBasicMaterialParameters extends MaterialParameters {
    * Controls line thickness. Default is 1. Due to limitations in the ANGLE layer, with the WebGL
    * renderer on Windows platforms linewidth will always be 1 regardless of the set value.
    */
-  public float linewidth;
+  public double linewidth;
 
   /**
    * Define appearance of line ends. Possible values are 'butt', 'round' and 'square'. Default is

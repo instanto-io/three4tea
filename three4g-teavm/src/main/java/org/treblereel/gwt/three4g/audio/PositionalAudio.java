@@ -33,7 +33,7 @@ public class PositionalAudio extends Audio {
    *
    * @return refDistance
    */
-  public native float getRefDistance();
+  public native double getRefDistance();
 
   /**
    * Sets the value of panner.refDistance.
@@ -41,14 +41,14 @@ public class PositionalAudio extends Audio {
    * @param value refDistance
    * @return instance of PositionalAudio
    */
-  public native PositionalAudio setRefDistance(float value);
+  public native PositionalAudio setRefDistance(double value);
 
   /**
    * Returns the value of panner.rolloffFactor.
    *
    * @return PannerNode
    */
-  public native float getRolloffFactor();
+  public native double getRolloffFactor();
 
   /**
    * Sets the value of panner.rolloffFactor.
@@ -56,7 +56,7 @@ public class PositionalAudio extends Audio {
    * @param value rolloffFactor
    * @return instance of PositionalAudio
    */
-  public native PositionalAudio setRolloffFactor(float value);
+  public native PositionalAudio setRolloffFactor(double value);
 
   /**
    * Returns the value of panner.distanceModel.
@@ -76,21 +76,21 @@ public class PositionalAudio extends Audio {
   /**
    * Returns the value of panner.maxDistance.
    *
-   * @return float value
+   * @return double value
    */
-  public native float getMaxDistance();
+  public native double getMaxDistance();
 
   /**
    * This method can be used in order to transform an omnidirectional sound into a directional
    * sound.
    *
-   * @param coneInnerAngle float value
-   * @param coneOuterAngle float value
-   * @param coneOuterGain float value
+   * @param coneInnerAngle double value
+   * @param coneOuterAngle double value
+   * @param coneOuterGain double value
    * @return instance of PositionalAudio
    */
   public native PositionalAudio setMaxDistance(
-      float coneInnerAngle, float coneOuterAngle, float coneOuterGain);
+      double coneInnerAngle, double coneOuterAngle, double coneOuterGain);
 
   /**
    * Sets the value of panner.maxDistance.
@@ -98,14 +98,14 @@ public class PositionalAudio extends Audio {
    * @param value maxDistance
    * @return instance of PositionalAudio
    */
-  public native PositionalAudio setMaxDistance(float value);
+  public native PositionalAudio setMaxDistance(double value);
 
   /**
-   * @param coneInnerAngle float
-   * @param coneOuterAngle float
-   * @param coneOuterGain float
+   * @param coneInnerAngle double
+   * @param coneOuterAngle double
+   * @param coneOuterGain double
    * @return instance of PositionalAudio
    */
   public native PositionalAudio setDirectionalCone(
-      float coneInnerAngle, float coneOuterAngle, float coneOuterGain);
+      double coneInnerAngle, double coneOuterAngle, double coneOuterGain);
 }

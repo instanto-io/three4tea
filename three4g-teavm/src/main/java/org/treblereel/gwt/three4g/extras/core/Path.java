@@ -13,7 +13,8 @@ import org.treblereel.gwt.three4g.math.Vector2;
 @JsType(isNative = true, namespace = "THREE")
 public class Path extends CurvePath {
 
-  public Vector2 currentPoint; // TODO check this
+  /** The point the next drawing command starts from. */
+  public Vector2 currentPoint;
 
   @JsConstructor
   public Path() {}
@@ -32,7 +33,7 @@ public class Path extends CurvePath {
    * @param clockwise -- Sweep the arc clockwise. Defaults to false.
    */
   public native void absarc(
-      float x, float y, float radius, float startAngle, float endAngle, boolean clockwise);
+      double x, double y, double radius, double startAngle, double endAngle, boolean clockwise);
 
   /**
    * Adds an absolutely positioned EllipseCurve to the path.
@@ -46,12 +47,12 @@ public class Path extends CurvePath {
    * @param clockwise -- Sweep the ellipse clockwise. Defaults to false.
    */
   public native void absellipse(
-      float x,
-      float y,
-      float xRadius,
-      float yRadius,
-      float startAngle,
-      float endAngle,
+      double x,
+      double y,
+      double xRadius,
+      double yRadius,
+      double startAngle,
+      double endAngle,
       boolean clockwise);
 
   /**
@@ -68,14 +69,14 @@ public class Path extends CurvePath {
    *     positive X axis.
    */
   public native void absellipse(
-      float x,
-      float y,
-      float xRadius,
-      float yRadius,
-      float startAngle,
-      float endAngle,
+      double x,
+      double y,
+      double xRadius,
+      double yRadius,
+      double startAngle,
+      double endAngle,
       boolean clockwise,
-      float rotation);
+      double rotation);
 
   /**
    * Adds an EllipseCurve to the path, positioned relative to .currentPoint.
@@ -88,21 +89,21 @@ public class Path extends CurvePath {
    * @param clockwise -- Sweep the arc clockwise. Defaults to false.
    */
   public native void arc(
-      float x, float y, float radius, float startAngle, float endAngle, boolean clockwise);
+      double x, double y, double radius, double startAngle, double endAngle, boolean clockwise);
 
   /**
    * This creates a bezier curve from .currentPoint with (cp1X, cp1Y) and (cp2X, cp2Y) as control
    * points and updates .currentPoint to x and y.
    *
-   * @param cp1X as float value
-   * @param cp1Y as float value
-   * @param cp2X as float value
-   * @param cp2Y as float value
-   * @param x as float value
-   * @param y as float value
+   * @param cp1X as double value
+   * @param cp1Y as double value
+   * @param cp2X as double value
+   * @param cp2Y as double value
+   * @param x as double value
+   * @param y as double value
    */
   public native void bezierCurveTo(
-      float cp1X, float cp1Y, float cp2X, float cp2Y, float x, float y);
+      double cp1X, double cp1Y, double cp2X, double cp2Y, double x, double y);
 
   /**
    * @param x -- The center of the ellipse offset from the last call.
@@ -114,12 +115,12 @@ public class Path extends CurvePath {
    * @param clockwise -- Sweep the ellipse clockwise. Defaults to false.
    */
   public native void ellipse(
-      float x,
-      float y,
-      float xRadius,
-      float yRadius,
-      float startAngle,
-      float endAngle,
+      double x,
+      double y,
+      double xRadius,
+      double yRadius,
+      double startAngle,
+      double endAngle,
       boolean clockwise);
 
   /**
@@ -134,41 +135,41 @@ public class Path extends CurvePath {
    *     positive X axis.
    */
   public native void ellipse(
-      float x,
-      float y,
-      float xRadius,
-      float yRadius,
-      float startAngle,
-      float endAngle,
+      double x,
+      double y,
+      double xRadius,
+      double yRadius,
+      double startAngle,
+      double endAngle,
       boolean clockwise,
-      float rotation);
+      double rotation);
 
   /**
    * connects a LineCurve from .currentPoint to x, y onto the path.
    *
-   * @param x as float value
-   * @param y as float value
+   * @param x as double value
+   * @param y as double value
    */
-  public native void lineTo(float x, float y);
+  public native void lineTo(double x, double y);
 
   /**
    * Move the .currentPoint to x, y.
    *
-   * @param x as float value
-   * @param y as float value
+   * @param x as double value
+   * @param y as double value
    */
-  public native void moveTo(float x, float y);
+  public native void moveTo(double x, double y);
 
   /**
    * Creates a quadratic curve from .currentPoint with cpX and cpY as control point and updates
    * .currentPoint to x and y.
    *
-   * @param cpX as float value
-   * @param cpY as float value
-   * @param x as float value
-   * @param y as float value
+   * @param cpX as double value
+   * @param cpY as double value
+   * @param x as double value
+   * @param y as double value
    */
-  public native void quadraticCurveTo(float cpX, float cpY, float x, float y);
+  public native void quadraticCurveTo(double cpX, double cpY, double x, double y);
 
   /**
    * Points are added to the curves array as LineCurves.

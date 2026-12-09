@@ -13,9 +13,6 @@ import org.treblereel.gwt.three4g.animation.KeyframeTrack;
 @JsType(namespace = "THREE", isNative = true)
 public class StringKeyframeTrack extends KeyframeTrack {
 
-  /** String 'string'. */
-  public String ValueTypeName;
-
   /**
    * @param name - identifier for the KeyframeTrack.
    * @param times - array of keyframe times.
