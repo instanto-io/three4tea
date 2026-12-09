@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+    Copyright 2026 Carl Stainton
+    SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>three4tea LiDAR terrain</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b1118; color: #d7e3ef;
+                 font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+    #view { position: fixed; inset: 0; }
+    #view canvas { display: block; touch-action: none; }
+    header { position: fixed; left: 26px; top: 22px; pointer-events: none; }
+    .eyebrow { color: #58ccb4; font-size: 12px; font-weight: 600; letter-spacing: .12em;
+               text-transform: uppercase; }
+    h1 { margin: 6px 0 4px; font-size: clamp(24px, 3.6vw, 42px); font-weight: 500;
+         letter-spacing: -.025em; }
+    header p { margin: 0; color: #8fa8bd; max-width: 38em; }
+    #status { position: fixed; right: 24px; top: 24px; color: #8fd0a8; font-size: 12px; }
+    #status[data-state="error"] { color: #ff8a8a; }
+    nav { position: fixed; right: 24px; bottom: 22px; display: flex; gap: 16px; }
+    nav a { color: #8fd0a8; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    #meta { position: fixed; left: 26px; bottom: 22px; color: #7f9ab0; font-size: 11px;
+            max-width: 44em; }
+    @media (max-width: 720px) {
+      header p { display: none; }
+      #meta { display: none; }
+      nav { gap: 10px; font-size: 12px; }
+    }
+  </style>
+  <script src="lidar.js"></script>
+</head>
+<body onload="main()">
+  <div id="view"></div>
+  <header>
+    <div class="eyebrow">three4tea</div>
+    <h1>Waterloo from LiDAR</h1>
+    <p>A 1 km square of the Thames and South Bank rebuilt from the 2020 National LIDAR
+       Programme point cloud.</p>
+  </header>
+  <div id="status" data-state="loading">Loading three.js…</div>
+  <div id="meta">Contains Environment Agency LiDAR data © Crown copyright and database right 2020.
+    Open Government Licence. 6 m surface mesh, hillshade-coloured.</div>
+  <nav>
+    <a href="../">Sphere demo</a>
+    <a href="../logos/">Logo demo</a>
+    <a href="../logos3d/">3D marks</a>
+    <a href="../teapot/">Teapot demo</a>
+    <a href="../gltf/">glTF demo</a>
+  </nav>
+</body>
+</html>

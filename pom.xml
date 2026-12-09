@@ -61,6 +61,7 @@
     <module>three4g-logos</module>
     <module>three4g-teapot</module>
     <module>three4g-gltf</module>
+    <module>three4g-lidar</module>
     <module>three4g-logos3d</module>
   </modules>
 

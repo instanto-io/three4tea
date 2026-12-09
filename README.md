@@ -85,6 +85,7 @@ The static builds live in [`docs/`](docs) and are ready for GitHub Pages:
 | [`three4g-teapot`](three4g-teapot) | The Utah teapot addon geometry at `/teapot/`. See [its README](three4g-teapot/README.md). |
 | [`three4g-gltf`](three4g-gltf) | A GLB asset loaded with the `GLTFLoader` addon at `/gltf/`. See [its README](three4g-gltf/README.md) and [UNITY.md](UNITY.md). |
 | [`three4g-logos3d`](three4g-logos3d) | The marks rebuilt as extruded 3D objects at `/logos3d/`. See [its README](three4g-logos3d/README.md). |
+| [`three4g-lidar`](three4g-lidar) | A LiDAR-derived terrain surface at `/lidar/`. See [its README](three4g-lidar/README.md) and [LIDAR.md](LIDAR.md). |
 
 ## Documentation
 
@@ -93,6 +94,8 @@ The static builds live in [`docs/`](docs) and are ready for GitHub Pages:
 - [COMPATIBILITY.md](COMPATIBILITY.md) — r187 coverage, TeaVM/GWT compatibility, limitations.
 - [UNITY.md](UNITY.md) — exporting Unity assets to GLB, the metadata manifest, and loading them
   with the `GLTFLoader` binding.
+- [LIDAR.md](LIDAR.md) — turning LiDAR DTM/DSM rasters or point clouds into terrain geometry,
+  the open-source toolchain, tiling and runtime options.
 - [BUILDING.md](BUILDING.md) — prerequisites, local build, demo, release checklist.
 - [MIGRATION.md](MIGRATION.md) — r181 → r187 migration notes and breaking-change checklist.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — audit, tests, formatting and PR expectations.
