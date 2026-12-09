@@ -73,7 +73,7 @@
                   <artifactId>three</artifactId>
                   <version>${three.version}</version>
                   <outputDirectory>${project.build.directory}/three-assets</outputDirectory>
-                  <includes>META-INF/resources/webjars/three/${three.version}/build/three.module.js,META-INF/resources/webjars/three/${three.version}/build/three.core.js,META-INF/resources/webjars/three/${three.version}/examples/jsm/controls/OrbitControls.js,META-INF/resources/webjars/three/${three.version}/examples/jsm/loaders/GLTFLoader.js,META-INF/resources/webjars/three/${three.version}/examples/jsm/utils/BufferGeometryUtils.js,META-INF/resources/webjars/three/${three.version}/examples/jsm/utils/SkeletonUtils.js,META-INF/resources/webjars/three/${three.version}/LICENSE</includes>
+                  <includes>META-INF/resources/webjars/three/${three.version}/build/three.module.js,META-INF/resources/webjars/three/${three.version}/build/three.core.js,META-INF/resources/webjars/three/${three.version}/examples/jsm/controls/OrbitControls.js,META-INF/resources/webjars/three/${three.version}/examples/jsm/loaders/GLTFLoader.js,META-INF/resources/webjars/three/${three.version}/examples/jsm/loaders/PCDLoader.js,META-INF/resources/webjars/three/${three.version}/examples/jsm/utils/BufferGeometryUtils.js,META-INF/resources/webjars/three/${three.version}/examples/jsm/utils/SkeletonUtils.js,META-INF/resources/webjars/three/${three.version}/LICENSE</includes>
                 </artifactItem>
               </artifactItems>
             </configuration>
