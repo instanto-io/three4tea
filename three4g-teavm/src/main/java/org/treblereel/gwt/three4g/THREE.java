@@ -1,4 +1,5 @@
 /*
+ * Copyright 2018 Dmitrii Tikhomirov (three4g)
  * Copyright 2026 Carl Stainton
  *
  * SPDX-License-Identifier: Apache-2.0

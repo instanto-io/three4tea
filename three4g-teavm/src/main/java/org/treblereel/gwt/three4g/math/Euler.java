@@ -9,7 +9,7 @@ import jsinterop.annotations.JsType;
 public class Euler {
 
   /** the angle of the x, y and z axis in radians. Default is 0. */
-  public float x, y, z;
+  public double x, y, z;
 
   /**
    * Used to check whether this or derived classes are Eulers. Default is true. You should not
@@ -33,13 +33,13 @@ public class Euler {
 
   public Euler() {}
 
-  public Euler(float x) {}
+  public Euler(double x) {}
 
-  public Euler(float x, float y) {}
+  public Euler(double x, double y) {}
 
-  public Euler(float x, float y, float z) {}
+  public Euler(double x, double y, double z) {}
 
-  public Euler(float x, float y, float z, String order) {}
+  public Euler(double x, double y, double z, String order) {}
 
   /**
    * Copies value of euler to this euler.
@@ -51,6 +51,9 @@ public class Euler {
 
   /**
    * Checks for strict equality of this Euler and euler.
+   *
+   * <p>This is three.js's own comparison. It does not override {@link Object#equals(Object)}, which
+   * still compares identity, so call it with this type, not {@code Object}.
    *
    * @param euler Euler
    * @return boolean
@@ -97,7 +100,7 @@ public class Euler {
    * @param z - the angle of the z axis in radians.
    * @return Euler
    */
-  public native Euler set(float x, float y, float z);
+  public native Euler set(double x, double y, double z);
 
   /**
    * Sets the angles of this euler transform and optionally the order and then call
@@ -109,7 +112,7 @@ public class Euler {
    * @param order - (optional) a string representing the order that the rotations are applied.
    * @return Euler
    */
-  public native Euler set(float x, float y, float z, String order);
+  public native Euler set(double x, double y, double z, String order);
 
   /**
    * m - a Matrix4 of which the upper 3x3 of matrix is a pure rotation matrix (i.e. unscaled). Sets

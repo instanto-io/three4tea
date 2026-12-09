@@ -7,19 +7,17 @@ OrbitControls. It exercises texture loading, transparency, alpha testing, plane 
 renderer loop through the three4tea bindings.
 
 Served at **`/logos/`** next to the sphere demo. The page loads three.js from
-`../webjars/three/0.187.0/`, so serve the module's `target/site` directory rather than opening the
+`../webjars/three/0.187.0/`, so serve the module's `target/demo-site` directory rather than opening the
 HTML with `file://`.
 
 ## Build
 
 ```sh
-mvn -o -pl three4g-logos -am package
-java tools/Serve.java 8248 three4g-logos/target/site
+mvn -pl three4g-logos -am package
+java tools/Serve.java 8248 three4g-logos/target/demo-site
 ```
 
 Open <http://127.0.0.1:8248/logos/>.
-
-The checked-in `../../docs/logos/` directory is the static copy used by GitHub Pages.
 
 ## Brand marks
 

@@ -22,34 +22,34 @@ public class PerspectiveCamera extends Camera {
    * Camera frustum aspect ratio, usually the canvas width / canvas height. Default is 1 (square
    * canvas).
    */
-  public float aspect;
+  public double aspect;
 
   /**
    * Camera frustum far plane. Default is 2000.
    *
    * <p>The valid range is between the current value of the near plane and infinity.
    */
-  public float far;
+  public double far;
 
   /**
    * Film size used for the larger axis. Default is 35 (millimeters). This parameter does not
    * influence the projection matrix unless .filmOffset is set to a nonzero value.
    */
-  public float filmGauge;
+  public double filmGauge;
 
   /** Horizontal off-center offset in the same unit as .filmGauge. Default is 0. */
-  public float filmOffset;
+  public double filmOffset;
 
   /**
    * Object distance used for stereoscopy and depth-of-field effects. This parameter does not
    * influence the projection matrix unless a StereoCamera is being used. Default is 10.
    */
-  public float focus;
+  public double focus;
 
   /**
    * Camera frustum vertical field of view, from bottom to top of view, in degrees. Default is 50.
    */
-  public float fov;
+  public double fov;
 
   /**
    * Used to test whether this or derived classes are PerspectiveCameras. Default is true.
@@ -65,7 +65,7 @@ public class PerspectiveCamera extends Camera {
    * that, unlike for the OrthographicCamera, 0 is not a valid value for a PerspectiveCamera's near
    * plane.
    */
-  public float near;
+  public double near;
 
   /**
    * Frustum window specification or null. This is set using the .setViewOffset method and cleared
@@ -74,7 +74,7 @@ public class PerspectiveCamera extends Camera {
   public Object view;
 
   /** Gets or sets the zoom factor of the camera. Default is 1. */
-  public float zoom;
+  public double zoom;
 
   public PerspectiveCamera() {}
 
@@ -82,21 +82,21 @@ public class PerspectiveCamera extends Camera {
    * @param fov — Camera frustum vertical field of view. Together these define the camera's viewing
    *     frustum.
    */
-  public PerspectiveCamera(float fov) {}
+  public PerspectiveCamera(double fov) {}
 
   /**
    * @param fov — Camera frustum vertical field of view.
    * @param aspect — Camera frustum aspect ratio. Together these define the camera's viewing
    *     frustum.
    */
-  public PerspectiveCamera(float fov, float aspect) {}
+  public PerspectiveCamera(double fov, double aspect) {}
 
   /**
    * @param fov — Camera frustum vertical field of view.
    * @param aspect — Camera frustum aspect ratio.
    * @param near — Camera frustum near plane. Together these define the camera's viewing frustum.
    */
-  public PerspectiveCamera(float fov, float aspect, float near) {}
+  public PerspectiveCamera(double fov, double aspect, double near) {}
 
   /**
    * @param fov — Camera frustum vertical field of view.
@@ -104,7 +104,7 @@ public class PerspectiveCamera extends Camera {
    * @param near — Camera frustum near plane.
    * @param far — Camera frustum far plane. Together these define the camera's viewing frustum.
    */
-  public PerspectiveCamera(float fov, float aspect, float near, float far) {}
+  public PerspectiveCamera(double fov, double aspect, double near, double far) {}
 
   /** Removes any offset set by the .setViewOffset method. */
   public native void clearViewOffset();
@@ -112,32 +112,32 @@ public class PerspectiveCamera extends Camera {
   /**
    * Returns the current vertical field of view angle in degrees considering .zoom.
    *
-   * @return as float value
+   * @return as double value
    */
-  public native float getEffectiveFOV();
+  public native double getEffectiveFOV();
 
   /**
    * Returns the height of the image on the film. If .aspect is less than or equal to one (portrait
    * format), the result equals .filmGauge.
    *
-   * @return as float value
+   * @return as double value
    */
-  public native float getFilmHeight();
+  public native double getFilmHeight();
 
   /**
    * Returns the width of the image on the film. If .aspect is greater than or equal to one
    * (landscape format), the result equals .filmGauge.
    *
-   * @return as float value
+   * @return as double value
    */
-  public native float getFilmWidth();
+  public native double getFilmWidth();
 
   /**
    * Returns the focal length of the current .fov in respect to .filmGauge.
    *
-   * @return as float value
+   * @return as double value
    */
-  public native float getFocalLength();
+  public native double getFocalLength();
 
   /**
    * Sets the FOV by focal length in respect to the current .filmGauge.
@@ -146,7 +146,7 @@ public class PerspectiveCamera extends Camera {
    *
    * @param focalLength By default, the focal length is specified for a 35mm (full frame) camera.
    */
-  public native void setFocalLength(float focalLength);
+  public native void setFocalLength(double focalLength);
 
   /**
    * Sets an offset in a larger frustum. This is useful for multi-window or
@@ -172,16 +172,16 @@ public class PerspectiveCamera extends Camera {
    * @param height — height of subcamera
    */
   public native void setViewOffset(
-      float fullWidth, float fullHeight, float x, float y, float width, float height);
+      double fullWidth, double fullHeight, double x, double y, double width, double height);
 
   /** Updates the camera projection matrix. Must be called after any change of parameters. */
   public native void updateProjectionMatrix();
 
   /** Writes the view bounds at the supplied distance into two Vector2 targets. */
-  public native void getViewBounds(float distance, Vector2 minTarget, Vector2 maxTarget);
+  public native void getViewBounds(double distance, Vector2 minTarget, Vector2 maxTarget);
 
   /** Writes the view size at the supplied distance into the target. */
-  public native Vector2 getViewSize(float distance, Vector2 target);
+  public native Vector2 getViewSize(double distance, Vector2 target);
 
   /**
    * Return camera data in JSON format.

@@ -8,6 +8,9 @@ import org.treblereel.gwt.three4g.math.Color;
 import org.treblereel.gwt.three4g.math.Plane;
 
 /**
+ * The base of all materials. It holds the settings every material shares, such as opacity,
+ * transparency and which sides of a surface are drawn.
+ *
  * @author Dmitrii Tikhomirov Created by treblereel on 2/27/18.
  */
 @JsType(isNative = true, namespace = "THREE")
@@ -17,7 +20,7 @@ public class Material extends EventDispatcher {
    * Sets the alpha value to be used when running an alpha test. The material will not be renderered
    * if the opacity is lower than this value. Default is 0.
    */
-  public float alphaTest;
+  public double alphaTest;
 
   /** Whether to use alpha hashing for transparent materials. Default is false. */
   public boolean alphaHash;
@@ -26,7 +29,7 @@ public class Material extends EventDispatcher {
   public boolean alphaToCoverage;
 
   /** Multiplies the alpha value when blending. Default is 1. */
-  public float blendAlpha;
+  public double blendAlpha;
 
   /** The blend colour used with custom blending. Default is black. */
   public Color blendColor;
@@ -196,7 +199,7 @@ public class Material extends EventDispatcher {
    * not set to true, the material will remain fully opaque and this value will only affect its
    * color. Default is 1.0.
    */
-  public float opacity;
+  public double opacity;
 
   /**
    * Whether to use polygon offset. Default is false. This corresponds to the GL_POLYGON_OFFSET_FILL

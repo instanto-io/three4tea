@@ -12,14 +12,13 @@ rhombic prisms with diamond-shaped top and bottom faces. The three objects sit o
 and sway independently under OrbitControls.
 
 ```sh
-mvn -o -pl three4g-logos3d -am package
-java tools/Serve.java 8253 three4g-logos3d/target/site
+mvn -pl three4g-logos3d -am package
+java tools/Serve.java 8253 three4g-logos3d/target/demo-site
 ```
 
 Open <http://127.0.0.1:8253/logos3d/>.
 
-The planar texture version remains at `/logos/`. The checked-in `../../docs/logos3d/` directory is
-the static copy used by GitHub Pages.
+The planar texture version remains at `/logos/`.
 
 ## Brand marks
 

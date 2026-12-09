@@ -50,7 +50,7 @@ public class ShaderMaterial extends Material {
    * Controls wireframe thickness. Default is 1. Due to limitations in the ANGLE layer, on Windows
    * platforms linewidth will always be 1 regardless of the set value.
    */
-  public float linewidth;
+  public double linewidth;
 
   /** Define whether the material is rendered with flat shading. Default is false. */
   public boolean flatShading;
@@ -102,7 +102,7 @@ public class ShaderMaterial extends Material {
    * Controls wireframe thickness. Default is 1. Due to limitations in the ANGLE layer, on Windows
    * platforms linewidth will always be 1 regardless of the set value.
    */
-  public float wireframeLinewidth;
+  public double wireframeLinewidth;
 
   public ShaderMaterial() {}
 

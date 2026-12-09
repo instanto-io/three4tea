@@ -9,6 +9,9 @@ import org.treblereel.gwt.three4g.math.Euler;
 import org.treblereel.gwt.three4g.textures.Texture;
 
 /**
+ * A material that draws flat colour or a texture without lighting, so it looks the same however the
+ * scene is lit.
+ *
  * @author Dmitrii Tikhomirov Created by treblereel on 3/7/18.
  */
 @JsType(isNative = true, namespace = "THREE")
@@ -33,7 +36,7 @@ public class MeshBasicMaterial extends Material {
   public Texture aoMap;
 
   /** Intensity of the ambient occlusion effect. Default is 1. Zero is no occlusion effect. */
-  public float aoMapIntensity;
+  public double aoMapIntensity;
 
   /** Color of the material, by default set to white (0xffffff). */
   public Color color;
@@ -67,7 +70,7 @@ public class MeshBasicMaterial extends Material {
   public Texture lightMap;
 
   /** Intensity of the baked light. Default is 1. */
-  public float lightMapIntensity;
+  public double lightMapIntensity;
 
   /** The color map. Default is null. */
   public Texture map;
@@ -78,14 +81,14 @@ public class MeshBasicMaterial extends Material {
    * THREE.EquirectangularRefractionMapping. The refraction ratio should not exceed 1. Default is
    * 0.98.
    */
-  public float reflectivity;
+  public double reflectivity;
 
   /**
    * The index of refraction (IOR) of air (approximately 1) divided by the index of refraction of
    * the material. It is used with environment mapping modes CubeRefractionMapping and
    * EquirectangularRefractionMapping. The refraction ratio should not exceed 1. Default is 0.98.
    */
-  public float refractionRatio;
+  public double refractionRatio;
 
   /** Specular map used by the material. Default is null. */
   public Texture specularMap;
@@ -115,7 +118,7 @@ public class MeshBasicMaterial extends Material {
    * <p>Due to limitations in the ANGLE layer, on Windows platforms linewidth will always be 1
    * regardless of the set value.
    */
-  public float wireframeLinewidth;
+  public double wireframeLinewidth;
 
   @JsConstructor
   public MeshBasicMaterial() {}
@@ -123,15 +126,29 @@ public class MeshBasicMaterial extends Material {
   @JsConstructor
   public MeshBasicMaterial(MeshBasicMaterialParameters meshBasicMaterialParameters) {}
 
+  /**
+   * Sets the colour from a hex value such as {@code 0x2da6d7}, keeping the same {@link Color}
+   * object.
+   *
+   * @param color the colour as {@code 0xRRGGBB}
+   * @return this material
+   */
   @JsOverlay
   public final MeshBasicMaterial setColor(int color) {
-    this.color = new Color(color);
+    this.color.setHex(color);
     return this;
   }
 
+  /**
+   * Copies {@code color} into this material's colour, so later changes to {@code color} do not
+   * affect the material.
+   *
+   * @param color the colour to copy
+   * @return this material
+   */
   @JsOverlay
   public final MeshBasicMaterial setColor(Color color) {
-    this.color = color;
+    this.color.copy(color);
     return this;
   }
 }

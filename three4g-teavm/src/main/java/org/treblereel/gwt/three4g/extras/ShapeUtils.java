@@ -15,7 +15,7 @@ public class ShapeUtils {
   private ShapeUtils() {}
 
   /** Returns the signed area of a polygon. */
-  public static native float area(Vector2[] contour);
+  public static native double area(Vector2[] contour);
 
   /** Returns whether the polygon's vertices wind clockwise. */
   public static native boolean isClockWise(Vector2[] pts);

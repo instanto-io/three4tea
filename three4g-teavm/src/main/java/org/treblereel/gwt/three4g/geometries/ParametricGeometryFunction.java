@@ -9,5 +9,5 @@ import org.treblereel.gwt.three4g.math.Vector3;
 @JsFunction
 @FunctionalInterface
 public interface ParametricGeometryFunction {
-  Vector3 call(float u, float v);
+  Vector3 call(double u, double v);
 }

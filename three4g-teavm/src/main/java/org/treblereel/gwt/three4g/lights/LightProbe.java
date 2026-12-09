@@ -36,5 +36,5 @@ public class LightProbe extends Light {
    * @param sh - (optional) An instance of SphericalHarmonics3.
    * @param intensity - (optional) Numeric value of the light probe's intensity. Default is 1.
    */
-  public LightProbe(SphericalHarmonics3 sh, float intensity) {}
+  public LightProbe(SphericalHarmonics3 sh, double intensity) {}
 }

@@ -1,50 +1,74 @@
 # Building three4tea
 
-## Prerequisites
+## What you need
 
-- JDK 17+ (the TeaVM demo uses Java 21).
-- Maven 3.9+.
-- Node.js with `npx` for the optional Terser step.
-- The Instanto TeaVM parent POMs (`instanto-org-pom`, `instanto-teavm-pom`) available in the local
-  Maven repository or a configured repository.
-- [teavm-compat](https://github.com/instanto-io/teavm-compat) installed locally:
-  `mvn install` in that repository.
+- JDK 21. The build checks for it.
+- Maven 3.9 or later.
+- Access to the Instanto snapshot repository. The parent POMs (`instanto-org-pom`,
+  `instanto-teavm-pom`) and the [teavm-compat](https://github.com/instanto-io/teavm-compat)
+  libraries are public, but they are snapshots published to `packages.instanto.io`, not Maven
+  Central. Add that repository to your Maven settings, as
+  [`.github/maven-settings.xml`](.github/maven-settings.xml) does for CI, or build with it:
 
-The parent POMs and `teavm-compat` are public, but their versions are still snapshots. A public
-release of those parents and compat artifacts is the prerequisite for a fully public,
-one-command build; until then, build against the snapshots.
+  ```sh
+  mvn --settings .github/maven-settings.xml install
+  ```
 
-## Build the library and example
+  The settings file reads a user name and token from `FORGEJO_PACKAGE_USER` and
+  `FORGEJO_PACKAGE_TOKEN`.
+
+## Build and see the demos
 
 ```sh
 mvn install
-mvn -pl three4g-demo -am package
-java tools/Serve.java 8241 three4g-demo/target/site
+java tools/Serve.java
 ```
 
-Open <http://127.0.0.1:8241/>. The example is a slowly turning box of lit spheres with a point
-cloud, grid and edges. Drag to turn and scroll to zoom; that is OrbitControls.
+Open <http://127.0.0.1:8241/>. `mvn install` builds the library and every demo, collects the demos
+into one site in `three4g-site/target/site`, and opens each page in Chromium and WebKit to check it
+draws. `tools/Serve.java` serves that site on your machine only.
 
-## Bundles and source maps
+The first page is a slowly turning box of lit spheres with a point cloud, a grid and edges: drag to
+turn it and scroll to zoom. Links at the bottom of each page lead to the others.
 
-The TeaVM build runs with `minifying=false` and Terser does the JavaScript minification in
-`prepare-package`:
+To build without the browser tests, add `-DskipITs`. The first run downloads the browsers the tests
+use.
+
+## Readable JavaScript and source maps
+
+Everyday builds leave the demo JavaScript readable and write a source map beside it, so the
+browser's debugger shows the Java source. A release build, `mvn -Prelease install`, also minifies
+the JavaScript with Terser, which needs Node.js and `npx`. Property names are never mangled, because
+the code reaches three.js through them.
+
+## Checks the build runs
+
+- **SpotBugs** runs on every module. Findings of high priority fail the build. The patterns that
+  only describe how bindings must be declared are filtered in
+  [`spotbugs-exclude.xml`](spotbugs-exclude.xml), with the reason.
+- **The enforcer** requires JDK 21 and dependencies that agree on their versions.
+- **Spotless** formats the Java sources with google-java-format before compiling.
+- **Browser tests** in `three4g-site` open every page and the binding checks page.
+
+CI runs these on every pull request, and then the API audit:
 
 ```sh
-npx --yes --package=terser@5.51.2 terser demo.js --compress --mangle --comments false --output demo.js
+java tools/ThreeApiAudit.java <three.js directory>
 ```
 
-Property names are not mangled because three.js interop addresses them. No source maps are emitted
-by default; the TeaVM `sourceMapsGenerated` option is off and Terser is not passed `--source-map`.
-Pass `-Dinstanto.terser.skip=true` when Node is unavailable.
+The three.js directory is `META-INF/resources/webjars/three/0.187.0` unpacked from the WebJar. The
+audit lists Java declarations that three.js does not have, apart from the known exceptions in
+[`tools/audit-exceptions.json`](tools/audit-exceptions.json), and fails if it finds any.
 
-## Release checklist
+## Publishing
 
-Before a public Maven release:
+When `main` changes, CI publishes snapshots to `packages.instanto.io`, and publishes the site to
+GitHub Pages once the browser tests pass. Running the workflow by hand on `main` publishes the
+site again.
 
-- publish or vendor the Instanto TeaVM parent POMs so the build does not need private snapshots;
-- publish the `teavm-compat` artifacts used by the dependencies;
-- decide the final group/artifact coordinates (`io.instanto:three4g-teavm` today);
-- produce sources and Javadoc JARs, sign them and deploy to the chosen repository;
-- run the API audit and the browser demo against the exact three.js WebJar version;
-- update [MIGRATION.md](MIGRATION.md) with the target revision and any known gaps.
+Before a release to Maven Central:
+
+- release the Instanto parent POMs and the teavm-compat artifacts, so the build needs no snapshots;
+- decide the final coordinates (`io.instanto:three4g-teavm` today);
+- run the full build, including the audit and browser tests, against the exact three.js WebJar;
+- update [MIGRATION.md](MIGRATION.md) with the release and any known gaps.

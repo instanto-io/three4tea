@@ -1,67 +1,93 @@
 # Architecture
 
-three4tea is a thin Java API over the real three.js runtime. There is no Java reimplementation of
-the renderer: Java objects are JavaScript objects, and TeaVM emits the calls that drive r187.
+three4tea is a thin Java layer over the real three.js. Nothing is reimplemented in Java: a Java
+`Mesh` *is* the JavaScript mesh, and calling a Java method calls the three.js method of the same
+name. TeaVM, which compiles the Java to JavaScript, writes those calls directly.
 
-## The source-adapter approach
+## From Java declarations to TeaVM code
 
-The port starts from three4g's JsInterop declarations in
-`three4g-teavm/src/main/java/org/treblereel/gwt/three4g`. At build time the
-`teavm-compat` source adapter rewrites those declarations into TeaVM JSO classes. The published
-artifact therefore contains TeaVM-compatible classes with the original three4g package and class
-names.
+The Java classes in `three4g-teavm/src/main/java/org/treblereel/gwt/three4g` describe three.js:
+each class, field and method stands for one in three.js. They are written in the style three4g used
+for GWT, with JsInterop annotations, which are GWT's way of saying "this Java class is really a
+JavaScript one".
 
-Why this shape?
-
-- three4g already described the three.js API in Java, with the right names, overloads and
-  inheritance. Reusing it preserves source compatibility and avoids hand-writing hundreds of JSO
-  interfaces.
-- TeaVM and GWT both consume Java classes but need different interop annotations. The adapter
-  keeps one source tree declarative and lets the TeaVM build own the annotation details.
-- `upstream.json` records the three4g sources JAR the port started from and the files deliberately
-  left out, so the provenance is auditable.
-
-The GWT API compatibility modules (`gwt-user-compat`, `gwt-resources-compat-maven-plugin`,
-`elemental2-compat`, `jsinterop-base-compat`) come from `teavm-compat`. They are TeaVM adaptations
-of GWT-shaped APIs, not GWT itself.
-
-## Runtime loading
-
-`ThreeResources` handles the browser side:
-
-1. It locates the three.js WebJar (`org.webjars.npm:three:0.187.0`).
-2. It imports `build/three.module.js` and its `build/three.core.js` dependency as ES modules.
-3. It copies the module exports onto a global `THREE` object, which the bindings address.
-4. Addon modules listed by the caller (for example `OrbitControls.MODULE`) are imported through an
-   import map and their exports are added to the same global.
+TeaVM uses its own annotations for the same idea, called JSO. So the build does not compile these
+files directly. First, the source adapter from
+[teavm-compat](https://github.com/instanto-io/teavm-compat) rewrites them with TeaVM's annotations
+into `target/teavm-sources`, and that copy is what gets compiled and published. Class and package
+names do not change.
 
 ```text
-Java API (three4g package names)
+Java declarations (three4g style, JsInterop)
         │
-        ▼
-teavm-compat source adapter
-        │  JsInterop → TeaVM JSO
-        ▼
-TeaVM JavaScript output ───► global THREE ───► three.js r187 ES modules
+        ▼  teavm-compat source adapter
+TeaVM declarations (JSO), target/teavm-sources
+        │
+        ▼  TeaVM, in your application's build
+JavaScript ───► global THREE ───► three.js release 187
 ```
 
-The constants in `THREE` are generated from the r187 module exports, so values such as colour
-spaces, tone mapping, shadow-map types and texture formats match the runtime rather than r108.
+Why work this way?
+
+- three4g already described the three.js API in Java, with the right names, overloads and
+  inheritance. Reusing it keeps code written for three4g working, and saves writing hundreds of
+  declarations by hand.
+- One set of plain declarations stays readable, and the TeaVM-specific details live in one build
+  step.
+- `three4g-teavm/upstream.json` records the three4g sources the port started from, with a checksum,
+  and the files left out.
+
+The build also writes `ThreeVersion` into the adapted copy, from the POM's `three.version`, so the
+code and the WebJar always name the same three.js release.
+
+The GWT compatibility libraries the bindings use (`elemental2-compat`, `jsinterop-base-compat`,
+`gwt-user-compat`) also come from teavm-compat. They are TeaVM versions of GWT's APIs, not GWT
+itself.
+
+## How the page loads three.js
+
+three.js release 187 is published only as JavaScript modules, which a page imports rather than
+includes with a script tag. `ThreeResources.whenReady` handles this:
+
+1. It adds an *import map* to the page: a small JSON block that tells the browser which file the
+   name `three` means. Addons import three.js by that name, so they get the same copy.
+2. It imports `build/three.module.js` from the three.js directory, by default
+   `webjars/three/0.187.0/` next to the page. Your build must copy the files there from the
+   `org.webjars.npm:three` WebJar.
+3. It copies everything three.js exports onto one global object, `THREE`. The Java declarations
+   address that object: `new Mesh()` in Java becomes `new THREE.Mesh()` in JavaScript.
+4. It imports each addon you list, such as `OrbitControls.MODULE`, and adds its exports to `THREE`
+   too.
+
+Browsers ignore an import map added after any module has started loading, so call `whenReady`
+before the page loads other modules. For the same reason the three.js directory is fixed by the
+first call. A file that fails to load is tried again on the next call.
+
+The constants in `THREE`, such as colour spaces and tone-mapping modes, are declared from release
+187's exports, so their values match the release you load.
 
 ## Repository map
 
 | Path | What it is |
 |---|---|
-| `three4g-teavm/src/main/java` | JsInterop declarations, adapted at build time. |
-| `three4g-teavm/src/main/resources` | Resources used by the library. |
-| `three4g-teavm/upstream.json` | Three4g source provenance and omissions. |
-| `three4g-demo` | TeaVM application that exercises the bindings in a browser. |
-| `tools/ThreeApiAudit.java` | Compares declared members with a three.js release's sources. |
+| `three4g-teavm/src/main/java` | The declarations, adapted at build time. |
+| `three4g-teavm/src/main/java-templates` | `ThreeVersion`, filled in by the build. |
+| `three4g-teavm/upstream.json` | Where the three4g sources came from, and what was left out. |
+| `three4g-demo-support` | Page code the demos share. |
+| `three4g-demo-parent` | The build the demos share: TeaVM, the page, and the three.js files. |
+| `three4g-demo`, `three4g-logos`, `three4g-logos3d`, `three4g-teapot`, `three4g-gltf`, `three4g-lidar` | The demos. |
+| `three4g-site` | Collects the demos into one site, and its browser tests. |
+| `tools/ThreeApiAudit.java` | Compares the declarations with the three.js source. |
+| `tools/audit-exceptions.json` | Audit reports that are expected, each with its reason. |
+| `tools/Serve.java` | Serves the built site on your machine. |
 
 ## What "bound" means
 
-A bound class is a Java type with the members the demo or a downstream project needs. The audit
-script reports declarations that no longer exist in the target three.js release; the remaining
-reports for r187 are checked exceptions documented in the main project notes (objects, internal
-types and properties that the script cannot read statically). It is a maintenance tool, not a
-proof of behavioural coverage. Browser tests are the proof for the paths the demo exercises.
+A class is *bound* when a Java type exists for it with the members our demos and users need. It
+does not mean every three.js member is there.
+
+`tools/ThreeApiAudit.java` checks the opposite direction: it lists Java members that three.js
+release 187 does not have. A few reports are expected, because the script cannot see some
+definitions; these are listed in `tools/audit-exceptions.json` with the reason. The audit only
+compares names. The browser tests show the bindings work: they open every demo, and a checks page
+calls the bindings against the real three.js and compares the results.

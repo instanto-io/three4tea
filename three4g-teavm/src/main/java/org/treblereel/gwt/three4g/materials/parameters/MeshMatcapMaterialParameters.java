@@ -22,7 +22,7 @@ public class MeshMatcapMaterialParameters {
 
   public Texture bumpMap;
 
-  public float bumpScale;
+  public double bumpScale;
 
   public Texture normalMap;
 
@@ -32,9 +32,9 @@ public class MeshMatcapMaterialParameters {
 
   public Texture displacementMap;
 
-  public float displacementScalee;
+  public double displacementScalee;
 
-  public float displacementBias;
+  public double displacementBias;
 
   public boolean skinning;
 

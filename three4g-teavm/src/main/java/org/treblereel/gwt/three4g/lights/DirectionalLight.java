@@ -71,7 +71,7 @@ public class DirectionalLight extends Light {
    * @param intensity - (optional) numeric value of the light's strength/intensity. Default is 1.
    */
   @JsConstructor
-  public DirectionalLight(int color, float intensity) {}
+  public DirectionalLight(int color, double intensity) {}
 
   /**
    * Copies value of all the properties from the source to this DirectionalLight.

@@ -16,5 +16,5 @@ public class DodecahedronGeometry extends BufferGeometry<DodecahedronGeometry> {
   public DodecahedronGeometryParameters parameters;
 
   @JsConstructor
-  public DodecahedronGeometry(float radius, int detail) {}
+  public DodecahedronGeometry(double radius, int detail) {}
 }

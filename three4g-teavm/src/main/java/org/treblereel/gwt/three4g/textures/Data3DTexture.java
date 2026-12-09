@@ -15,19 +15,7 @@ public class Data3DTexture extends Texture {
 
   public boolean isData3DTexture;
 
-  public Object image;
-
-  public int magFilter;
-
-  public int minFilter;
-
   public int wrapR;
-
-  public boolean generateMipmaps;
-
-  public boolean flipY;
-
-  public int unpackAlignment;
 
   @JsConstructor
   public Data3DTexture() {}

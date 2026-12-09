@@ -32,8 +32,8 @@ public class DepthTexture extends Texture {
    */
   @JsConstructor
   public DepthTexture(
-      float width,
-      float height,
+      double width,
+      double height,
       int type,
       int mapping,
       int wrapS,

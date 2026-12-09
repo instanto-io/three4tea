@@ -34,7 +34,7 @@ public abstract class CurvePath extends Curve {
   /**
    * Adds together the lengths of the curves in the .curves array.
    *
-   * @return curve length as float value
+   * @return curve length as double value
    */
-  public native float getCurveLengths();
+  public native double getCurveLengths();
 }

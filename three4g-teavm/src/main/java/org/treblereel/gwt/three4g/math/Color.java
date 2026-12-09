@@ -7,6 +7,9 @@ import org.treblereel.gwt.three4g.core.BufferAttribute;
 import org.treblereel.gwt.three4g.core.PropertyHolder;
 
 /**
+ * A colour as red, green and blue values from 0 to 1. Create one from a hex value such as {@code
+ * 0x2da6d7}, a CSS colour string or separate components.
+ *
  * @author Dmitrii Tikhomirov Created by treblereel on 2/28/18.
  */
 @JsType(isNative = true, namespace = "THREE")
@@ -19,13 +22,13 @@ public class Color extends PropertyHolder {
   public boolean isColor;
 
   /** Red channel value between 0 and 1. Default is 1. */
-  public float r;
+  public double r;
 
   /** Green channel value between 0 and 1. Default is 1. */
-  public float g;
+  public double g;
 
   /** Blue channel value between 0 and 1. Default is 1. */
-  public float b;
+  public double b;
 
   /** The named CSS colour table, keyed by lower-case colour name. */
   public static PropertyHolder NAMES;
@@ -49,13 +52,13 @@ public class Color extends PropertyHolder {
   public Color() {}
 
   @JsConstructor
-  public Color(float r) {}
+  public Color(double r) {}
 
   @JsConstructor
   public Color(String color) {}
 
   @JsConstructor
-  public Color(float r, float g, float b) {}
+  public Color(double r, double g, double b) {}
 
   /**
    * Adds the RGB values of color to the RGB values of this color.
@@ -80,10 +83,10 @@ public class Color extends PropertyHolder {
   /**
    * Adds s to the RGB values of this color.
    *
-   * @param s float
+   * @param s double
    * @return Color
    */
-  public native Color addScalar(float s);
+  public native Color addScalar(double s);
 
   /**
    * Returns a new Color with the same r, g and b values as this one.
@@ -136,6 +139,9 @@ public class Color extends PropertyHolder {
    * Compares the RGB values of color with those of this object. Returns true if they are the same,
    * false otherwise.
    *
+   * <p>This is three.js's own comparison. It does not override {@link Object#equals(Object)}, which
+   * still compares identity, so call it with this type, not {@code Object}.
+   *
    * @param color Colot to compare
    * @return boolean
    */
@@ -176,13 +182,12 @@ public class Color extends PropertyHolder {
   public native String getHexString();
 
   /**
-   * Convert this Color's r, g and b values to HSL format and returns an object of the form: { h: 0,
-   * s: 0, l: 0 }
+   * Writes this colour as hue, saturation and lightness, each from 0 to 1, into {@code target}.
    *
-   * @param obj Object
-   * @return Object
+   * @param target the object to fill, for example {@code new HSL()}
+   * @return {@code target}
    */
-  public native Object getHSL(Object obj); // TODO
+  public native HSL getHSL(HSL target);
 
   /** Writes this colour's linear RGB values into the supplied target object. */
   public native Object getRGB(Object target);
@@ -206,7 +211,7 @@ public class Color extends PropertyHolder {
    * @param alpha - interpolation factor in the closed interval [0, 1].
    * @return Color
    */
-  public native Color lerp(Color color, float alpha);
+  public native Color lerp(Color color, double alpha);
 
   /**
    * Linearly interpolates this color's HSL values toward the HSL values of the passed argument. It
@@ -219,10 +224,10 @@ public class Color extends PropertyHolder {
    * @param alpha - interpolation factor in the closed interval [0, 1].
    * @return Color
    */
-  public native Color lerpHSL(Color color, float alpha);
+  public native Color lerpHSL(Color color, double alpha);
 
   /** Sets this colour to the interpolation of two colours. */
-  public native Color lerpColors(Color color1, Color color2, float alpha);
+  public native Color lerpColors(Color color1, Color color2, double alpha);
 
   /**
    * Multiplies this color's RGB values by the given color's RGB values.
@@ -238,7 +243,7 @@ public class Color extends PropertyHolder {
    * @param scalar Scalar
    * @return Color
    */
-  public native Color multiplyScalar(float scalar);
+  public native Color multiplyScalar(double scalar);
 
   /**
    * Adds the given h, s, and l to this color's values. Internally, this converts the color's r, g
@@ -249,7 +254,7 @@ public class Color extends PropertyHolder {
    * @param l lightness
    * @return Color
    */
-  public native Color offsetHSL(float h, float s, float l);
+  public native Color offsetHSL(double h, double s, double l);
 
   /**
    * Color, Hex or String
@@ -278,7 +283,7 @@ public class Color extends PropertyHolder {
    * @param l lightness
    * @return Color
    */
-  public native Color setHSL(float h, float s, float l);
+  public native Color setHSL(double h, double s, double l);
 
   /**
    * Sets this color from RGB values.
@@ -288,7 +293,7 @@ public class Color extends PropertyHolder {
    * @param b — Blue channel value between 0.0 and 1.0.
    * @return Color
    */
-  public native Color setRGB(float r, float g, float b);
+  public native Color setRGB(double r, double g, double b);
 
   /** Sets this colour from a named CSS colour. */
   public native Color setColorName(String style);
@@ -300,7 +305,7 @@ public class Color extends PropertyHolder {
   public native Color setFromVector3(Vector3 vector3);
 
   /** Sets all RGB components to the same scalar value. */
-  public native Color setScalar(float scalar);
+  public native Color setScalar(double scalar);
 
   /**
    * Sets this color from a CSS-style string. For example, "rgb(250, 0,0)", "rgb(100%, 0%, 0%)",

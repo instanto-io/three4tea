@@ -99,7 +99,7 @@ public class AbstractGeometry<T> extends EventDispatcher {
    * @param radians the rotation in radians
    * @return this geometry
    */
-  public native T rotateX(float radians);
+  public native T rotateX(double radians);
 
   /**
    * Rotates the geometry about the Y axis.
@@ -107,7 +107,7 @@ public class AbstractGeometry<T> extends EventDispatcher {
    * @param radians the rotation in radians
    * @return this geometry
    */
-  public native T rotateY(float radians);
+  public native T rotateY(double radians);
 
   /**
    * Rotates the geometry about the Z axis.
@@ -115,7 +115,7 @@ public class AbstractGeometry<T> extends EventDispatcher {
    * @param radians the rotation in radians
    * @return this geometry
    */
-  public native T rotateZ(float radians);
+  public native T rotateZ(double radians);
 
   /**
    * Scales the geometry data.
@@ -125,7 +125,7 @@ public class AbstractGeometry<T> extends EventDispatcher {
    * @param z the Z scale
    * @return this geometry
    */
-  public native T scale(float x, float y, float z);
+  public native T scale(double x, double y, double z);
 
   /** Converts the geometry to three.js JSON format. */
   public native String toJSON();
@@ -141,5 +141,5 @@ public class AbstractGeometry<T> extends EventDispatcher {
    * @param z the Z offset
    * @return this geometry
    */
-  public native T translate(float x, float y, float z);
+  public native T translate(double x, double y, double z);
 }

@@ -36,7 +36,7 @@ public class MeshBasicMaterialParameters extends MaterialParameters {
   public Texture aoMap;
 
   /** Intensity of the ambient occlusion effect. Default is 1. Zero is no occlusion effect. */
-  public float aoMapIntensity;
+  public double aoMapIntensity;
 
   /** Color of the material, by default set to white (0xffffff). */
   public Color color;
@@ -59,7 +59,7 @@ public class MeshBasicMaterialParameters extends MaterialParameters {
   public Texture lightMap;
 
   /** Intensity of the baked light. Default is 1. */
-  public float lightMapIntensity;
+  public double lightMapIntensity;
 
   /** Whether the material is affected by lights. Default is false. */
   public boolean lights;
@@ -76,14 +76,14 @@ public class MeshBasicMaterialParameters extends MaterialParameters {
    * THREE.EquirectangularRefractionMapping. The refraction ratio should not exceed 1. Default is
    * 0.98.
    */
-  public float reflectivity;
+  public double reflectivity;
 
   /**
    * The index of refraction (IOR) of air (approximately 1) divided by the index of refraction of
    * the material. It is used with environment mapping modes CubeRefractionMapping and
    * EquirectangularRefractionMapping. The refraction ratio should not exceed 1. Default is 0.98.
    */
-  public float refractionRatio;
+  public double refractionRatio;
 
   /** Define whether the material uses skinning. Default is false. */
   public boolean skinning;
@@ -116,5 +116,5 @@ public class MeshBasicMaterialParameters extends MaterialParameters {
    * <p>Due to limitations in the ANGLE layer, on Windows platforms linewidth will always be 1
    * regardless of the set value.
    */
-  public float wireframeLinewidth;
+  public double wireframeLinewidth;
 }

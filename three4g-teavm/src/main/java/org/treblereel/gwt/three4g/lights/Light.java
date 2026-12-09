@@ -25,7 +25,7 @@ public class Light extends Object3D {
   public Color color;
 
   /** numeric value of the light's strength/intensity. Default is 1. */
-  public float intensity;
+  public double intensity;
 
   /**
    * Creates a new Light. Note that this is not intended to be called directly (use one of derived
@@ -50,7 +50,7 @@ public class Light extends Object3D {
    * @param intensity - numeric value of the light's strength/intensity. Default is 1.
    */
   @JsConstructor
-  public Light(float intensity) {}
+  public Light(double intensity) {}
 
   /**
    * Creates a new Light. Note that this is not intended to be called directly (use one of derived
@@ -60,7 +60,7 @@ public class Light extends Object3D {
    * @param intensity - numeric value of the light's strength/intensity. Default is 1.
    */
   @JsConstructor
-  public Light(int color, float intensity) {}
+  public Light(int color, double intensity) {}
 
   /**
    * Copies the value of color and intensity from the source light into this one.

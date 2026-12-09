@@ -32,7 +32,7 @@ public class CubeCamera extends Object3D {
    * @param far -- The far clipping distance
    * @param cubeResolution -- Sets the length of the cube's edges.
    */
-  public CubeCamera(float near, float far, float cubeResolution) {}
+  public CubeCamera(double near, double far, double cubeResolution) {}
 
   /**
    * Constructs a CubeCamera that contains 6 PerspectiveCameras that render to a
@@ -43,7 +43,7 @@ public class CubeCamera extends Object3D {
    * @param cubeResolution -- Sets the length of the cube's edges.
    * @param options -- CubeCameraOptions
    */
-  public CubeCamera(float near, float far, float cubeResolution, CubeCameraOptions options) {}
+  public CubeCamera(double near, double far, double cubeResolution, CubeCameraOptions options) {}
 
   /**
    * Call this to update the renderTarget.

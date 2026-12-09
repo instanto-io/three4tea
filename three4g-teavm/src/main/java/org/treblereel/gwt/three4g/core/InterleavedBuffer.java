@@ -74,14 +74,14 @@ public class InterleavedBuffer<T extends InterleavedBuffer> {
   public native T copy(InterleavedBuffer source);
 
   /**
-   * Copies data from attribute[index2] to array[index1].
+   * Copies one item from {@code source} into this buffer.
    *
-   * @param index1 as int value
-   * @param index2 as int value
-   * @param attribute object //TODO
-   * @return instance of InterleavedBuffer
+   * @param index1 the item to write in this buffer
+   * @param source the buffer to copy from
+   * @param index2 the item to read from {@code source}
+   * @return this buffer
    */
-  public native T copyAt(int index1, Object attribute, int index2); // TODO check object
+  public native T copyAt(int index1, InterleavedBuffer source, int index2);
 
   /**
    * Stores multiple values in the buffer, reading input values from a specified array.

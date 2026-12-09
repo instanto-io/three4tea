@@ -21,6 +21,54 @@
     TeaVM JSO at build time by teavm-compat. The three.js runtime comes from its WebJar.
   </description>
 
+  <properties>
+    <!-- The compiler reads the adapted copy in target/teavm-sources; Sonar reads the sources we
+         write, so its issues point at files that can be changed. -->
+    <sonar.sources>src/main/java</sonar.sources>
+    <!-- The bindings declare JavaScript objects, so the rules below describe their required shape,
+         not defects. They stay active for every other module. -->
+    <sonar.issue.ignore.multicriteria>b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13</sonar.issue.ignore.multicriteria>
+    <!-- Public static fields are the JavaScript globals and properties three.js reads and writes. -->
+    <sonar.issue.ignore.multicriteria.b1.ruleKey>java:S1444</sonar.issue.ignore.multicriteria.b1.ruleKey>
+    <sonar.issue.ignore.multicriteria.b1.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b1.resourceKey>
+    <!-- Static field names follow three.js, for example THREE.MOUSE. -->
+    <sonar.issue.ignore.multicriteria.b2.ruleKey>java:S3008</sonar.issue.ignore.multicriteria.b2.ruleKey>
+    <sonar.issue.ignore.multicriteria.b2.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b2.resourceKey>
+    <!-- Constant names follow three.js. -->
+    <sonar.issue.ignore.multicriteria.b3.ruleKey>java:S115</sonar.issue.ignore.multicriteria.b3.ruleKey>
+    <sonar.issue.ignore.multicriteria.b3.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b3.resourceKey>
+    <!-- Field names follow three.js, for example ValueTypeName. -->
+    <sonar.issue.ignore.multicriteria.b4.ruleKey>java:S116</sonar.issue.ignore.multicriteria.b4.ruleKey>
+    <sonar.issue.ignore.multicriteria.b4.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b4.resourceKey>
+    <!-- Method names follow three.js, for example AnimationClip.CreateFromMorphTargetSequence. -->
+    <sonar.issue.ignore.multicriteria.b5.ruleKey>java:S100</sonar.issue.ignore.multicriteria.b5.ruleKey>
+    <sonar.issue.ignore.multicriteria.b5.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b5.resourceKey>
+    <!-- Class names follow three.js, for example THREE. -->
+    <sonar.issue.ignore.multicriteria.b6.ruleKey>java:S101</sonar.issue.ignore.multicriteria.b6.ruleKey>
+    <sonar.issue.ignore.multicriteria.b6.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b6.resourceKey>
+    <!-- Public fields are JavaScript properties. -->
+    <sonar.issue.ignore.multicriteria.b7.ruleKey>java:S1104</sonar.issue.ignore.multicriteria.b7.ruleKey>
+    <sonar.issue.ignore.multicriteria.b7.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b7.resourceKey>
+    <!-- equals(Vector3) and the like are the three.js methods; they do not override Object.equals. -->
+    <sonar.issue.ignore.multicriteria.b8.ruleKey>java:S1201</sonar.issue.ignore.multicriteria.b8.ruleKey>
+    <sonar.issue.ignore.multicriteria.b8.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b8.resourceKey>
+    <!-- Some properties are declared again where three.js documents them again; the types match. -->
+    <sonar.issue.ignore.multicriteria.b9.ruleKey>java:S2387</sonar.issue.ignore.multicriteria.b9.ruleKey>
+    <sonar.issue.ignore.multicriteria.b9.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b9.resourceKey>
+    <!-- clone() is the three.js method, not Object.clone. -->
+    <sonar.issue.ignore.multicriteria.b10.ruleKey>java:S1182</sonar.issue.ignore.multicriteria.b10.ruleKey>
+    <sonar.issue.ignore.multicriteria.b10.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b10.resourceKey>
+    <!-- clone() is the three.js method, not Object.clone. -->
+    <sonar.issue.ignore.multicriteria.b11.ruleKey>java:S2975</sonar.issue.ignore.multicriteria.b11.ruleKey>
+    <sonar.issue.ignore.multicriteria.b11.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b11.resourceKey>
+    <!-- equals(T) is the three.js method; hashCode is not involved. -->
+    <sonar.issue.ignore.multicriteria.b12.ruleKey>java:S1206</sonar.issue.ignore.multicriteria.b12.ruleKey>
+    <sonar.issue.ignore.multicriteria.b12.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b12.resourceKey>
+    <!-- Several JavaScript properties share one declaration, as three4g wrote them. -->
+    <sonar.issue.ignore.multicriteria.b13.ruleKey>java:S1659</sonar.issue.ignore.multicriteria.b13.ruleKey>
+    <sonar.issue.ignore.multicriteria.b13.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b13.resourceKey>
+  </properties>
+
   <dependencies>
     <dependency>
       <groupId>org.webjars.npm</groupId>
@@ -61,7 +109,7 @@
       <plugin>
         <groupId>io.instanto</groupId>
         <artifactId>gwt-resources-compat-maven-plugin</artifactId>
-        <version>${compat.version}</version>
+        <version>${teavm-compat.version}</version>
         <executions>
           <execution>
             <id>adapt-three4g</id>
@@ -71,6 +119,31 @@
             <configuration>
               <sourceRoot>${project.basedir}/src/main/java</sourceRoot>
               <outputRoot>${project.build.directory}/teavm-sources</outputRoot>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- ThreeVersion carries three.version from this build into the code, so the default
+           three.js directory always matches the WebJar the bindings were written for. Declared
+           after the adapter, it runs after it in the same phase. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>three-version</id>
+            <phase>process-sources</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/teavm-sources/org/treblereel/gwt/three4g</outputDirectory>
+              <resources>
+                <resource>
+                  <directory>${project.basedir}/src/main/java-templates</directory>
+                  <filtering>true</filtering>
+                </resource>
+              </resources>
             </configuration>
           </execution>
         </executions>

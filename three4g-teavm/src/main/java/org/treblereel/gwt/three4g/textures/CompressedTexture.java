@@ -50,8 +50,8 @@ public class CompressedTexture extends Texture {
   @JsConstructor
   public CompressedTexture(
       Object mipmaps,
-      float width,
-      float height,
+      double width,
+      double height,
       int format,
       int type,
       int mapping,

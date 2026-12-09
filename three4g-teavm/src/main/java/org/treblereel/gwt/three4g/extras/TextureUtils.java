@@ -15,10 +15,10 @@ public class TextureUtils {
   private TextureUtils() {}
 
   /** Scales a texture to contain the supplied aspect ratio. */
-  public static native Texture contain(Texture texture, float aspect);
+  public static native Texture contain(Texture texture, double aspect);
 
   /** Scales a texture to cover the supplied aspect ratio. */
-  public static native Texture cover(Texture texture, float aspect);
+  public static native Texture cover(Texture texture, double aspect);
 
   /** Scales a texture to fill its image. */
   public static native Texture fill(Texture texture);

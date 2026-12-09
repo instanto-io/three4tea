@@ -10,7 +10,7 @@ import jsinterop.annotations.JsType;
 @JsType(isNative = true, namespace = "THREE")
 public class MathUtils {
 
-  public static float DEG2RAD, RAD2DEG;
+  public static double DEG2RAD, RAD2DEG;
 
   /**
    * Clamps the value to be between min and max.
@@ -18,17 +18,17 @@ public class MathUtils {
    * @param value — Value to be clamped.
    * @param min — Minimum value.
    * @param max — Maximum value.
-   * @return float
+   * @return double
    */
-  public static native float clamp(float value, float min, float max);
+  public static native double clamp(double value, double min, double max);
 
   /**
    * Converts degrees to radians.
    *
    * @param degrees - degrees
-   * @return float Rad
+   * @return double Rad
    */
-  public static native float degToRad(float degrees);
+  public static native double degToRad(double degrees);
 
   /**
    * Computes the Euclidean modulo of m % n, that is: ( ( n % m ) + m ) % m
@@ -61,9 +61,9 @@ public class MathUtils {
    * @param x - Start point.
    * @param y - End point.
    * @param t - interpolation factor in the closed interval [0, 1].
-   * @return float
+   * @return double
    */
-  public static native float lerp(float x, float y, float t);
+  public static native double lerp(double x, double y, double t);
 
   /**
    * Linear mapping of x from range [a1, a2] to range [b1, b2].
@@ -73,9 +73,9 @@ public class MathUtils {
    * @param a2 — Maximum value for range A.
    * @param b1 — Minimum value for range B.
    * @param b2 — Maximum value for range B.
-   * @return float
+   * @return double
    */
-  public static native float mapLinear(float x, float a1, float a2, float b1, float b2);
+  public static native double mapLinear(double x, double a1, double a2, double b1, double b2);
 
   /**
    * Returns the smallest power of 2 that is greater than or equal to n.
@@ -96,27 +96,27 @@ public class MathUtils {
   /**
    * Converts radians to degrees.
    *
-   * @param n float
+   * @param n double
    * @return int
    */
-  public static native int radToDeg(float n);
+  public static native int radToDeg(double n);
 
   /**
-   * Random float in the interval low to high.
+   * Random double in the interval low to high.
    *
-   * @param low float low
+   * @param low double low
    * @param high high low
-   * @return float
+   * @return double
    */
-  public static native float randFloat(float low, float high);
+  public static native double randFloat(double low, double high);
 
   /**
-   * Random float in the interval *- range / 2* to *range / 2*.
+   * Random double in the interval *- range / 2* to *range / 2*.
    *
-   * @param range float range
-   * @return float
+   * @param range double range
+   * @return double
    */
-  public static native float randFloatSpread(float range);
+  public static native double randFloatSpread(double range);
 
   /**
    * Random integer in the interval low to high.
@@ -134,7 +134,7 @@ public class MathUtils {
    * @return a value between 0-1 that represents the percentage that x has moved between min and
    *     max, but smoothed or slowed down the closer X is to the min and max.
    */
-  public static native float smoothstep(float x, float min, float max);
+  public static native double smoothstep(double x, double min, double max);
 
   /**
    * @param x - The value to evaluate based on its position between min and max.
@@ -143,5 +143,5 @@ public class MathUtils {
    * @return Returns a value between 0-1. A variation on smoothstep that has zero 1st and 2nd order
    *     derivatives at x=0 and x=1.
    */
-  public static native float smootherstep(float x, float min, float max);
+  public static native double smootherstep(double x, double min, double max);
 }

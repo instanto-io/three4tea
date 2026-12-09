@@ -30,7 +30,7 @@ public class AudioListener extends Object3D {
    * Time delta value for audio entities. Use in context of
    * AudioParam.linearRampToValueAtTimeDefault(). Default is 0.
    */
-  public float timeDelta;
+  public double timeDelta;
 
   /** Create a new AudioListener. */
   public AudioListener() {}
@@ -63,11 +63,11 @@ public class AudioListener extends Object3D {
   /**
    * @return the volume.
    */
-  public native float getMasterVolume();
+  public native double getMasterVolume();
 
   /**
    * @param value Set the volume.
    * @return instance of AudioListener
    */
-  public native AudioListener setMasterVolume(float value);
+  public native AudioListener setMasterVolume(double value);
 }

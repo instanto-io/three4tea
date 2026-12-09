@@ -33,7 +33,7 @@ public class AmbientLight extends Light {
    * @param intensity -- Numeric value of the light's strength/intensity.
    */
   @JsConstructor
-  public AmbientLight(float intensity) {}
+  public AmbientLight(double intensity) {}
 
   /**
    * Creates a new AmbientLight.
@@ -42,5 +42,5 @@ public class AmbientLight extends Light {
    * @param intensity -- Numeric value of the light's strength/intensity.
    */
   @JsConstructor
-  public AmbientLight(int color, float intensity) {}
+  public AmbientLight(int color, double intensity) {}
 }

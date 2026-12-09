@@ -16,17 +16,15 @@ public class MeshDistanceMaterial extends Material {
 
   public boolean isMeshDistanceMaterial;
 
-  public String type;
-
   public Texture map;
 
   public Texture alphaMap;
 
   public Texture displacementMap;
 
-  public float displacementScale;
+  public double displacementScale;
 
-  public float displacementBias;
+  public double displacementBias;
 
   @JsConstructor
   public MeshDistanceMaterial() {}

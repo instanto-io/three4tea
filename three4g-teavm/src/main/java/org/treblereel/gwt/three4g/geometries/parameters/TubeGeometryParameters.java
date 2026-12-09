@@ -12,7 +12,7 @@ public class TubeGeometryParameters {
 
   public Curve path;
   public int tubularSegments;
-  public float radius;
+  public double radius;
   public int radialSegments;
   public boolean closed;
 }

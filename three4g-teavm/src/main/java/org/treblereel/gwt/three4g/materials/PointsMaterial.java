@@ -32,7 +32,7 @@ public class PointsMaterial extends Material {
   public Texture alphaMap;
 
   /** Sets the size of the points. Default is 1.0. */
-  public float size;
+  public double size;
 
   /**
    * Specify whether points' size is attenuated by the camera depth. (Perspective camera only.)
@@ -46,15 +46,29 @@ public class PointsMaterial extends Material {
   @JsConstructor
   public PointsMaterial(PointsMaterialParameters params) {}
 
+  /**
+   * Sets the colour from a hex value such as {@code 0x2da6d7}, keeping the same {@link Color}
+   * object.
+   *
+   * @param color the colour as {@code 0xRRGGBB}
+   * @return this material
+   */
   @JsOverlay
   public final PointsMaterial setColor(int color) {
-    this.color = new Color(color);
+    this.color.setHex(color);
     return this;
   }
 
+  /**
+   * Copies {@code color} into this material's colour, so later changes to {@code color} do not
+   * affect the material.
+   *
+   * @param color the colour to copy
+   * @return this material
+   */
   @JsOverlay
   public final PointsMaterial setColor(Color color) {
-    this.color = color;
+    this.color.copy(color);
     return this;
   }
 }

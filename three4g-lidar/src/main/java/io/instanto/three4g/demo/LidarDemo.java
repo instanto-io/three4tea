@@ -6,10 +6,7 @@
 package io.instanto.three4g.demo;
 
 import elemental2.dom.DomGlobal;
-import elemental2.dom.HTMLElement;
 import java.util.List;
-import jsinterop.base.Js;
-import org.treblereel.gwt.three4g.ThreeResources;
 import org.treblereel.gwt.three4g.cameras.PerspectiveCamera;
 import org.treblereel.gwt.three4g.extensions.controls.OrbitControls;
 import org.treblereel.gwt.three4g.geometries.PlaneGeometry;
@@ -19,11 +16,9 @@ import org.treblereel.gwt.three4g.loaders.GLTFLoader;
 import org.treblereel.gwt.three4g.loaders.PCDLoader;
 import org.treblereel.gwt.three4g.materials.MeshStandardMaterial;
 import org.treblereel.gwt.three4g.materials.PointsMaterial;
-import org.treblereel.gwt.three4g.materials.parameters.MeshStandardMaterialParameters;
 import org.treblereel.gwt.three4g.materials.parameters.PointsMaterialParameters;
 import org.treblereel.gwt.three4g.math.Color;
 import org.treblereel.gwt.three4g.objects.Mesh;
-import org.treblereel.gwt.three4g.renderers.WebGLRenderer;
 import org.treblereel.gwt.three4g.scenes.Scene;
 
 /**
@@ -33,127 +28,96 @@ import org.treblereel.gwt.three4g.scenes.Scene;
  */
 public final class LidarDemo {
 
-  private static final String BASE_URL = "../webjars/three/0.187.0/";
+  private static final String SOURCE = "EA LiDAR 2020 · Waterloo · ";
 
   private LidarDemo() {}
 
   public static void main(String[] args) {
-    HTMLElement status = (HTMLElement) DomGlobal.document.getElementById("status");
-    ThreeResources.whenReady(
-        BASE_URL,
+    DemoPage.open(
+        DemoPage.THREE_FROM_SUBFOLDER,
         List.of(OrbitControls.MODULE, GLTFLoader.MODULE, PCDLoader.MODULE),
-        () -> start(status),
-        message -> {
-          status.textContent = message;
-          status.setAttribute("data-state", "error");
-        });
+        LidarDemo::build);
   }
 
-  private static void start(HTMLElement status) {
+  private static void build(DemoPage page) {
     String mode = mode();
-    HTMLElement host = (HTMLElement) DomGlobal.document.getElementById("view");
-    double width = Math.max(1, host.clientWidth);
-    double height = Math.max(1, host.clientHeight);
-
     Scene scene = new Scene();
     scene.background = new Color(0x0b1118);
 
-    PerspectiveCamera camera = new PerspectiveCamera(42, (float) (width / height), 1.0f, 5000.0f);
-    camera.position.set(650.0f, 480.0f, 780.0f);
-    camera.lookAt(0.0f, 30.0f, 0.0f);
+    PerspectiveCamera camera = page.camera(42, 1.0, 5000.0);
+    camera.position.set(650.0, 480.0, 780.0);
+    camera.lookAt(0.0, 30.0, 0.0);
 
-    WebGLRenderer renderer = new WebGLRenderer();
-    renderer.setPixelRatio(DomGlobal.window.devicePixelRatio);
-    renderer.setSize(width, height);
-    host.appendChild(renderer.domElement);
-
-    scene.add(new HemisphereLight(0xd7eaff, 0x182533, 0.65f));
-
-    DirectionalLight key = new DirectionalLight(0xffffff, 1.6f);
-    key.position.set(400.0f, 700.0f, 500.0f);
+    scene.add(new HemisphereLight(0xd7eaff, 0x182533, 0.65));
+    DirectionalLight key = new DirectionalLight(0xffffff, 1.6);
+    key.position.set(400.0, 700.0, 500.0);
     scene.add(key);
-
-    DirectionalLight rim = new DirectionalLight(0x4a8ee4, 0.5f);
-    rim.position.set(-500.0f, 300.0f, -400.0f);
+    DirectionalLight rim = new DirectionalLight(0x4a8ee4, 0.5);
+    rim.position.set(-500.0, 300.0, -400.0);
     scene.add(rim);
+    scene.add(water());
 
-    MeshStandardMaterialParameters waterSettings = new MeshStandardMaterialParameters();
-    waterSettings.color = new Color(0x123a4a);
-    waterSettings.roughness = 0.25f;
-    waterSettings.metalness = 0.1f;
-    waterSettings.transparent = true;
-    waterSettings.opacity = 0.9f;
-    Mesh water =
-        new Mesh(new PlaneGeometry(1200.0f, 1200.0f), new MeshStandardMaterial(waterSettings));
-    water.rotation.x = (float) (-Math.PI / 2.0);
-    water.position.y = 0.2f;
-    scene.add(water);
-
-    OrbitControls controls = new OrbitControls(camera, renderer.domElement);
+    OrbitControls controls = new OrbitControls(camera, page.renderer().domElement);
     controls.enableDamping = true;
-    controls.target.set(0.0f, 30.0f, 0.0f);
-    controls.minDistance = 250.0f;
-    controls.maxDistance = 2200.0f;
+    controls.target.set(0.0, 30.0, 0.0);
+    controls.minDistance = 250.0;
+    controls.maxDistance = 2200.0;
 
     if ("points".equals(mode)) {
-      new PCDLoader()
-          .loadAsync("models/waterloo-points-2m.pcd")
-          .then(
-              points -> {
-                PointsMaterialParameters settings = new PointsMaterialParameters();
-                settings.size = 2.2;
-                settings.sizeAttenuation = false;
-                settings.color = new Color(0xb8c4cc);
-                points.material = new PointsMaterial(settings);
-                scene.add(points);
-                ready(status, "point cloud · 2 m");
-                return null;
-              },
-              failure -> {
-                error(status, failure);
-                return null;
-              });
+      loadPoints(page, scene);
     } else {
-      new GLTFLoader()
-          .loadAsync("models/waterloo-" + mode + "-6m.glb")
-          .then(
-              gltf -> {
-                scene.add(gltf.scene);
-                ready(status, label(mode));
-                return null;
-              },
-              failure -> {
-                error(status, failure);
-                return null;
-              });
+      loadSurface(page, scene, mode);
     }
-
-    double[] size = {width, height};
-    renderer.setAnimationLoop(
-        () -> {
-          double w = host.clientWidth;
-          double h = host.clientHeight;
-          if (w > 0 && h > 0 && (w != size[0] || h != size[1])) {
-            size[0] = w;
-            size[1] = h;
-            renderer.setSize(w, h);
-            camera.aspect = (float) (w / h);
-            camera.updateProjectionMatrix();
-          }
-          controls.update();
-          renderer.render(scene, camera);
-        });
+    page.animate(scene, camera, (seconds, delta) -> controls.update());
   }
 
-  private static Object error(HTMLElement status, Object failure) {
-    status.textContent = "Could not load the LiDAR view: " + failure;
-    status.setAttribute("data-state", "error");
-    return null;
+  private static Mesh water() {
+    MeshStandardMaterial material = DemoPage.standard(0x123a4a, 0.25, 0.1);
+    material.transparent = true;
+    material.opacity = 0.9;
+    Mesh water = new Mesh(new PlaneGeometry(1200.0, 1200.0), material);
+    water.rotation.x = -Math.PI / 2.0;
+    water.position.y = 0.2;
+    return water;
   }
 
-  private static void ready(HTMLElement status, String label) {
-    status.textContent = "EA LiDAR 2020 · Waterloo · " + label + " · three.js " + revision();
-    status.setAttribute("data-state", "ready");
+  private static void loadPoints(DemoPage page, Scene scene) {
+    String file = "models/waterloo-points-2m.pcd";
+    page.loading("Loading " + file + "…");
+    new PCDLoader()
+        .loadAsync(file)
+        .then(
+            points -> {
+              PointsMaterialParameters settings = new PointsMaterialParameters();
+              settings.size = 2.2;
+              settings.sizeAttenuation = false;
+              settings.color = new Color(0xb8c4cc);
+              points.material = new PointsMaterial(settings);
+              scene.add(points);
+              page.ready(SOURCE + "point cloud · 2 m");
+              return null;
+            },
+            failure -> {
+              page.failed("Could not load " + file + ": " + failure);
+              return null;
+            });
+  }
+
+  private static void loadSurface(DemoPage page, Scene scene, String mode) {
+    String file = "models/waterloo-" + mode + "-6m.glb";
+    page.loading("Loading " + file + "…");
+    new GLTFLoader()
+        .loadAsync(file)
+        .then(
+            gltf -> {
+              scene.add(gltf.scene);
+              page.ready(SOURCE + label(mode));
+              return null;
+            },
+            failure -> {
+              page.failed("Could not load " + file + ": " + failure);
+              return null;
+            });
   }
 
   private static String label(String mode) {
@@ -167,10 +131,7 @@ public final class LidarDemo {
 
   private static String mode() {
     String search = DomGlobal.window.location.search;
-    if (search == null) {
-      return "mean";
-    }
-    int start = search.indexOf("mode=");
+    int start = search == null ? -1 : search.indexOf("mode=");
     if (start < 0) {
       return "mean";
     }
@@ -183,9 +144,5 @@ public final class LidarDemo {
       case "all", "built", "ground", "points" -> mode;
       default -> "mean";
     };
-  }
-
-  private static String revision() {
-    return String.valueOf(Js.asPropertyMap(Js.global().get("THREE")).get("REVISION"));
   }
 }

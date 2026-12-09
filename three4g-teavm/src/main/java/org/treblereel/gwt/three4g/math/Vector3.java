@@ -7,6 +7,8 @@ import org.treblereel.gwt.three4g.cameras.Camera;
 import org.treblereel.gwt.three4g.core.BufferAttribute;
 
 /**
+ * A point or direction in 3D space, with {@code x}, {@code y} and {@code z} components.
+ *
  * @author Dmitrii Tikhomirov Created by treblereel on 2/28/18.
  */
 @JsType(isNative = true, namespace = "THREE")
@@ -19,13 +21,13 @@ public class Vector3 implements Vector {
    */
   public boolean isVector3;
 
-  public float x, y, z;
+  public double x, y, z;
 
   @JsConstructor
   public Vector3() {}
 
   @JsConstructor
-  public Vector3(float x, float y, float z) {}
+  public Vector3(double x, double y, double z) {}
 
   /**
    * Adds v to this vector.
@@ -38,19 +40,19 @@ public class Vector3 implements Vector {
   /**
    * Adds the scalar value s to this vector's x, y and z values.
    *
-   * @param scalar as float value
+   * @param scalar as double value
    * @return Vector3
    */
-  public native Vector3 addScalar(float scalar);
+  public native Vector3 addScalar(double scalar);
 
   /**
    * Adds the multiple of v and s to this vector.
    *
    * @param vector3 as Vector3 value
-   * @param scalar as float value
+   * @param scalar as double value
    * @return Vector3
    */
-  public native Vector3 addScaledVector(Vector3 vector3, float scalar);
+  public native Vector3 addScaledVector(Vector3 vector3, double scalar);
 
   /**
    * Sets this vector to a + b.
@@ -68,7 +70,7 @@ public class Vector3 implements Vector {
    * @param angle - An angle in radians.
    * @return Vector3
    */
-  public native Vector3 applyAxisAngle(Vector3 axis, float angle);
+  public native Vector3 applyAxisAngle(Vector3 axis, double angle);
 
   /**
    * Applies euler transform to this vector by converting the Euler object to a Quaternion and
@@ -136,7 +138,7 @@ public class Vector3 implements Vector {
    * @param max - the maximum value the length will be clamped to
    * @return Vector3
    */
-  public native Vector3 clampLength(float min, float max);
+  public native Vector3 clampLength(double min, double max);
 
   /**
    * If this vector's x, y or z values are greater than the max value, they are replaced by the max
@@ -149,7 +151,7 @@ public class Vector3 implements Vector {
    * @param max - the maximum value the components will be clamped to
    * @return Vector3
    */
-  public native Vector3 clampScalar(float min, float max);
+  public native Vector3 clampScalar(double min, double max);
 
   /**
    * Returns a new Vector3 with the same x and y values as this one.
@@ -187,17 +189,17 @@ public class Vector3 implements Vector {
    * computes the distance from this vector to v.
    *
    * @param vector3 targeting Vector3
-   * @return float
+   * @return double
    */
-  public native float distanceTo(Vector3 vector3);
+  public native double distanceTo(Vector3 vector3);
 
   /**
    * Computes the Manhattan distance from this vector to v.
    *
    * @param vector3 targeting Vector3
-   * @return float
+   * @return double
    */
-  public native float manhattanDistanceTo(Vector3 vector3);
+  public native double manhattanDistanceTo(Vector3 vector3);
 
   /**
    * Computes the squared distance from this vector to v. If you are just comparing the distance
@@ -205,9 +207,9 @@ public class Vector3 implements Vector {
    * efficient to calculate.
    *
    * @param vector3 targeting Vector3
-   * @return float
+   * @return double
    */
-  public native float distanceToSquared(Vector3 vector3);
+  public native double distanceToSquared(Vector3 vector3);
 
   /**
    * Divides this vector by v.
@@ -220,21 +222,24 @@ public class Vector3 implements Vector {
   /**
    * Divides this vector by scalar s. Sets vector to ( 0, 0, 0 ) if *s = 0*.
    *
-   * @param scalar as float value
+   * @param scalar as double value
    * @return Vector3
    */
-  public native Vector3 divideScalar(float scalar);
+  public native Vector3 divideScalar(double scalar);
 
   /**
    * Calculates the dot product of this vector and v.
    *
    * @param vector3 instance of Vector3
-   * @return float
+   * @return double
    */
-  public native float dot(Vector3 vector3);
+  public native double dot(Vector3 vector3);
 
   /**
    * Checks for strict equality of this vector and v.
+   *
+   * <p>This is three.js's own comparison. It does not override {@link Object#equals(Object)}, which
+   * still compares identity, so call it with this type, not {@code Object}.
    *
    * @param vector3 instance of Vector3
    * @return true if vectors are equal
@@ -274,7 +279,7 @@ public class Vector3 implements Vector {
    * @param offset - (optional) offset into the array. Default is 0.
    * @return Vector3
    */
-  public native Vector3 fromArray(float[] array, float offset);
+  public native Vector3 fromArray(float[] array, double offset);
 
   /**
    * Sets this vector's x value to be array[ offset + 0 ], y value to be array[ offset + 1 ] and z
@@ -284,7 +289,7 @@ public class Vector3 implements Vector {
    * @param offset - (optional) offset into the array. Default is 0.
    * @return Vector3
    */
-  public native Vector3 fromArray(JsArrayLike array, float offset);
+  public native Vector3 fromArray(JsArrayLike array, double offset);
 
   /**
    * Sets this vector's x, y and z values from the attribute.
@@ -300,32 +305,32 @@ public class Vector3 implements Vector {
    * returns the z value.
    *
    * @param index - 0, 1 or 2.
-   * @return float
+   * @return double
    */
-  public native float getComponent(int index);
+  public native double getComponent(int index);
 
   /**
    * Computes the Euclidean length (straight-line length) from (0, 0, 0) to (x, y, z).
    *
-   * @return float
+   * @return double
    */
-  public native float length();
+  public native double length();
 
   /**
    * Computes the Manhattan length of this vector.
    *
-   * @return float
+   * @return double
    */
-  public native float manhattanLength();
+  public native double manhattanLength();
 
   /**
    * Computes the square of the Euclidean length (straight-line length) from (0, 0, 0) to (x, y, z).
    * If you are comparing the lengths of vectors, you should compare the length squared instead as
    * it is slightly more efficient to calculate.
    *
-   * @return float
+   * @return double
    */
-  public native float lengthSq();
+  public native double lengthSq();
 
   /**
    * Linearly interpolates between this vector and v, where alpha is the distance along the line -
@@ -335,7 +340,7 @@ public class Vector3 implements Vector {
    * @param alpha - interpolation factor in the closed interval [0, 1].
    * @return Vector3
    */
-  public native Vector3 lerp(Vector3 v, float alpha);
+  public native Vector3 lerp(Vector3 v, double alpha);
 
   /**
    * Sets this vector to be the vector linearly interpolated between v1 and v2 where alpha is the
@@ -347,7 +352,7 @@ public class Vector3 implements Vector {
    * @param alpha - interpolation factor in the closed interval [0, 1].
    * @return Vector3
    */
-  public native Vector3 lerpVectors(Vector3 v1, Vector3 v2, float alpha);
+  public native Vector3 lerpVectors(Vector3 v1, Vector3 v2, double alpha);
 
   /**
    * Inverts this vector - i.e. sets x = -x, y = -y and z = -z.
@@ -393,10 +398,10 @@ public class Vector3 implements Vector {
   /**
    * Multiplies this vector by scalar s.
    *
-   * @param scalar instance of float
+   * @param scalar instance of double
    * @return Vector3
    */
-  public native Vector3 multiplyScalar(float scalar);
+  public native Vector3 multiplyScalar(double scalar);
 
   /**
    * Sets this vector equal to a * b, component-wise.
@@ -450,21 +455,21 @@ public class Vector3 implements Vector {
   /**
    * Sets the x, y and z components of this vector.
    *
-   * @param x instance of float
-   * @param y instance of float
-   * @param z instance of float
+   * @param x instance of double
+   * @param y instance of double
+   * @param z instance of double
    * @return Vector3
    */
-  public native Vector3 set(float x, float y, float z);
+  public native Vector3 set(double x, double y, double z);
 
   /**
    * If index equals 0 set x to value. If index equals 1 set y to value If index equals 2 set z to
    * value
    *
    * @param index - 0, 1 or 2.
-   * @param value - float
+   * @param value - double
    */
-  public native void setComponent(int index, float value);
+  public native void setComponent(int index, double value);
 
   /**
    * Sets this vector from the cylindrical coordinates c.
@@ -477,12 +482,12 @@ public class Vector3 implements Vector {
   /**
    * Sets this vector from the cylindrical coordinates radius, theta and y.
    *
-   * @param radius as float
-   * @param phi as float
-   * @param theta as float
+   * @param radius as double
+   * @param phi as double
+   * @param theta as double
    * @return this instance of Vector3
    */
-  public native Vector3 setFromCylindricalCoords(float radius, float phi, float theta);
+  public native Vector3 setFromCylindricalCoords(double radius, double phi, double theta);
 
   /**
    * Sets this vector's x, y and z equal to the column of the matrix specified by the index.
@@ -529,52 +534,52 @@ public class Vector3 implements Vector {
   /**
    * Sets this vector from the cylindrical coordinates radius, theta and y.
    *
-   * @param radius as float
-   * @param phi as float
-   * @param theta as float
+   * @param radius as double
+   * @param phi as double
+   * @param theta as double
    * @return this instance of Vector3
    */
-  public native Vector3 setFromSphericalCoords(float radius, float phi, float theta);
+  public native Vector3 setFromSphericalCoords(double radius, double phi, double theta);
 
   /**
    * Sets this vector to the vector with the same direction as this one, but length l.
    *
-   * @param length as float value
+   * @param length as double value
    * @return Vector3
    */
-  public native Vector3 setLength(float length);
+  public native Vector3 setLength(double length);
 
   /**
    * Set the x, y and z values of this vector both equal to scalar.
    *
-   * @param scalar as float value
+   * @param scalar as double value
    * @return Vector3
    */
-  public native Vector3 setScalar(float scalar);
+  public native Vector3 setScalar(double scalar);
 
   /**
    * Replaces this vector's x value with x.
    *
-   * @param x as float value
+   * @param x as double value
    * @return Vector3
    */
-  public native Vector3 setX(float x);
+  public native Vector3 setX(double x);
 
   /**
    * Replaces this vector's y value with y.
    *
-   * @param y as float value
+   * @param y as double value
    * @return Vector3
    */
-  public native Vector3 setY(float y);
+  public native Vector3 setY(double y);
 
   /**
    * Replaces this vector's z value with z.
    *
-   * @param z as float value
+   * @param z as double value
    * @return Vector3
    */
-  public native Vector3 setZ(float z);
+  public native Vector3 setZ(double z);
 
   /**
    * Subtracts v from this vector.
@@ -587,10 +592,10 @@ public class Vector3 implements Vector {
   /**
    * Subtracts s from this vector's x and y components.
    *
-   * @param scalar as float value
+   * @param scalar as double value
    * @return Vector3
    */
-  public native Vector3 subScalar(float scalar);
+  public native Vector3 subScalar(double scalar);
 
   /**
    * Sets this vector to a - b.
@@ -667,7 +672,7 @@ public class Vector3 implements Vector {
   public native Vector3 project(Camera camera);
 
   /** Returns the angle in radians between this vector and the supplied one. */
-  public native float angleTo(Vector3 vector3);
+  public native double angleTo(Vector3 vector3);
 
   /** Sets this vector to a random point inside the unit sphere. */
   public native Vector3 random();

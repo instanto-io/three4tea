@@ -12,7 +12,7 @@ import org.treblereel.gwt.three4g.geometries.parameters.RingGeometryParameters;
 @JsType(isNative = true, namespace = "THREE")
 public class RingGeometry extends BufferGeometry<RingGeometry> {
 
-  public RingGeometryParameters parameters; // TODO CHECK if empty
+  public RingGeometryParameters parameters;
 
   /**
    * @param innerRadius — Default is 0.5.
@@ -20,7 +20,7 @@ public class RingGeometry extends BufferGeometry<RingGeometry> {
    * @param thetaSegments — Number of segments. A higher number means the ring will be more round.
    *     Minimum is 3. Default is 8.
    */
-  public RingGeometry(float innerRadius, float outerRadius, int thetaSegments) {}
+  public RingGeometry(double innerRadius, double outerRadius, int thetaSegments) {}
 
   /**
    * @param innerRadius — Default is 0.5.
@@ -29,7 +29,7 @@ public class RingGeometry extends BufferGeometry<RingGeometry> {
    *     Minimum is 3. Default is 8.
    * @param phiSegments — Minimum is 1. Default is 1.
    */
-  public RingGeometry(float innerRadius, float outerRadius, int thetaSegments, int phiSegments) {}
+  public RingGeometry(double innerRadius, double outerRadius, int thetaSegments, int phiSegments) {}
 
   /**
    * @param innerRadius — Default is 0.5.
@@ -40,7 +40,11 @@ public class RingGeometry extends BufferGeometry<RingGeometry> {
    * @param thetaStart — Starting angle. Default is 0.
    */
   public RingGeometry(
-      float innerRadius, float outerRadius, int thetaSegments, int phiSegments, float thetaStart) {}
+      double innerRadius,
+      double outerRadius,
+      int thetaSegments,
+      int phiSegments,
+      double thetaStart) {}
 
   /**
    * @param innerRadius — Default is 0.5.
@@ -52,10 +56,10 @@ public class RingGeometry extends BufferGeometry<RingGeometry> {
    * @param thetaLength — Central angle. Default is Math.PI * 2.
    */
   public RingGeometry(
-      float innerRadius,
-      float outerRadius,
+      double innerRadius,
+      double outerRadius,
       int thetaSegments,
       int phiSegments,
-      float thetaStart,
-      float thetaLength) {}
+      double thetaStart,
+      double thetaLength) {}
 }

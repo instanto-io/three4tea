@@ -59,6 +59,11 @@ public class Triangle {
   public native Triangle copy(Triangle triangle);
 
   /**
+   * Returns whether the other value has the same components as this one.
+   *
+   * <p>This is three.js's own comparison. It does not override {@link Object#equals(Object)}, which
+   * still compares identity, so call it with this type, not {@code Object}.
+   *
    * @param triangle - Triangle to compare with this one.
    * @return Returns true if the two triangles have identical a, b and c properties.
    */
@@ -67,7 +72,7 @@ public class Triangle {
   /**
    * @return Return the area of the triangle.
    */
-  public native float getArea();
+  public native double getArea();
 
   /**
    * @param point - Vector3

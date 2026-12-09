@@ -45,7 +45,7 @@ public class Ray {
    * @param target — the result will be copied into this Vector3.
    * @return instance of Vector3
    */
-  public native Vector3 at(float t, Vector3 target);
+  public native Vector3 at(double t, Vector3 target);
 
   /**
    * Creates a clone of this instance.
@@ -77,7 +77,7 @@ public class Ray {
    * @param point - the Vector3 to compute a distance to.
    * @return instance of Ray
    */
-  public native float distanceSqToPoint(Vector3 point);
+  public native double distanceSqToPoint(Vector3 point);
 
   /**
    * Get the squared distance between this Ray and a line segment.
@@ -86,7 +86,7 @@ public class Ray {
    * @param v1 - the end of the line segment.
    * @return squared distance
    */
-  public native float distanceSqToSegment(Vector3 v0, Vector3 v1);
+  public native double distanceSqToSegment(Vector3 v0, Vector3 v1);
 
   /**
    * Get the squared distance between this Ray and a line segment.
@@ -97,7 +97,7 @@ public class Ray {
    *     closest to the segment.
    * @return squared distance
    */
-  public native float distanceSqToSegment(Vector3 v0, Vector3 v1, Vector3 optionalPointOnRay);
+  public native double distanceSqToSegment(Vector3 v0, Vector3 v1, Vector3 optionalPointOnRay);
 
   /**
    * Get the squared distance between this Ray and a line segment.
@@ -110,7 +110,7 @@ public class Ray {
    *     that is closest to this Ray.
    * @return squared distance
    */
-  public native float distanceSqToSegment(
+  public native double distanceSqToSegment(
       Vector3 v0, Vector3 v1, Vector3 optionalPointOnRay, Vector3 optionalPointOnSegment);
 
   /**
@@ -119,7 +119,7 @@ public class Ray {
    * @param plane - the Plane to get the distance to.
    * @return squared distance
    */
-  public native float distanceToPlane(Plane plane);
+  public native double distanceToPlane(Plane plane);
 
   /**
    * Get the distance of the closest approach between the Ray and the point.
@@ -127,10 +127,13 @@ public class Ray {
    * @param point - Vector3 The Vector3 to compute a distance to.
    * @return squared distance
    */
-  public native float distanceToPoint(Vector3 point);
+  public native double distanceToPoint(Vector3 point);
 
   /**
    * Returns true if this and the other ray have equal offset and direction.
+   *
+   * <p>This is three.js's own comparison. It does not override {@link Object#equals(Object)}, which
+   * still compares identity, so call it with this type, not {@code Object}.
    *
    * @param ray - the Ray to compare to.
    * @return if this ray is equal
@@ -219,7 +222,7 @@ public class Ray {
    * @param t - The distance along the Ray to interpolate.
    * @return instance of Ray
    */
-  public native Ray recast(float t);
+  public native Ray recast(double t);
 
   /**
    * Copy the parameters to the origin and direction properties of this ray.

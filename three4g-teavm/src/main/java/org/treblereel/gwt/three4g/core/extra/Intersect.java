@@ -2,33 +2,49 @@ package org.treblereel.gwt.three4g.core.extra;
 
 import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
+import org.treblereel.gwt.three4g.core.Object3D;
 import org.treblereel.gwt.three4g.math.Vector2;
 import org.treblereel.gwt.three4g.math.Vector3;
-import org.treblereel.gwt.three4g.objects.Mesh;
 
 /**
+ * One hit found by {@link org.treblereel.gwt.three4g.core.Raycaster}: what the ray hit, where and
+ * how far along the ray. This is a plain JavaScript object, not a three.js class.
+ *
+ * <p>Which fields are set depends on what was hit: meshes set {@link #face}, {@link #faceIndex} and
+ * {@link #uv}; points and lines set {@link #index}; instanced meshes also set {@link #instanceId}.
+ *
  * @author Dmitrii Tikhomirov Created by treblereel on 5/13/18.
  */
 @JsType(namespace = JsPackage.GLOBAL, isNative = true, name = "Object")
 public class Intersect {
 
+  /** The index of the vertex or segment hit, for points and lines. */
   public int index;
 
-  /** distance between the origin of the ray and the intersection */
-  public int distance;
+  /** The distance from the ray's origin to the hit, in world units. */
+  public double distance;
 
-  /** – point of intersection, in world coordinates */
+  /** The hit, in world coordinates. */
   public Vector3 point;
 
-  /** – intersected face */
+  /** The face hit, for meshes. */
   public Face face;
 
-  /** index of the intersected face */
+  /** The index of the face hit, for meshes. */
   public int faceIndex;
 
-  /** the intersected object */
-  public Mesh object;
+  /** The surface normal at the hit, for meshes. */
+  public Vector3 normal;
 
-  /** U,V coordinates at point of intersection */
+  /** The object hit: a mesh, line, points or sprite. */
+  public Object3D object;
+
+  /** The texture coordinates at the hit. */
   public Vector2 uv;
+
+  /** The second set of texture coordinates at the hit, when the geometry has them. */
+  public Vector2 uv1;
+
+  /** The instance hit, for instanced meshes. */
+  public int instanceId;
 }

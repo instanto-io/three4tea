@@ -17,9 +17,9 @@ import org.treblereel.gwt.three4g.loaders.managers.LoadingManager;
  * animations, cameras and lights. This is a three.js addon; load {@link #MODULE} with {@code
  * ThreeResources} before using it.
  *
- * <p>Unity assets are exported offline to GLB (see {@code docs/UNITY.md}); the application then
- * loads the GLB with this loader. Draco, KTX2 and meshopt decoders are optional and must be bound
- * and supplied separately when the asset uses them.
+ * <p>Unity assets are exported offline to GLB (see {@code UNITY.md} at the root of the repository);
+ * the application then loads the GLB with this loader. Draco, KTX2 and meshopt decoders are
+ * optional and must be bound and supplied separately when the asset uses them.
  */
 @JsType(isNative = true, namespace = "THREE")
 public class GLTFLoader extends Loader<GLTFLoader, GLTF> {

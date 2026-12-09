@@ -12,10 +12,10 @@ import jsinterop.annotations.JsType;
 public class StereoCamera {
 
   /** Default is 1. */
-  public float aspect;
+  public double aspect;
 
   /** Default is 0.064. */
-  public float eyeSep;
+  public double eyeSep;
 
   /**
    * Left camera. This is added to layer 1 - objects to be rendered by the left camera must also be
