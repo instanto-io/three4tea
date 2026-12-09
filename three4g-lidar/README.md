@@ -18,7 +18,8 @@ Open <http://127.0.0.1:8272/lidar/>.
 | `?mode=all` | maximum return, 1 m grid resampled to a 6 m surface |
 | `?mode=built` | ground and building classes only, 6 m surface |
 | `?mode=ground` | ground class only, 6 m surface |
-| `?mode=points` | points on a 2 m voxel grid, coloured by classification |
+| `?mode=points` | points on a 2 m voxel grid, height-shaded neutral grey |
+| `?mode=points-class` | the same points coloured by classification |
 
 The surfaces use height plus hillshade in their vertex colours. The point cloud is a 2 m PCD sample drawn in a single light grey; the source
 tile has no RGB. The dark blue plane is the Thames and cells

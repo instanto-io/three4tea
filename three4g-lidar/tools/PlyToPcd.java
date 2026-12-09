@@ -40,10 +40,12 @@ public final class PlyToPcd {
   private PlyToPcd() {}
 
   public static void main(String[] args) throws IOException {
-    if (args.length != 2) {
-      System.err.println("usage: java PlyToPcd.java <input.ply> <output.pcd>");
+    if (args.length < 2 || args.length > 3) {
+      System.err.println(
+          "usage: java PlyToPcd.java <input.ply> <output.pcd> [grey]");
       System.exit(2);
     }
+    boolean grey = args.length == 3 && args[2].equals("grey");
     byte[] bytes = Files.readAllBytes(Path.of(args[0]));
     int headerEnd = indexOf(bytes, "end_header\n".getBytes(StandardCharsets.US_ASCII));
     if (headerEnd < 0) {
@@ -98,7 +100,14 @@ public final class PlyToPcd {
           default -> input.position(input.position() + size);
         }
       }
-      int packed = ((red >> 8) << 16) | ((green >> 8) << 8) | (blue >> 8);
+      int packed;
+      if (grey) {
+        float t = Math.max(0.0f, Math.min(1.0f, (float) ((y + 20.0) / 160.0)));
+        int v = (int) ((0.32f + 0.55f * t) * 255.0f);
+        packed = (v << 16) | (v << 8) | v;
+      } else {
+        packed = ((red >> 8) << 16) | ((green >> 8) << 8) | (blue >> 8);
+      }
       output.putFloat((float) x);
       output.putFloat((float) y);
       output.putFloat((float) z);
