@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Copyright 2026 Carl Stainton
+    SPDX-License-Identifier: Apache-2.0
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>io.instanto</groupId>
+    <artifactId>three4g-demo-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <relativePath>../three4g-demo-parent/pom.xml</relativePath>
+  </parent>
+
+  <artifactId>three4g-lidar</artifactId>
+  <name>three4tea: LiDAR terrain example</name>
+  <description>
+    A 1 km terrain surface built from the Environment Agency 2020 LiDAR point cloud and loaded
+    through the three.js GLTFLoader and PCDLoader addons. It is served at /lidar/.
+  </description>
+
+  <properties>
+    <demo.main>io.instanto.three4g.demo.LidarDemo</demo.main>
+    <demo.path>lidar/</demo.path>
+    <demo.script>lidar.js</demo.script>
+    <demo.three.addons>${three.webjar}/examples/jsm/loaders/GLTFLoader.js,${three.webjar}/examples/jsm/loaders/PCDLoader.js,${three.webjar}/examples/jsm/utils/BufferGeometryUtils.js,${three.webjar}/examples/jsm/utils/SkeletonUtils.js</demo.three.addons>
+  </properties>
+</project>

@@ -64,6 +64,12 @@
       <scope>test</scope>
     </dependency>
     <dependency>
+      <groupId>io.instanto</groupId>
+      <artifactId>three4g-lidar</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
       <groupId>com.microsoft.playwright</groupId>
       <artifactId>playwright</artifactId>
       <version>${playwright.version}</version>
@@ -106,6 +112,9 @@
                 </resource>
                 <resource>
                   <directory>${project.basedir}/../three4g-gltf/target/demo-site</directory>
+                </resource>
+                <resource>
+                  <directory>${project.basedir}/../three4g-lidar/target/demo-site</directory>
                 </resource>
               </resources>
             </configuration>

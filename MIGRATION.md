@@ -36,6 +36,7 @@ old types:
 - `KeyframeTrack.ValueTypeName` is a `String` on each track, not a static field.
 - `setColor(int)` on materials now changes the existing `Color` instead of replacing it, and
   `setColor(Color)` copies the colour instead of sharing the object.
+- `HemisphereLight(int, int)` takes the ground colour as an `int`; it was a `float`.
 - `Shape.getHoles` returned nothing useful before: it called itself until the stack overflowed. It
   now returns the holes.
 

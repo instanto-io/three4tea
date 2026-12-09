@@ -6,8 +6,8 @@
 - **Renderer:** WebGL 2. Release 187 no longer supports WebGL 1, so the browser must support WebGL
   2. The WebGPU renderer and node materials are not bound.
 - **Bound:** the scene graph, cameras, geometries, materials, textures, render targets, lights,
-  renderers, animation, and the `OrbitControls`, `GLTFLoader`, `SVGLoader` and `TeapotGeometry`
-  addons.
+  renderers, animation, and the `OrbitControls`, `GLTFLoader`, `PCDLoader`, `SVGLoader` and
+  `TeapotGeometry` addons.
 - **Not bound yet:** `BatchedMesh`, most other addons in `examples/jsm`, the Draco, KTX2 and meshopt
   decoders, `PropertyBinding` and `PropertyMixer`, `WebXRController`, `WebGLUtils`, some text and
   parametric geometry and loader helpers, and several internal renderer types.

@@ -75,7 +75,7 @@ The constants in `THREE`, such as colour spaces and tone-mapping modes, are decl
 | `three4g-teavm/upstream.json` | Where the three4g sources came from, and what was left out. |
 | `three4g-demo-support` | Page code the demos share. |
 | `three4g-demo-parent` | The build the demos share: TeaVM, the page, and the three.js files. |
-| `three4g-demo`, `three4g-logos`, `three4g-logos3d`, `three4g-teapot`, `three4g-gltf` | The demos. |
+| `three4g-demo`, `three4g-logos`, `three4g-logos3d`, `three4g-teapot`, `three4g-gltf`, `three4g-lidar` | The demos. |
 | `three4g-site` | Collects the demos into one site, and its browser tests. |
 | `tools/ThreeApiAudit.java` | Compares the declarations with the three.js source. |
 | `tools/audit-exceptions.json` | Audit reports that are expected, each with its reason. |

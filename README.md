@@ -24,6 +24,7 @@ The demos are published at <https://instanto-io.github.io/three4tea/>:
 | [3D logos](https://instanto-io.github.io/three4tea/logos3d/) | SVG shapes extruded into 3D. |
 | [Teapot](https://instanto-io.github.io/three4tea/teapot/) | The Utah teapot addon geometry. |
 | [glTF](https://instanto-io.github.io/three4tea/gltf/) | A GLB model and its animation, loaded with `GLTFLoader`. |
+| [LiDAR](https://instanto-io.github.io/three4tea/lidar/) | 1 km of terrain from Environment Agency LiDAR, as surfaces and as a point cloud. |
 
 A larger projection demo built on three4tea is at <https://instanto-io.github.io/projections/>.
 
@@ -35,7 +36,7 @@ A larger projection demo built on three4tea is at <https://instanto-io.github.io
   ([teavm-compat](https://github.com/instanto-io/teavm-compat)) converts them into the form TeaVM
   needs, so the library works only with TeaVM.
 - **Checked against three.js.** The scene graph, cameras, geometries, materials, textures, lights,
-  renderers, animation, `OrbitControls` and `GLTFLoader` are bound. A tool compares every
+  renderers, animation, `OrbitControls`, `GLTFLoader` and `PCDLoader` are bound. A tool compares every
   declaration with the three.js source, and browser tests run every demo. The gaps are listed in
   [COMPATIBILITY.md](COMPATIBILITY.md).
 
@@ -112,6 +113,7 @@ example.
 | [`three4g-logos3d`](three4g-logos3d) | Extruded SVG shapes, at `/logos3d/`. |
 | [`three4g-teapot`](three4g-teapot) | The teapot addon geometry, at `/teapot/`. |
 | [`three4g-gltf`](three4g-gltf) | A GLB model loaded with `GLTFLoader`, at `/gltf/`. See [UNITY.md](UNITY.md). |
+| [`three4g-lidar`](three4g-lidar) | LiDAR terrain loaded with `GLTFLoader` and `PCDLoader`, at `/lidar/`. See [LIDAR.md](LIDAR.md). |
 | [`three4g-demo-support`](three4g-demo-support) | Page code the demos share. |
 | [`three4g-demo-parent`](three4g-demo-parent) | The build the demos share. |
 | [`three4g-site`](three4g-site) | Puts the demos into one site and tests every page in Chromium and WebKit. |
@@ -124,6 +126,7 @@ example.
 - [COMPATIBILITY.md](COMPATIBILITY.md) — what is bound, and how three4tea differs from three4g.
 - [MIGRATION.md](MIGRATION.md) — moving code from three4g, and moving to a new three.js release.
 - [UNITY.md](UNITY.md) — exporting Unity models to GLB and loading them.
+- [LIDAR.md](LIDAR.md) — turning LiDAR height data or point clouds into terrain.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — checks to run and what a pull request needs.
 
 ## Credits

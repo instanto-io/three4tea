@@ -60,7 +60,9 @@ public class SiteIT {
           "map", "application/json; charset=utf-8",
           "png", "image/png",
           "svg", "image/svg+xml",
-          "glb", "model/gltf-binary");
+          "glb", "model/gltf-binary",
+          "json", "application/json; charset=utf-8",
+          "pcd", "application/octet-stream");
 
   private static HttpServer server;
   private static String origin;
@@ -116,9 +118,19 @@ public class SiteIT {
   }
 
   @Test
+  public void lidarSurfaceDraws() throws IOException {
+    assertPageDraws("/lidar/", "lidar");
+  }
+
+  @Test
+  public void lidarPointCloudDraws() throws IOException {
+    assertPageDraws("/lidar/?mode=points", "lidar-points");
+  }
+
+  @Test
   public void everyPageLinksToTheOthers() throws IOException {
-    Pattern link = Pattern.compile("href=\"([^\":]+)\"");
-    List<String> pages = List.of("", "logos/", "logos3d/", "teapot/", "gltf/");
+    Pattern link = Pattern.compile("href=\"([^\":?]+)\"");
+    List<String> pages = List.of("", "logos/", "logos3d/", "teapot/", "gltf/", "lidar/");
     for (String page : pages) {
       String html = Files.readString(SITE.resolve(page).resolve("index.html"));
       Set<String> targets = new HashSet<>();
