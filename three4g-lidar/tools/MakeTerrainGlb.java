@@ -31,12 +31,18 @@ public final class MakeTerrainGlb {
   private MakeTerrainGlb() {}
 
   public static void main(String[] args) throws IOException {
-    if (args.length != 2) {
-      System.err.println("usage: java MakeTerrainGlb.java <input.asc> <output.glb>");
+    if (args.length < 2 || args.length > 3) {
+      System.err.println(
+          "usage: java MakeTerrainGlb.java <height.asc> <output.glb> [hillshade.asc]");
       System.exit(2);
     }
     Grid grid = Grid.read(Path.of(args[0]));
-    Terrain terrain = Terrain.from(grid);
+    Grid hillshade = args.length == 3 ? Grid.read(Path.of(args[2])) : null;
+    if (hillshade != null
+        && (hillshade.columns != grid.columns || hillshade.rows != grid.rows)) {
+      throw new IllegalArgumentException("height and hillshade grids have different sizes");
+    }
+    Terrain terrain = Terrain.from(grid, hillshade);
     Files.createDirectories(Path.of(args[1]).toAbsolutePath().getParent());
     Files.write(Path.of(args[1]), terrain.toGlb());
     System.out.printf(
@@ -133,7 +139,7 @@ public final class MakeTerrainGlb {
       this.triangleCount = triangles;
     }
 
-    static Terrain from(Grid grid) {
+    static Terrain from(Grid grid, Grid hillshade) {
       int[] vertex = new int[grid.columns * grid.rows];
       java.util.Arrays.fill(vertex, -1);
       int count = 0;
@@ -159,9 +165,13 @@ public final class MakeTerrainGlb {
           positions[count * 3 + 2] = (float) -y;
 
           float[] colour = colour(grid.heights[cell]);
-          colours[count * 3] = colour[0];
-          colours[count * 3 + 1] = colour[1];
-          colours[count * 3 + 2] = colour[2];
+          float shade = 1.0f;
+          if (hillshade != null) {
+            shade = 0.35f + 0.65f * (hillshade.heights[cell] / 255.0f);
+          }
+          colours[count * 3] = colour[0] * shade;
+          colours[count * 3 + 1] = colour[1] * shade;
+          colours[count * 3 + 2] = colour[2] * shade;
           count++;
         }
       }

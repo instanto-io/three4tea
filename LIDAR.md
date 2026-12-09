@@ -407,7 +407,8 @@ What the experiment showed:
 - No RGB means colour must come from height, classification, hillshade or a
   separate orthophoto.
 
-The generated LAZ, GeoTIFFs and GLB are not committed. The conversion tool is
+The raw LAZ and GeoTIFFs are not committed. The derived 6 m GLB and manifest are
+in `three4g-lidar`; the conversion tool is
 `three4g-lidar/tools/MakeTerrainGlb.java`.
 
 ## Licensing and accuracy
