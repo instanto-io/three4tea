@@ -13,46 +13,13 @@
   "verticalDatum": "ODN",
   "origin": [530500, 179500],
   "bounds": [530000, 179000, 531000, 180000],
-  "modes": [
-    {
-      "id": "mean",
-      "label": "Mean surface",
-      "url": "waterloo-mean-6m.glb",
-      "surface": "mean of all returns, 2 m grid resampled to 6 m"
-    },
-    {
-      "id": "all",
-      "label": "All points",
-      "url": "waterloo-all-6m.glb",
-      "surface": "maximum return, 1 m grid resampled to 6 m"
-    },
-    {
-      "id": "built",
-      "label": "Ground and buildings",
-      "url": "waterloo-built-6m.glb",
-      "surface": "classes 2 and 6 only, maximum return, 6 m"
-    },
-    {
-      "id": "ground",
-      "label": "Ground only",
-      "url": "waterloo-ground-6m.glb",
-      "surface": "class 2 only, minimum return, 6 m"
-    },
-    {
-      "id": "points",
-      "label": "Point cloud",
-      "url": "waterloo-points-grey-2m.pcd",
-      "surface": "points sampled on a 2 m voxel grid, height-shaded neutral grey"
-    },
-    {
-      "id": "points-class",
-      "label": "Class colours",
-      "url": "waterloo-points-2m.pcd",
-      "surface": "the same points coloured by classification"
-    }
-  ],
-  "appearance": "height and hillshade vertex colours; points coloured by classification",
-  "generator": "three4g-lidar/tools/MakeTerrainGlb.java",
+  "pointCloud": {
+    "url": "waterloo-points-grey-2m.pcd",
+    "points": 366722,
+    "resolution": 2.0,
+    "appearance": "height-shaded neutral grey with round sprites"
+  },
+  "generator": "three4g-lidar/tools/PlyToPcd.java",
   "attribution": "Contains Environment Agency LiDAR data © Crown copyright and database right 2020",
   "licence": "Open Government Licence v3"
 }

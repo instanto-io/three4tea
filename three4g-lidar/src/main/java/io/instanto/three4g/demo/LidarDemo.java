@@ -17,7 +17,6 @@ import org.treblereel.gwt.three4g.extensions.controls.OrbitControls;
 import org.treblereel.gwt.three4g.geometries.PlaneGeometry;
 import org.treblereel.gwt.three4g.lights.DirectionalLight;
 import org.treblereel.gwt.three4g.lights.HemisphereLight;
-import org.treblereel.gwt.three4g.loaders.GLTFLoader;
 import org.treblereel.gwt.three4g.loaders.PCDLoader;
 import org.treblereel.gwt.three4g.materials.MeshStandardMaterial;
 import org.treblereel.gwt.three4g.materials.PointsMaterial;
@@ -31,9 +30,8 @@ import org.treblereel.gwt.three4g.textures.CanvasTexture;
 import org.treblereel.gwt.three4g.textures.Texture;
 
 /**
- * Five views of the same 1 km LiDAR square: a mean surface, an all-points surface, ground plus
- * buildings, bare ground, and the point cloud itself. Select with {@code
- * ?mode=mean|all|built|ground|points}.
+ * A 1 km point cloud over Waterloo and the Thames, sampled at 2 m from the Environment Agency
+ * National LIDAR Programme 2020. The points are height-shaded neutral grey with round sprites.
  */
 public final class LidarDemo {
 
@@ -45,7 +43,7 @@ public final class LidarDemo {
     HTMLElement status = (HTMLElement) DomGlobal.document.getElementById("status");
     ThreeResources.whenReady(
         BASE_URL,
-        List.of(OrbitControls.MODULE, GLTFLoader.MODULE, PCDLoader.MODULE),
+        List.of(OrbitControls.MODULE, PCDLoader.MODULE),
         () -> start(status),
         message -> {
           status.textContent = message;
@@ -54,7 +52,6 @@ public final class LidarDemo {
   }
 
   private static void start(HTMLElement status) {
-    String mode = mode();
     HTMLElement host = (HTMLElement) DomGlobal.document.getElementById("view");
     double width = Math.max(1, host.clientWidth);
     double height = Math.max(1, host.clientHeight);
@@ -99,24 +96,29 @@ public final class LidarDemo {
     controls.minDistance = 250.0f;
     controls.maxDistance = 2200.0f;
 
-    if ("points".equals(mode)) {
-      loadPoints("models/waterloo-points-grey-2m.pcd", "neutral surface · 2 m", scene, status);
-    } else if ("points-class".equals(mode)) {
-      loadPoints("models/waterloo-points-2m.pcd", "classification colours · 2 m", scene, status);
-    } else {
-      new GLTFLoader()
-          .loadAsync("models/waterloo-" + mode + "-6m.glb")
-          .then(
-              gltf -> {
-                scene.add(gltf.scene);
-                ready(status, label(mode));
-                return null;
-              },
-              failure -> {
-                error(status, failure);
-                return null;
-              });
-    }
+    new PCDLoader()
+        .loadAsync("models/waterloo-points-grey-2m.pcd")
+        .then(
+            points -> {
+              PointsMaterialParameters settings = new PointsMaterialParameters();
+              settings.size = 3.0f;
+              settings.sizeAttenuation = false;
+              settings.color = new Color(0xffffff);
+              settings.vertexColors = 1;
+              settings.map = pointTexture();
+              settings.alphaTest = 0.5f;
+              points.material = new PointsMaterial(settings);
+              scene.add(points);
+              status.textContent =
+                  "EA LiDAR 2020 · Waterloo · 2 m point cloud · three.js " + revision();
+              status.setAttribute("data-state", "ready");
+              return null;
+            },
+            failure -> {
+              status.textContent = "Could not load the point cloud: " + failure;
+              status.setAttribute("data-state", "error");
+              return null;
+            });
 
     double[] size = {width, height};
     renderer.setAnimationLoop(
@@ -135,29 +137,6 @@ public final class LidarDemo {
         });
   }
 
-  private static void loadPoints(String url, String label, Scene scene, HTMLElement status) {
-    new PCDLoader()
-        .loadAsync(url)
-        .then(
-            points -> {
-              PointsMaterialParameters settings = new PointsMaterialParameters();
-              settings.size = 3.0;
-              settings.sizeAttenuation = false;
-              settings.color = new Color(0xffffff);
-              settings.vertexColors = 1;
-              settings.map = pointTexture();
-              settings.alphaTest = 0.5f;
-              points.material = new PointsMaterial(settings);
-              scene.add(points);
-              ready(status, label);
-              return null;
-            },
-            failure -> {
-              error(status, failure);
-              return null;
-            });
-  }
-
   private static Texture pointTexture() {
     HTMLCanvasElement canvas = (HTMLCanvasElement) DomGlobal.document.createElement("canvas");
     canvas.width = 32;
@@ -169,46 +148,6 @@ public final class LidarDemo {
     context.fillStyle = elemental2.dom.BaseRenderingContext2D.FillStyleUnionType.of("#ffffff");
     context.fill();
     return new CanvasTexture(canvas);
-  }
-
-  private static Object error(HTMLElement status, Object failure) {
-    status.textContent = "Could not load the LiDAR view: " + failure;
-    status.setAttribute("data-state", "error");
-    return null;
-  }
-
-  private static void ready(HTMLElement status, String label) {
-    status.textContent = "EA LiDAR 2020 · Waterloo · " + label + " · three.js " + revision();
-    status.setAttribute("data-state", "ready");
-  }
-
-  private static String label(String mode) {
-    return switch (mode) {
-      case "all" -> "all-points surface · 6 m";
-      case "built" -> "ground + buildings · 6 m";
-      case "ground" -> "ground only · 6 m";
-      default -> "mean surface · 6 m";
-    };
-  }
-
-  private static String mode() {
-    String search = DomGlobal.window.location.search;
-    if (search == null) {
-      return "mean";
-    }
-    int start = search.indexOf("mode=");
-    if (start < 0) {
-      return "mean";
-    }
-    String mode = search.substring(start + 5);
-    int end = mode.indexOf('&');
-    if (end >= 0) {
-      mode = mode.substring(0, end);
-    }
-    return switch (mode) {
-      case "all", "built", "ground", "points", "points-class" -> mode;
-      default -> "mean";
-    };
   }
 
   private static String revision() {
