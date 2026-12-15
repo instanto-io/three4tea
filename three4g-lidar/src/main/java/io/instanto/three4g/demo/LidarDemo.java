@@ -5,14 +5,17 @@
  */
 package io.instanto.three4g.demo;
 
+import elemental2.dom.BaseRenderingContext2D;
+import elemental2.dom.CanvasRenderingContext2D;
 import elemental2.dom.DomGlobal;
+import elemental2.dom.HTMLCanvasElement;
 import java.util.List;
+import jsinterop.base.Js;
 import org.treblereel.gwt.three4g.cameras.PerspectiveCamera;
 import org.treblereel.gwt.three4g.extensions.controls.OrbitControls;
 import org.treblereel.gwt.three4g.geometries.PlaneGeometry;
 import org.treblereel.gwt.three4g.lights.DirectionalLight;
 import org.treblereel.gwt.three4g.lights.HemisphereLight;
-import org.treblereel.gwt.three4g.loaders.GLTFLoader;
 import org.treblereel.gwt.three4g.loaders.PCDLoader;
 import org.treblereel.gwt.three4g.materials.MeshStandardMaterial;
 import org.treblereel.gwt.three4g.materials.PointsMaterial;
@@ -20,27 +23,27 @@ import org.treblereel.gwt.three4g.materials.parameters.PointsMaterialParameters;
 import org.treblereel.gwt.three4g.math.Color;
 import org.treblereel.gwt.three4g.objects.Mesh;
 import org.treblereel.gwt.three4g.scenes.Scene;
+import org.treblereel.gwt.three4g.textures.CanvasTexture;
+import org.treblereel.gwt.three4g.textures.Texture;
 
 /**
- * Five views of the same 1 km LiDAR square: a mean surface, an all-points surface, ground plus
- * buildings, bare ground, and the point cloud itself. Select with {@code
- * ?mode=mean|all|built|ground|points}.
+ * A 1 km point cloud over Waterloo and the Thames, sampled at 2 m from the Environment Agency
+ * National LIDAR Programme 2020. The points are height-shaded neutral grey with round sprites.
  */
 public final class LidarDemo {
 
-  private static final String SOURCE = "EA LiDAR 2020 · Waterloo · ";
+  private static final String CLOUD = "models/waterloo-points-grey-2m.pcd";
 
   private LidarDemo() {}
 
   public static void main(String[] args) {
     DemoPage.open(
         DemoPage.THREE_FROM_SUBFOLDER,
-        List.of(OrbitControls.MODULE, GLTFLoader.MODULE, PCDLoader.MODULE),
+        List.of(OrbitControls.MODULE, PCDLoader.MODULE),
         LidarDemo::build);
   }
 
   private static void build(DemoPage page) {
-    String mode = mode();
     Scene scene = new Scene();
     scene.background = new Color(0x0b1118);
 
@@ -63,11 +66,7 @@ public final class LidarDemo {
     controls.minDistance = 250.0;
     controls.maxDistance = 2200.0;
 
-    if ("points".equals(mode)) {
-      loadPoints(page, scene);
-    } else {
-      loadSurface(page, scene, mode);
-    }
+    loadPoints(page, scene);
     page.animate(scene, camera, (seconds, delta) -> controls.update());
   }
 
@@ -82,67 +81,39 @@ public final class LidarDemo {
   }
 
   private static void loadPoints(DemoPage page, Scene scene) {
-    String file = "models/waterloo-points-2m.pcd";
-    page.loading("Loading " + file + "…");
+    page.loading("Loading " + CLOUD + "…");
     new PCDLoader()
-        .loadAsync(file)
+        .loadAsync(CLOUD)
         .then(
             points -> {
               PointsMaterialParameters settings = new PointsMaterialParameters();
-              settings.size = 2.2;
+              settings.size = 3.0;
               settings.sizeAttenuation = false;
-              settings.color = new Color(0xb8c4cc);
+              settings.color = new Color(0xffffff);
+              settings.vertexColors = true;
+              settings.map = roundSprite();
+              settings.alphaTest = 0.5;
               points.material = new PointsMaterial(settings);
               scene.add(points);
-              page.ready(SOURCE + "point cloud · 2 m");
+              page.ready("EA LiDAR 2020 · Waterloo · 2 m point cloud");
               return null;
             },
             failure -> {
-              page.failed("Could not load " + file + ": " + failure);
+              page.failed("Could not load " + CLOUD + ": " + failure);
               return null;
             });
   }
 
-  private static void loadSurface(DemoPage page, Scene scene, String mode) {
-    String file = "models/waterloo-" + mode + "-6m.glb";
-    page.loading("Loading " + file + "…");
-    new GLTFLoader()
-        .loadAsync(file)
-        .then(
-            gltf -> {
-              scene.add(gltf.scene);
-              page.ready(SOURCE + label(mode));
-              return null;
-            },
-            failure -> {
-              page.failed("Could not load " + file + ": " + failure);
-              return null;
-            });
-  }
-
-  private static String label(String mode) {
-    return switch (mode) {
-      case "all" -> "all-points surface · 6 m";
-      case "built" -> "ground + buildings · 6 m";
-      case "ground" -> "ground only · 6 m";
-      default -> "mean surface · 6 m";
-    };
-  }
-
-  private static String mode() {
-    String search = DomGlobal.window.location.search;
-    int start = search == null ? -1 : search.indexOf("mode=");
-    if (start < 0) {
-      return "mean";
-    }
-    String mode = search.substring(start + 5);
-    int end = mode.indexOf('&');
-    if (end >= 0) {
-      mode = mode.substring(0, end);
-    }
-    return switch (mode) {
-      case "all", "built", "ground", "points" -> mode;
-      default -> "mean";
-    };
+  /** A white disc on a transparent square, so each point draws as a round dot. */
+  private static Texture roundSprite() {
+    HTMLCanvasElement canvas = (HTMLCanvasElement) DomGlobal.document.createElement("canvas");
+    canvas.width = 32;
+    canvas.height = 32;
+    CanvasRenderingContext2D context = Js.uncheckedCast(canvas.getContext("2d"));
+    context.beginPath();
+    context.arc(16.0, 16.0, 14.0, 0.0, Math.PI * 2.0);
+    context.fillStyle = BaseRenderingContext2D.FillStyleUnionType.of("#ffffff");
+    context.fill();
+    return new CanvasTexture(canvas);
   }
 }

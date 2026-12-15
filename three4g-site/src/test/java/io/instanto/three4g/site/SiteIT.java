@@ -118,13 +118,8 @@ public class SiteIT {
   }
 
   @Test
-  public void lidarSurfaceDraws() throws IOException {
-    assertPageDraws("/lidar/", "lidar");
-  }
-
-  @Test
   public void lidarPointCloudDraws() throws IOException {
-    assertPageDraws("/lidar/?mode=points", "lidar-points");
+    assertPageDraws("/lidar/", "lidar");
   }
 
   @Test

@@ -18,14 +18,14 @@
   <artifactId>three4g-lidar</artifactId>
   <name>three4tea: LiDAR terrain example</name>
   <description>
-    A 1 km terrain surface built from the Environment Agency 2020 LiDAR point cloud and loaded
-    through the three.js GLTFLoader and PCDLoader addons. It is served at /lidar/.
+    A 1 km point cloud from the Environment Agency 2020 LiDAR survey, loaded through the three.js
+    PCDLoader addon. It is served at /lidar/.
   </description>
 
   <properties>
     <demo.main>io.instanto.three4g.demo.LidarDemo</demo.main>
     <demo.path>lidar/</demo.path>
     <demo.script>lidar.js</demo.script>
-    <demo.three.addons>${three.webjar}/examples/jsm/loaders/GLTFLoader.js,${three.webjar}/examples/jsm/loaders/PCDLoader.js,${three.webjar}/examples/jsm/utils/BufferGeometryUtils.js,${three.webjar}/examples/jsm/utils/SkeletonUtils.js</demo.three.addons>
+    <demo.three.addons>${three.webjar}/examples/jsm/loaders/PCDLoader.js</demo.three.addons>
   </properties>
 </project>

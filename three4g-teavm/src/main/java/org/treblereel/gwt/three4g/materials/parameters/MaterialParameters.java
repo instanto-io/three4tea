@@ -207,11 +207,8 @@ public class MaterialParameters {
    */
   public String uuid;
 
-  /**
-   * Defines whether vertex coloring is used. Default is NoColors. Other options are VertexColors
-   * and FaceColors.
-   */
-  public int vertexColors;
+  /** Whether the geometry's {@code color} attribute colours the vertices. Default is false. */
+  public boolean vertexColors;
 
   /**
    * Defines whether precomputed vertex tangents, which must be provided in a vec4 "tangent"
