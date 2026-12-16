@@ -14,8 +14,8 @@ public class Intersect {
 
   public int index;
 
-  /** distance between the origin of the ray and the intersection */
-  public int distance;
+  /** distance between the origin of the ray and the intersection, in world units */
+  public double distance;
 
   /** – point of intersection, in world coordinates */
   public Vector3 point;
