@@ -305,12 +305,29 @@ public final class ThreeApiAudit {
       if (name.equals(cls) || annotations.contains("JsOverlay")) {
         continue;
       }
-      String property = annotations.contains("JsProperty") ? propertyName(annotations, name) : name;
-      if (!available.contains(property)) {
-        absent.add(property.equals(name) ? property : name + "->" + property);
+      String jsName = jsName(annotations, name);
+      if (!available.contains(jsName)) {
+        absent.add(jsName.equals(name) ? jsName : name + "->" + jsName);
       }
     }
     return absent;
+  }
+
+  /**
+   * The JavaScript name of a member: a {@code @JsProperty}'s explicit or bean name, a {@code
+   * @JsMethod}'s explicit name, or else the Java name.
+   */
+  private static String jsName(String annotations, String name) {
+    if (annotations.contains("JsProperty")) {
+      return propertyName(annotations, name);
+    }
+    if (annotations.contains("JsMethod")) {
+      Matcher explicit = NAME_ATTRIBUTE.matcher(annotations);
+      if (explicit.find()) {
+        return explicit.group(1);
+      }
+    }
+    return name;
   }
 
   /** The JavaScript name of a {@code @JsProperty}: its explicit name, or the bean name. */
