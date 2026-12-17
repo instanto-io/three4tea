@@ -26,5 +26,5 @@ public class SpriteMaterialParameters extends MaterialParameters {
   public Texture map;
 
   /** The rotation of the sprite in radians. Default is 0. */
-  public float rotation;
+  public double rotation;
 }

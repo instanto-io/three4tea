@@ -6,8 +6,8 @@ A 1 km point cloud over Waterloo, the Thames and the South Bank, sampled at 2 m
 from the Environment Agency's 2020 National LIDAR Programme.
 
 ```sh
-mvn -o -pl three4g-lidar -am package
-java tools/Serve.java 8272 three4g-lidar/target/site
+mvn -pl three4g-lidar -am package
+java tools/Serve.java 8272 three4g-lidar/target/demo-site
 ```
 
 Open <http://127.0.0.1:8272/lidar/>.
@@ -47,5 +47,4 @@ TQ3075 LAZ
 `PlyToPcd` converts PDAL's float64 PLY positions to float32 PCD positions, packs
 the colour into the PCD `rgb` field and applies the height shade.
 
-The checked-in `../../docs/lidar/` directory is the static copy used by GitHub
-Pages. The raw LAZ and GeoTIFFs are not committed.
+The raw LAZ and GeoTIFFs are not committed.

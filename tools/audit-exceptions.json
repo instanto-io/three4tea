@@ -1,0 +1,14 @@
+{
+  "DefaultLoadingManager": {
+    "(class not in three.js)": "An instance of LoadingManager exported as a constant, not a class. The binding declares it as a type so it can be addressed as THREE.DefaultLoadingManager."
+  },
+  "WebGLProgram": {
+    "(class not in three.js)": "Internal to the WebGL renderer: a constructor function, not an exported class. Bound so renderer callbacks can type it."
+  },
+  "WebGLShader": {
+    "(class not in three.js)": "Internal to the WebGL renderer: a constructor function, not an exported class."
+  },
+  "WebGLShadowMap": {
+    "(class not in three.js)": "Internal to the WebGL renderer: a constructor function, reached through WebGLRenderer.shadowMap."
+  }
+}

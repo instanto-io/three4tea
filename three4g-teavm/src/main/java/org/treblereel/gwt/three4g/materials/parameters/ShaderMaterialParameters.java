@@ -39,7 +39,7 @@ public class ShaderMaterialParameters extends MaterialParameters {
    * Controls wireframe thickness. Default is 1. Due to limitations in the ANGLE layer, on Windows
    * platforms linewidth will always be 1 regardless of the set value.
    */
-  public float linewidth;
+  public double linewidth;
 
   /** Defines whether the material uses morphTargets; true morphTarget attributes to this shader */
   public boolean morphTargets;
@@ -98,7 +98,7 @@ public class ShaderMaterialParameters extends MaterialParameters {
    * Controls wireframe thickness. Default is 1. Due to limitations in the ANGLE layer, on Windows
    * platforms linewidth will always be 1 regardless of the set value.
    */
-  public float wireframeLinewidth;
+  public double wireframeLinewidth;
 
   /**
    * An object of the form: { "uniform1": { value: 1.0 }, "uniform2": { value: 2 } } specifying the

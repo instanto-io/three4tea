@@ -26,8 +26,8 @@ public class SpotLightShadow extends LightShadow {
   public boolean isSpotLightShadow;
 
   /** The shadow camera aspect ratio. */
-  public float aspect;
+  public double aspect;
 
   /** The focus of the shadow camera. */
-  public float focus;
+  public double focus;
 }

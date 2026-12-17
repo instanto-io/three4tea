@@ -19,20 +19,20 @@ public class TorusKnotGeometry extends BufferGeometry<TorusKnotGeometry> {
   /**
    * @param radius - Radius of the torus. Default is 1.
    */
-  public TorusKnotGeometry(float radius) {}
+  public TorusKnotGeometry(double radius) {}
 
   /**
    * @param radius - Radius of the torus. Default is 1.
    * @param tube — Radius of the tube. Default is 0.4.
    */
-  public TorusKnotGeometry(float radius, float tube) {}
+  public TorusKnotGeometry(double radius, double tube) {}
 
   /**
    * @param radius - Radius of the torus. Default is 1.
    * @param tube — Radius of the tube. Default is 0.4.
    * @param tubularSegments — Default is 64.
    */
-  public TorusKnotGeometry(float radius, float tube, int tubularSegments) {}
+  public TorusKnotGeometry(double radius, double tube, int tubularSegments) {}
 
   /**
    * @param radius - Radius of the torus. Default is 1.
@@ -40,7 +40,7 @@ public class TorusKnotGeometry extends BufferGeometry<TorusKnotGeometry> {
    * @param tubularSegments — Default is 64.
    * @param radialSegments — Default is 8.
    */
-  public TorusKnotGeometry(float radius, float tube, int tubularSegments, int radialSegments) {}
+  public TorusKnotGeometry(double radius, double tube, int tubularSegments, int radialSegments) {}
 
   /**
    * @param radius - Radius of the torus. Default is 1.
@@ -51,7 +51,7 @@ public class TorusKnotGeometry extends BufferGeometry<TorusKnotGeometry> {
    *     rotational symmetry. Default is 2.
    */
   public TorusKnotGeometry(
-      float radius, float tube, int tubularSegments, int radialSegments, int p) {}
+      double radius, double tube, int tubularSegments, int radialSegments, int p) {}
 
   /**
    * @param radius - Radius of the torus. Default is 1.
@@ -64,5 +64,5 @@ public class TorusKnotGeometry extends BufferGeometry<TorusKnotGeometry> {
    *     interior of the torus. Default is 3.
    */
   public TorusKnotGeometry(
-      float radius, float tube, int tubularSegments, int radialSegments, int p, int q) {}
+      double radius, double tube, int tubularSegments, int radialSegments, int p, int q) {}
 }

@@ -97,7 +97,7 @@ public class AnimationAction {
    * <p>Properties/methods concerning weight are: crossFadeFrom, crossFadeTo, enabled, fadeIn,
    * fadeOut, getEffectiveWeight, setEffectiveWeight, stopFading.
    */
-  public float weight;
+  public double weight;
 
   /**
    * Enables smooth interpolation without separate clips for start, loop and end. Default is true.
@@ -300,10 +300,10 @@ public class AnimationAction {
    * <p>Note: .enabled will not be switched to false automatically, if .weight is set to 0 by this
    * method.
    *
-   * @param weight as float value
+   * @param weight as double value
    * @return instance of AnimationAction
    */
-  public native AnimationAction setEffectiveWeight(float weight);
+  public native AnimationAction setEffectiveWeight(double weight);
 
   /**
    * Sets the loop mode and the number of repetitions. This method can be chained.

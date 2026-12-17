@@ -19,5 +19,5 @@ public class IcosahedronGeometry extends BufferGeometry<IcosahedronGeometry> {
    * @param detail — Default is 0. Setting this to a value greater than 0 adds more vertices making
    *     it no longer an icosahedron. When detail is greater than 1, it's effectively a sphere.
    */
-  public IcosahedronGeometry(float radius, int detail) {}
+  public IcosahedronGeometry(double radius, int detail) {}
 }

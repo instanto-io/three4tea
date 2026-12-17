@@ -29,12 +29,12 @@ public class ArcCurve extends EllipseCurve {
    * @param aClockwise – Whether the ellipse is drawn clockwise. Default is false.
    */
   public ArcCurve(
-      float aX,
-      float aY,
-      float xRadius,
-      float yRadius,
-      float aStartAngle,
-      float aEndAngle,
+      double aX,
+      double aY,
+      double xRadius,
+      double yRadius,
+      double aStartAngle,
+      double aEndAngle,
       boolean aClockwise) {}
 
   /**
@@ -51,12 +51,12 @@ public class ArcCurve extends EllipseCurve {
    *     positive X axis (optional). Default is 0.
    */
   public ArcCurve(
-      float aX,
-      float aY,
-      float xRadius,
-      float yRadius,
-      float aStartAngle,
-      float aEndAngle,
+      double aX,
+      double aY,
+      double xRadius,
+      double yRadius,
+      double aStartAngle,
+      double aEndAngle,
       boolean aClockwise,
-      float aRotation) {}
+      double aRotation) {}
 }

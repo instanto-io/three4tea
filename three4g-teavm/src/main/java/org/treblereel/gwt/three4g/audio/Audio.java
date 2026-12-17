@@ -27,7 +27,7 @@ public class Audio extends Object3D {
   /**
    * Modify pitch, measured in cents. +/- 100 is a semitone. +/- 1200 is an octave. Default is 0.
    */
-  public float detune;
+  public double detune;
 
   /**
    * Represents an array of BiquadFilterNodes. Can be used to apply a variety of low-order filters
@@ -48,13 +48,13 @@ public class Audio extends Object3D {
   public AudioListener listener;
 
   /** Speed of playback. Default is 1. */
-  public float playbackRate;
+  public double playbackRate;
 
   /**
    * An offset to the time within the audio buffer that playback should begin. Same as the offset
    * paramter of AudioBufferSourceNode.start(). Default is 0.
    */
-  public float offset;
+  public double offset;
 
   /** An AudioBufferSourceNode created using AudioContext.createBufferSource(). */
   public String source;
@@ -144,7 +144,7 @@ public class Audio extends Object3D {
    *
    * @return playback rate
    */
-  public native float getPlaybackRate();
+  public native double getPlaybackRate();
 
   /**
    * If hasPlaybackControl is enabled, set the playbackRate to value.
@@ -152,14 +152,14 @@ public class Audio extends Object3D {
    * @param value playback rate
    * @return instance of Audio
    */
-  public native Audio setPlaybackRate(float value);
+  public native Audio setPlaybackRate(double value);
 
   /**
    * Return the current volume.
    *
    * @return current volume
    */
-  public native float getVolume();
+  public native double getVolume();
 
   /**
    * Set the volume.
@@ -167,7 +167,7 @@ public class Audio extends Object3D {
    * @param value volume rate
    * @return instance of Audio
    */
-  public native Audio setVolume(float value);
+  public native Audio setVolume(double value);
 
   /**
    * If hasPlaybackControl is true, starts playback.
@@ -217,9 +217,9 @@ public class Audio extends Object3D {
   /**
    * Return the detune.
    *
-   * @return as float value
+   * @return as double value
    */
-  public native float getDetune();
+  public native double getDetune();
 
   /**
    * Set the detune.
@@ -227,5 +227,5 @@ public class Audio extends Object3D {
    * @param value detune rate
    * @return instance of Audio
    */
-  public native Audio setDetune(float value);
+  public native Audio setDetune(double value);
 }

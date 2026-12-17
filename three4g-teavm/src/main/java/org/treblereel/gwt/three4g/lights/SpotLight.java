@@ -22,7 +22,7 @@ public class SpotLight extends Light {
    * Maximum extent of the spotlight, in radians, from its direction. Should be no more than
    * Math.PI/2. The default is Math.PI/3.
    */
-  public float angle;
+  public double angle;
 
   /**
    * If set to true light will cast dynamic shadows. Warning: This is expensive and requires
@@ -35,13 +35,13 @@ public class SpotLight extends Light {
    * The amount the light dims along the distance of the light. In physically correct mode, decay =
    * 2 leads to physically realistic light falloff. The default is 1.
    */
-  public float decay;
+  public double decay;
 
   /**
    * If non-zero, light will attenuate linearly from maximum intensity at the light's position down
    * to zero at this distance from the light. Default is 0.0.
    */
-  public float distance;
+  public double distance;
 
   /** Used to check whether this or derived classes are spot lights. Default is true. */
   public boolean isSpotLight;
@@ -50,7 +50,7 @@ public class SpotLight extends Light {
    * Percent of the spotlight cone that is attenuated due to penumbra. Takes values between zero and
    * 1. The default is 0.0.
    */
-  public float penumbra;
+  public double penumbra;
 
   /**
    * This is set equal to Object3D.DefaultUp (0, 1, 0), so that the light shines from the top down.
@@ -64,7 +64,7 @@ public class SpotLight extends Light {
    * <p>This is directly related to the intensity in the ratio power = intensity * π and changing
    * this will also change the intensity.
    */
-  public float power;
+  public double power;
 
   /** A SpotLightShadow used to calculate shadows for this light. */
   public SpotLightShadow shadow;
@@ -97,7 +97,7 @@ public class SpotLight extends Light {
    * @param intensity - (optional) numeric value of the light's strength/intensity. Default is 1.
    */
   @JsConstructor
-  public SpotLight(int color, float intensity) {}
+  public SpotLight(int color, double intensity) {}
 
   /**
    * @param color - (optional) hexadecimal color of the light. Default is 0xffffff (white).
@@ -106,7 +106,7 @@ public class SpotLight extends Light {
    *     attenuated linearly based on distance from origin.
    */
   @JsConstructor
-  public SpotLight(int color, float intensity, float distance) {}
+  public SpotLight(int color, double intensity, double distance) {}
 
   /**
    * @param color - (optional) hexadecimal color of the light. Default is 0xffffff (white).
@@ -117,7 +117,7 @@ public class SpotLight extends Light {
    *     Math.PI/2.
    */
   @JsConstructor
-  public SpotLight(int color, float intensity, float distance, float angle) {}
+  public SpotLight(int color, double intensity, double distance, double angle) {}
 
   /**
    * @param color - (optional) hexadecimal color of the light. Default is 0xffffff (white).
@@ -130,7 +130,7 @@ public class SpotLight extends Light {
    *     values between zero
    */
   @JsConstructor
-  public SpotLight(int color, float intensity, float distance, float angle, float penumbra) {}
+  public SpotLight(int color, double intensity, double distance, double angle, double penumbra) {}
 
   /**
    * @param color - (optional) hexadecimal color of the light. Default is 0xffffff (white).
@@ -145,7 +145,7 @@ public class SpotLight extends Light {
    */
   @JsConstructor
   public SpotLight(
-      int color, float intensity, float distance, float angle, float penumbra, float decay) {}
+      int color, double intensity, double distance, double angle, double penumbra, double decay) {}
 
   /**
    * Copies value of all the properties from the source to this SpotLight.

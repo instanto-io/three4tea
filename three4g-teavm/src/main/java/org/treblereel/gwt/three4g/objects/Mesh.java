@@ -9,6 +9,8 @@ import org.treblereel.gwt.three4g.materials.Material;
 import org.treblereel.gwt.three4g.math.Vector3;
 
 /**
+ * A visible object made of a geometry, which gives its shape, and a material, which gives its look.
+ *
  * @author Dmitrii Tikhomirov Created by treblereel on 3/8/18.
  */
 @JsType(isNative = true, namespace = "THREE")

@@ -13,7 +13,7 @@ public class Sphere {
   public Vector3 center;
 
   /** The radius of the sphere. Default is 0. */
-  public float radius;
+  public double radius;
 
   /** Creates a new Sphere. */
   @JsConstructor
@@ -77,7 +77,7 @@ public class Sphere {
    * @param point Vector3
    * @return distance to the point
    */
-  public native float distanceToPoint(Vector3 point);
+  public native double distanceToPoint(Vector3 point);
 
   /**
    * Checks to see if the sphere is empty (the radius set to 0).
@@ -88,6 +88,9 @@ public class Sphere {
 
   /**
    * Checks to see if the two spheres' centers and radii are equal.
+   *
+   * <p>This is three.js's own comparison. It does not override {@link Object#equals(Object)}, which
+   * still compares identity, so call it with this type, not {@code Object}.
    *
    * @param sphere targeting Sphere
    * @return true if equals
@@ -133,7 +136,7 @@ public class Sphere {
    * @param radius - radius of the sphere.
    * @return instance of Sphere
    */
-  public native Sphere set(Vector3 center, float radius);
+  public native Sphere set(Vector3 center, double radius);
 
   /**
    * Computes the minimum bounding sphere for an array of points. If optionalCenteris given, it is

@@ -12,6 +12,9 @@ import org.treblereel.gwt.three4g.math.Quaternion;
 import org.treblereel.gwt.three4g.math.Vector3;
 
 /**
+ * The base of everything that can be placed in a scene. It has a position, rotation and scale, and
+ * can hold child objects that move with it.
+ *
  * @author Dmitrii Tikhomirov Created by treblereel on 12/15/17.
  */
 @JsType(isNative = true, namespace = "THREE")
@@ -348,7 +351,7 @@ public class Object3D extends EventDispatcher {
    * @param y component of the world space position.
    * @param z component of the world space position.
    */
-  public native void lookAt(float x, float y, float z);
+  public native void lookAt(double x, double y, double z);
 
   /**
    * Abstract (empty) method to get intersections between a casted ray and this object. Subclasses
@@ -379,7 +382,7 @@ public class Object3D extends EventDispatcher {
    * @param angle -- The angle in radians.
    * @return Object3D
    */
-  public native Object3D rotateOnAxis(Vector3 axis, float angle);
+  public native Object3D rotateOnAxis(Vector3 axis, double angle);
 
   /**
    * Rotate an object along an axis in world space. The axis is assumed to be normalized. Method
@@ -389,28 +392,28 @@ public class Object3D extends EventDispatcher {
    * @param angle -- The angle in radians.
    * @return Object3D
    */
-  public native Object3D rotateOnWorldAxis(Vector3 axis, float angle);
+  public native Object3D rotateOnWorldAxis(Vector3 axis, double angle);
 
   /**
    * Rotates the object around x axis in local space.
    *
    * @param rad - the angle to rotate in radians.
    */
-  public native void rotateX(float rad);
+  public native void rotateX(double rad);
 
   /**
    * Rotates the object around y axis in local space.
    *
    * @param rad - the angle to rotate in radians.
    */
-  public native void rotateY(float rad);
+  public native void rotateY(double rad);
 
   /**
    * Rotates the object around z axis in local space.
    *
    * @param rad - the angle to rotate in radians.
    */
-  public native void rotateZ(float rad);
+  public native void rotateZ(double rad);
 
   /**
    * Calls setFromAxisAngle( axis, angle ) on the .quaternion.
@@ -418,7 +421,7 @@ public class Object3D extends EventDispatcher {
    * @param axis -- A normalized vector in object space.
    * @param angle -- angle in radians
    */
-  public native void setRotationFromAxisAngle(Vector3 axis, float angle);
+  public native void setRotationFromAxisAngle(Vector3 axis, double angle);
 
   /**
    * Calls setRotationFromEuler( euler) on the .quaternion.
@@ -471,28 +474,28 @@ public class Object3D extends EventDispatcher {
    * @param distance -- The distance to translate.
    * @return Object3D
    */
-  public native Object3D translateOnAxis(Vector3 axis, float distance);
+  public native Object3D translateOnAxis(Vector3 axis, double distance);
 
   /**
    * Translates object along x axis by distance units.
    *
-   * @param distance as float
+   * @param distance as double
    */
-  public native void translateX(float distance);
+  public native void translateX(double distance);
 
   /**
    * Translates object along y axis by distance units.
    *
-   * @param distance distance as float
+   * @param distance distance as double
    */
-  public native void translateY(float distance);
+  public native void translateY(double distance);
 
   /**
    * Translates object along Z axis by distance units.
    *
-   * @param distance distance as float
+   * @param distance distance as double
    */
-  public native void translateZ(float distance);
+  public native void translateZ(double distance);
 
   /**
    * Executes the callback on this object and all descendants.

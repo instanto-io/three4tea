@@ -5,7 +5,8 @@ import jsinterop.annotations.JsType;
 import org.treblereel.gwt.three4g.core.BufferGeometry;
 
 /**
- * This is the BufferGeometry port of SphereGeometry.
+ * A sphere, centred on the origin, divided into a given number of horizontal and vertical segments.
+ * Parts of a sphere, such as a dome, use the start and length angles.
  *
  * @author Dmitrii Tikhomirov Created by treblereel on 3/19/18.
  */
@@ -35,7 +36,7 @@ public class SphereGeometry extends BufferGeometry<SphereGeometry> {
    * @param radius — sphere radius. Default is 1.
    */
   @JsConstructor
-  public SphereGeometry(float radius) {}
+  public SphereGeometry(double radius) {}
 
   /**
    * The geometry is created by sweeping and calculating vertexes around the Y axis (horizontal
@@ -48,7 +49,7 @@ public class SphereGeometry extends BufferGeometry<SphereGeometry> {
    * @param widthSegments — number of horizontal segments. Minimum value is 3, and the default is 8.
    */
   @JsConstructor
-  public SphereGeometry(float radius, int widthSegments) {}
+  public SphereGeometry(double radius, int widthSegments) {}
 
   /**
    * The geometry is created by sweeping and calculating vertexes around the Y axis (horizontal
@@ -62,7 +63,7 @@ public class SphereGeometry extends BufferGeometry<SphereGeometry> {
    * @param heightSegments — number of vertical segments. Minimum value is 2, and the default is 6.
    */
   @JsConstructor
-  public SphereGeometry(float radius, int widthSegments, int heightSegments) {}
+  public SphereGeometry(double radius, int widthSegments, int heightSegments) {}
 
   /**
    * The geometry is created by sweeping and calculating vertexes around the Y axis (horizontal
@@ -77,7 +78,7 @@ public class SphereGeometry extends BufferGeometry<SphereGeometry> {
    * @param phiStart — specify horizontal starting angle. Default is 0.
    */
   @JsConstructor
-  public SphereGeometry(float radius, int widthSegments, int heightSegments, float phiStart) {}
+  public SphereGeometry(double radius, int widthSegments, int heightSegments, double phiStart) {}
 
   /**
    * The geometry is created by sweeping and calculating vertexes around the Y axis (horizontal
@@ -94,7 +95,7 @@ public class SphereGeometry extends BufferGeometry<SphereGeometry> {
    */
   @JsConstructor
   public SphereGeometry(
-      float radius, int widthSegments, int heightSegments, float phiStart, float phiLength) {}
+      double radius, int widthSegments, int heightSegments, double phiStart, double phiLength) {}
 
   /**
    * The geometry is created by sweeping and calculating vertexes around the Y axis (horizontal
@@ -112,12 +113,12 @@ public class SphereGeometry extends BufferGeometry<SphereGeometry> {
    */
   @JsConstructor
   public SphereGeometry(
-      float radius,
+      double radius,
       int widthSegments,
       int heightSegments,
-      float phiStart,
-      float phiLength,
-      float thetaStart) {}
+      double phiStart,
+      double phiLength,
+      double thetaStart) {}
 
   /**
    * The geometry is created by sweeping and calculating vertexes around the Y axis (horizontal
@@ -136,11 +137,11 @@ public class SphereGeometry extends BufferGeometry<SphereGeometry> {
    */
   @JsConstructor
   public SphereGeometry(
-      float radius,
+      double radius,
       int widthSegments,
       int heightSegments,
-      float phiStart,
-      float phiLength,
-      float thetaStart,
-      float thetaLength) {}
+      double phiStart,
+      double phiLength,
+      double thetaStart,
+      double thetaLength) {}
 }

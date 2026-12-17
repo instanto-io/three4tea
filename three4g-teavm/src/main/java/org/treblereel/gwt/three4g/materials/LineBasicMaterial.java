@@ -31,7 +31,7 @@ public class LineBasicMaterial extends Material {
    * Controls line thickness. Default is 1. Due to limitations in the ANGLE layer, with the WebGL
    * renderer on Windows platforms linewidth will always be 1 regardless of the set value.
    */
-  public float linewidth;
+  public double linewidth;
 
   /**
    * Define appearance of line ends. Possible values are 'butt', 'round' and 'square'. Default is
@@ -60,15 +60,29 @@ public class LineBasicMaterial extends Material {
   @JsConstructor
   public LineBasicMaterial(LineBasicMaterialParameters parameters) {}
 
+  /**
+   * Sets the colour from a hex value such as {@code 0x2da6d7}, keeping the same {@link Color}
+   * object.
+   *
+   * @param color the colour as {@code 0xRRGGBB}
+   * @return this material
+   */
   @JsOverlay
   public final LineBasicMaterial setColor(int color) {
-    this.color = new Color(color);
+    this.color.setHex(color);
     return this;
   }
 
+  /**
+   * Copies {@code color} into this material's colour, so later changes to {@code color} do not
+   * affect the material.
+   *
+   * @param color the colour to copy
+   * @return this material
+   */
   @JsOverlay
   public final LineBasicMaterial setColor(Color color) {
-    this.color = color;
+    this.color.copy(color);
     return this;
   }
 }

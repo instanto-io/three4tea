@@ -8,6 +8,7 @@ import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Locale;
@@ -17,10 +18,10 @@ import java.util.Map;
  * Serves a built demo directory for local checks.
  *
  * <pre>{@code
- * java tools/Serve.java 8241 three4g-demo/target/site
+ * java tools/Serve.java 8241 three4g-site/target/site
  * }</pre>
  *
- * <p>Defaults to port 8241 and {@code target/site}. Only loopback is bound. The server is meant for
+ * <p>Defaults to port 8241 and {@code three4g-site/target/site}, the whole site with every demo. Only loopback is bound. The server is meant for
  * development; it does not implement caching, ranges or directory listings.
  */
 public final class Serve {
@@ -53,7 +54,7 @@ public final class Serve {
   public static void main(String[] args) throws IOException {
     int port = args.length > 0 ? Integer.parseInt(args[0]) : 8241;
     Path root =
-        Path.of(args.length > 1 ? args[1] : "target/site").toAbsolutePath().normalize();
+        Path.of(args.length > 1 ? args[1] : "three4g-site/target/site").toAbsolutePath().normalize();
 
     HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
     server.createContext("/", exchange -> respond(exchange, root));
@@ -68,32 +69,31 @@ public final class Serve {
       Path resolved = root.resolve(request.startsWith("/") ? request.substring(1) : request);
       resolved = resolved.normalize();
 
-      if (!resolved.startsWith(root) || !Files.exists(resolved)) {
-        send(exchange, 404, "text/plain; charset=utf-8", "Not found".getBytes());
-        return;
-      }
-      if (Files.isDirectory(resolved)) {
+      if (resolved.startsWith(root) && Files.isDirectory(resolved)) {
         resolved = resolved.resolve("index.html");
       }
-      if (!Files.isRegularFile(resolved)) {
-        send(exchange, 404, "text/plain; charset=utf-8", "Not found".getBytes());
+      if (!resolved.startsWith(root) || !Files.isRegularFile(resolved)) {
+        notFound(exchange);
         return;
       }
 
-      long length = Files.size(resolved);
       exchange.getResponseHeaders().set("Content-Type", contentType(resolved));
       exchange.getResponseHeaders().set("Cache-Control", "no-store");
-      exchange.sendResponseHeaders(200, length);
+      if ("HEAD".equals(exchange.getRequestMethod())) {
+        exchange.sendResponseHeaders(200, -1);
+        return;
+      }
+      exchange.sendResponseHeaders(200, Files.size(resolved));
       try (OutputStream body = exchange.getResponseBody()) {
         Files.copy(resolved, body);
       }
     }
   }
 
-  private static void send(
-      HttpExchange exchange, int status, String contentType, byte[] body) throws IOException {
-    exchange.getResponseHeaders().set("Content-Type", contentType);
-    exchange.sendResponseHeaders(status, body.length);
+  private static void notFound(HttpExchange exchange) throws IOException {
+    byte[] body = "Not found".getBytes(StandardCharsets.UTF_8);
+    exchange.getResponseHeaders().set("Content-Type", "text/plain; charset=utf-8");
+    exchange.sendResponseHeaders(404, body.length);
     try (OutputStream output = exchange.getResponseBody()) {
       output.write(body);
     }

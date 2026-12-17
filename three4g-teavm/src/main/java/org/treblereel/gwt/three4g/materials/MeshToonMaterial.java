@@ -19,21 +19,21 @@ public class MeshToonMaterial extends Material {
 
   public Texture map;
   public Texture lightMap;
-  public float lightMapIntensity;
+  public double lightMapIntensity;
   public Texture aoMap;
-  public float aoMapIntensity;
+  public double aoMapIntensity;
   public Color color;
   public Color emissive;
-  public float emissiveIntensity;
+  public double emissiveIntensity;
   public Texture emissiveMap;
   public Texture bumpMap;
-  public float bumpScale;
+  public double bumpScale;
   public Texture normalMap;
   public int normalMapType;
   public Vector2 normalScale;
   public Texture displacementMap;
-  public float displacementScale;
-  public float displacementBias;
+  public double displacementScale;
+  public double displacementBias;
   public Texture alphaMap;
 
   /**

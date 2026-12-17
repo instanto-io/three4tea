@@ -40,5 +40,5 @@ public class AudioAnalyser {
    *
    * @return AverageFrequency
    */
-  public native float getAverageFrequency();
+  public native double getAverageFrequency();
 }

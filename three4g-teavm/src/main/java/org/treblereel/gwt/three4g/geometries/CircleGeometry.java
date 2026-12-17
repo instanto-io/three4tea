@@ -20,7 +20,7 @@ public class CircleGeometry extends BufferGeometry<CircleGeometry> {
    * @param segments — Number of segments (triangles), minimum = 3, default = 8.
    */
   @JsConstructor
-  public CircleGeometry(float radius, float segments) {}
+  public CircleGeometry(double radius, double segments) {}
 
   /**
    * @param radius — Radius of the circle, default = 1.
@@ -28,7 +28,7 @@ public class CircleGeometry extends BufferGeometry<CircleGeometry> {
    * @param thetaStart — Start angle for first segment, default = 0 (three o'clock position).
    */
   @JsConstructor
-  public CircleGeometry(float radius, float segments, float thetaStart) {}
+  public CircleGeometry(double radius, double segments, double thetaStart) {}
 
   /**
    * @param radius — Radius of the circle, default = 1.
@@ -38,5 +38,5 @@ public class CircleGeometry extends BufferGeometry<CircleGeometry> {
    *     is 2*Pi, which makes for a complete circle.
    */
   @JsConstructor
-  public CircleGeometry(float radius, float segments, float thetaStart, float thetaLength) {}
+  public CircleGeometry(double radius, double segments, double thetaStart, double thetaLength) {}
 }

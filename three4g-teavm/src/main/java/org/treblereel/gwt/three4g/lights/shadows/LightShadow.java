@@ -27,7 +27,7 @@ public class LightShadow {
    * surface is in shadow. The default is 0. Very tiny adjustments here (in the order of 0.0001) may
    * help reduce artefacts in shadows
    */
-  public float bias;
+  public double bias;
 
   /**
    * The depth map generated using the internal camera; a location beyond a pixel's depth is in
@@ -58,7 +58,7 @@ public class LightShadow {
    *
    * <p>Note that this has no effect if the WebGLRenderer.shadowMap.type is set to BasicShadowMap.
    */
-  public float radius;
+  public double radius;
 
   /** Whether the shadow map updates automatically each frame. Default is true. */
   public boolean autoUpdate;
@@ -70,7 +70,7 @@ public class LightShadow {
   public int blurSamples;
 
   /** Shadow intensity. Default is 1. */
-  public float intensity;
+  public double intensity;
 
   /** The shadow map pass used by the renderer. */
   public Object mapPass;
@@ -79,7 +79,7 @@ public class LightShadow {
   public int mapType;
 
   /** A normal bias applied to shadow lookups. */
-  public float normalBias;
+  public double normalBias;
 
   @JsConstructor
   protected LightShadow() {}

@@ -17,10 +17,10 @@ import jsinterop.annotations.JsType;
 public class OrthographicCamera extends Camera {
 
   /** Camera frustum bottom plane. */
-  public float bottom;
+  public double bottom;
 
   /** Camera frustum far plane. Default is 2000. */
-  public float far;
+  public double far;
 
   /**
    * The valid range is between the current value of the near plane and infinity. Used to test
@@ -31,7 +31,7 @@ public class OrthographicCamera extends Camera {
   public boolean isOrthographicCamera;
 
   /** Camera frustum left plane. */
-  public float left;
+  public double left;
 
   /**
    * Camera frustum near plane. Default is 0.1.
@@ -39,19 +39,19 @@ public class OrthographicCamera extends Camera {
    * <p>The valid range is between 0 and the current value of the far plane. Note that, unlike for
    * the PerspectiveCamera, 0 is a valid value for an OrthographicCamera's near plane.
    */
-  public float near;
+  public double near;
 
   /** Camera frustum right plane. */
-  public float right;
+  public double right;
 
   /** Camera frustum top plane. */
-  public float top;
+  public double top;
 
   /** Set by setViewOffset. Default is null. */
-  public float view;
+  public double view;
 
   /** Gets or sets the zoom factor of the camera. Default is 1. */
-  public float zoom;
+  public double zoom;
 
   /**
    * Together these define the camera's viewing frustum.
@@ -65,7 +65,7 @@ public class OrthographicCamera extends Camera {
    */
   @JsConstructor
   public OrthographicCamera(
-      float left, float right, float top, float bottom, float near, float far) {}
+      double left, double right, double top, double bottom, double near, double far) {}
 
   /**
    * Sets an offset in a larger viewing frustum. This is useful for multi-window or
@@ -79,7 +79,7 @@ public class OrthographicCamera extends Camera {
    * @param height — height of subcamera
    */
   public native void setViewOffset(
-      float fullWidth, float fullHeight, float x, float y, float width, float height);
+      double fullWidth, double fullHeight, double x, double y, double width, double height);
 
   /** Removes any offset set by the .setViewOffset method. */
   public native void clearViewOffset();

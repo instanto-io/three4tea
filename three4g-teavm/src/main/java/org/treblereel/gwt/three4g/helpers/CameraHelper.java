@@ -2,7 +2,9 @@ package org.treblereel.gwt.three4g.helpers;
 
 import jsinterop.annotations.JsConstructor;
 import jsinterop.annotations.JsType;
+import jsinterop.base.JsPropertyMap;
 import org.treblereel.gwt.three4g.cameras.Camera;
+import org.treblereel.gwt.three4g.math.Matrix4;
 import org.treblereel.gwt.three4g.objects.LineSegments;
 
 /**
@@ -17,11 +19,14 @@ public class CameraHelper extends LineSegments {
   /** The camera being visualized. */
   public Camera camera;
 
-  /** This contains the points used to visualize the camera. */
-  public Object pointMap; // TODO
+  /**
+   * The helper's named points, such as {@code "n1"} for a near-plane corner, each mapped to the
+   * indices of the vertices drawn there.
+   */
+  public JsPropertyMap<int[]> pointMap;
 
-  /** Reference to the camera.matrixWorld. */
-  public Object matrix; // TODO
+  /** The camera's world matrix, shared with the camera rather than copied. */
+  public Matrix4 matrix;
 
   /**
    * See Object3D.matrixAutoUpdate. Set to false here as the helper is using the camera's

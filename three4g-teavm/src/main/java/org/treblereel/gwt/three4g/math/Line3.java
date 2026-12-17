@@ -44,7 +44,7 @@ public class Line3 {
    * @param target — the result will be copied into this Vector3.
    * @return instance of Vector3
    */
-  public native Vector3 at(float t, Vector3 target);
+  public native Vector3 at(double t, Vector3 target);
 
   /**
    * Returns a new Line3 with the same start and end vectors as this one.
@@ -70,7 +70,7 @@ public class Line3 {
    * @return Returns a point parameter based on the closest point as projected on the line segement.
    *     If clampToLine is true, then the returned value will be between 0 and 1
    */
-  public native float closestPointToPointParameter(Vector3 point, boolean clampToLine);
+  public native double closestPointToPointParameter(Vector3 point, boolean clampToLine);
 
   /**
    * Copies the passed line's start and end vectors to this line.
@@ -90,15 +90,20 @@ public class Line3 {
    * @return Returns the Euclidean distance (straight-line distance) between the line's start and
    *     end points.
    */
-  public native float distance();
+  public native double distance();
 
   /**
    * @return Returns the square of the Euclidean distance (straight-line distance) between the
    *     line's start and end vectors.
    */
-  public native float distanceSq();
+  public native double distanceSq();
 
   /**
+   * Returns whether the other value has the same components as this one.
+   *
+   * <p>This is three.js's own comparison. It does not override {@link Object#equals(Object)}, which
+   * still compares identity, so call it with this type, not {@code Object}.
+   *
    * @param line - Line3 to compare with this one.
    * @return Returns true if both line's start and en points are equal.
    */
@@ -118,6 +123,6 @@ public class Line3 {
   public native Line3 set(Vector3 start, Vector3 end);
 
   /** Returns the squared distance between this line and another line. */
-  public native float distanceSqToLine3(
+  public native double distanceSqToLine3(
       Line3 line, Vector3 optionalPointOnThis, Vector3 optionalPointOnLine);
 }

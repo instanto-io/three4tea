@@ -42,8 +42,6 @@ public class Matrix4 implements Matrix {
   @JsConstructor
   public Matrix4() {}
 
-  // TODO
-
   /**
    * Creates a new Matrix4 with identical elements to this one.
    *
@@ -94,10 +92,13 @@ public class Matrix4 implements Matrix {
    *
    * @return the determinant
    */
-  public native float determinant();
+  public native double determinant();
 
   /**
    * Return true if this matrix and m are equal.
+   *
+   * <p>This is three.js's own comparison. It does not override {@link Object#equals(Object)}, which
+   * still compares identity, so call it with this type, not {@code Object}.
    *
    * @param m Matrix4
    * @return is equal
@@ -169,9 +170,9 @@ public class Matrix4 implements Matrix {
   /**
    * Gets the maximum scale value of the 3 axes.
    *
-   * @return float scale value
+   * @return double scale value
    */
-  public native float getMaxScaleOnAxis();
+  public native double getMaxScaleOnAxis();
 
   /**
    * Resets this matrix to the identity matrix.
@@ -199,7 +200,7 @@ public class Matrix4 implements Matrix {
    * @param theta — Rotation angle in radians.
    * @return instance of Matrix4
    */
-  public native Matrix4 makeRotationAxis(Vector3 axis, float theta);
+  public native Matrix4 makeRotationAxis(Vector3 axis, double theta);
 
   /**
    * Set this to the basis matrix consisting of the three provided basis vectors: xAxis.x, yAxis.x,
@@ -216,31 +217,31 @@ public class Matrix4 implements Matrix {
    * Creates a perspective projection matrix. This is used internally by
    * PerspectiveCamera.updateProjectionMatrix()
    *
-   * @param left float
-   * @param right float
-   * @param top float
-   * @param bottom float
-   * @param near float
-   * @param far float
+   * @param left double
+   * @param right double
+   * @param top double
+   * @param bottom double
+   * @param near double
+   * @param far double
    * @return instance of Matrix4
    */
   public native Matrix4 makePerspective(
-      float left, float right, float top, float bottom, float near, float far);
+      double left, double right, double top, double bottom, double near, double far);
 
   /**
    * Creates an orthographic projection matrix. This is used internally by
    * OrthographicCamera.updateProjectionMatrix().
    *
-   * @param left float
-   * @param right float
-   * @param top float
-   * @param bottom float
-   * @param near float
-   * @param far float
+   * @param left double
+   * @param right double
+   * @param top double
+   * @param bottom double
+   * @param near double
+   * @param far double
    * @return instance of Matrix4
    */
   public native Matrix4 makeOrthographic(
-      float left, float right, float top, float bottom, float near, float far);
+      double left, double right, double top, double bottom, double near, double far);
 
   /**
    * Sets the rotation component (the upper left 3x3 matrix) of this matrix to the rotation
@@ -271,7 +272,7 @@ public class Matrix4 implements Matrix {
    * @param theta — Rotation angle in radians.
    * @return instance of Matrix4
    */
-  public native Matrix4 makeRotationX(float theta);
+  public native Matrix4 makeRotationX(double theta);
 
   /**
    * Sets this matrix as a rotational transformation around the Y axis by theta (θ) radians. The
@@ -280,7 +281,7 @@ public class Matrix4 implements Matrix {
    * @param theta — Rotation angle in radians.
    * @return instance of Matrix4
    */
-  public native Matrix4 makeRotationY(float theta);
+  public native Matrix4 makeRotationY(double theta);
 
   /**
    * Sets this matrix as a rotational transformation around the Z axis by theta (θ) radians. The
@@ -289,7 +290,7 @@ public class Matrix4 implements Matrix {
    * @param theta — Rotation angle in radians.
    * @return instance of Matrix4
    */
-  public native Matrix4 makeRotationZ(float theta);
+  public native Matrix4 makeRotationZ(double theta);
 
   /**
    * Sets this matrix as scale transform: x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0, 0, 0, 0, 1
@@ -299,7 +300,7 @@ public class Matrix4 implements Matrix {
    * @param z - the amount to scale in the Z axis.
    * @return instance of Matrix4
    */
-  public native Matrix4 makeScale(float x, float y, float z);
+  public native Matrix4 makeScale(double x, double y, double z);
 
   /**
    * Sets this matrix as a shear transform: 1, y, z, 0, x, 1, z, 0, x, y, 1, 0, 0, 0, 0, 1
@@ -309,7 +310,7 @@ public class Matrix4 implements Matrix {
    * @param z - the amount to shear in the Z axis.
    * @return instance of Matrix4
    */
-  public native Matrix4 makeShear(float x, float y, float z);
+  public native Matrix4 makeShear(double x, double y, double z);
 
   /**
    * Sets this matrix as a translation transform: 1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, z, 0, 0, 0, 1
@@ -319,7 +320,7 @@ public class Matrix4 implements Matrix {
    * @param z - the amount to translate in the Z axis.
    * @return instance of Matrix4
    */
-  public native Matrix4 makeTranslation(float x, float y, float z);
+  public native Matrix4 makeTranslation(double x, double y, double z);
 
   /**
    * Post-multiplies this matrix by m.
@@ -344,7 +345,7 @@ public class Matrix4 implements Matrix {
    * @param s scalar
    * @return instance of Matrix4
    */
-  public native Matrix4 multiplyScalar(float s);
+  public native Matrix4 multiplyScalar(double s);
 
   /**
    * Pre-multiplies this matrix by m.
@@ -365,40 +366,40 @@ public class Matrix4 implements Matrix {
   /**
    * Set the elements of this matrix to the supplied row-major values n11, n12, ... n44.
    *
-   * @param n11 float value
-   * @param n12 float value
-   * @param n13 float value
-   * @param n14 float value
-   * @param n21 float value
-   * @param n22 float value
-   * @param n23 float value
-   * @param n24 float value
-   * @param n31 float value
-   * @param n32 float value
-   * @param n33 float value
-   * @param n34 float value
-   * @param n41 float value
-   * @param n42 float value
-   * @param n43 float value
-   * @param n44 float value
+   * @param n11 double value
+   * @param n12 double value
+   * @param n13 double value
+   * @param n14 double value
+   * @param n21 double value
+   * @param n22 double value
+   * @param n23 double value
+   * @param n24 double value
+   * @param n31 double value
+   * @param n32 double value
+   * @param n33 double value
+   * @param n34 double value
+   * @param n41 double value
+   * @param n42 double value
+   * @param n43 double value
+   * @param n44 double value
    */
   public native void set(
-      float n11,
-      float n12,
-      float n13,
-      float n14,
-      float n21,
-      float n22,
-      float n23,
-      float n24,
-      float n31,
-      float n32,
-      float n33,
-      float n34,
-      float n41,
-      float n42,
-      float n43,
-      float n44);
+      double n11,
+      double n12,
+      double n13,
+      double n14,
+      double n21,
+      double n22,
+      double n23,
+      double n24,
+      double n31,
+      double n32,
+      double n33,
+      double n34,
+      double n41,
+      double n42,
+      double n43,
+      double n44);
 
   /**
    * Sets the position component for this matrix from vector v, without affecting the rest of the
@@ -422,12 +423,12 @@ public class Matrix4 implements Matrix {
    *
    * <p>This becomes: a, b, c, v.x, e, f, g, v.y, i, j, k, v.z, m, n, o, p
    *
-   * @param x float value
-   * @param y float value
-   * @param z float value
+   * @param x double value
+   * @param y double value
+   * @param z double value
    * @return instance of Matrix4
    */
-  public native Matrix4 setPosition(float x, float y, float z);
+  public native Matrix4 setPosition(double x, double y, double z);
 
   /**
    * Writes the elements of this matrix to an array in column-major format.

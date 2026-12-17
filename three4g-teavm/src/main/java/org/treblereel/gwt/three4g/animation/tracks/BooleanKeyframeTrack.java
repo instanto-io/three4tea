@@ -19,9 +19,6 @@ public class BooleanKeyframeTrack extends KeyframeTrack {
   /** A normal Array (no Float32Array in this case, unlike ValueBufferType of KeyframeTrack). */
   public JsArray ValueBufferType;
 
-  /** String 'bool'. */
-  public boolean ValueTypeName;
-
   /**
    * @param name - the identifier for the KeyframeTrack.
    * @param times - an array of keyframe times, converted internally to a Float32Array.

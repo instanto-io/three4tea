@@ -17,7 +17,7 @@ import org.treblereel.gwt.three4g.core.events.EventDispatcher;
 public class AnimationMixer extends EventDispatcher {
 
   /** The global mixer time (in seconds; starting with 0 on the mixer's creation). */
-  public int time;
+  public double time;
 
   /**
    * A scaling factor for the global mixer time.
@@ -25,7 +25,7 @@ public class AnimationMixer extends EventDispatcher {
    * <p>Note: Setting the mixer's timeScale to 0 and later back to 1 is a possibility to
    * pause/unpause all actions that are controlled by this mixer.
    */
-  public int timeScale; // TODO
+  public double timeScale;
 
   /**
    * @param rootObject - the object whose animations shall be played by this mixer.

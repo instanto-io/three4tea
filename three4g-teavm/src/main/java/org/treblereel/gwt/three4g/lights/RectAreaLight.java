@@ -21,13 +21,13 @@ public class RectAreaLight extends Light {
   public boolean isRectAreaLight;
 
   /** The light width. Default is 10. */
-  public float width;
+  public double width;
 
   /** The light height. Default is 10. */
-  public float height;
+  public double height;
 
   /** The light power in lumens. */
-  public float power;
+  public double power;
 
   /**
    * Creates a new RectAreaLight. * @param intensity - the light's intensity, or brightness. Default
@@ -47,7 +47,7 @@ public class RectAreaLight extends Light {
    * @param intensity - the light's intensity, or brightness. Default is 1.
    */
   @JsConstructor
-  public RectAreaLight(int color, float intensity) {}
+  public RectAreaLight(int color, double intensity) {}
 
   /**
    * @param color - hexadecimal color of the light. Default is 0xffffff (white).
@@ -55,7 +55,7 @@ public class RectAreaLight extends Light {
    * @param width - width of the light. Default is 10.
    */
   @JsConstructor
-  public RectAreaLight(int color, float intensity, float width) {}
+  public RectAreaLight(int color, double intensity, double width) {}
 
   /**
    * @param color - hexadecimal color of the light. Default is 0xffffff (white).
@@ -64,7 +64,7 @@ public class RectAreaLight extends Light {
    * @param height - height of the light. Default is 10.
    */
   @JsConstructor
-  public RectAreaLight(int color, float intensity, float width, float height) {}
+  public RectAreaLight(int color, double intensity, double width, double height) {}
 
   /**
    * Copies value of all the properties from the source to this RectAreaLight.

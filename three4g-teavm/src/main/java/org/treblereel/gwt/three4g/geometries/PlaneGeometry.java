@@ -23,7 +23,7 @@ public class PlaneGeometry extends BufferGeometry<PlaneGeometry> {
    * @param height — Height along the Y axis. Default is 1.
    */
   @JsConstructor
-  public PlaneGeometry(float width, float height) {}
+  public PlaneGeometry(double width, double height) {}
 
   /**
    * @param width — Width along the X axis. Default is 1.
@@ -31,7 +31,7 @@ public class PlaneGeometry extends BufferGeometry<PlaneGeometry> {
    * @param widthSegments — Default is 1.
    */
   @JsConstructor
-  public PlaneGeometry(float width, float height, int widthSegments) {}
+  public PlaneGeometry(double width, double height, int widthSegments) {}
 
   /**
    * @param width — Width along the X axis. Default is 1.
@@ -40,5 +40,5 @@ public class PlaneGeometry extends BufferGeometry<PlaneGeometry> {
    * @param heightSegments — Default is 1.
    */
   @JsConstructor
-  public PlaneGeometry(float width, float height, int widthSegments, int heightSegments) {}
+  public PlaneGeometry(double width, double height, int widthSegments, int heightSegments) {}
 }

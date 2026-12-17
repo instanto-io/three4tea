@@ -21,8 +21,9 @@
     header p { margin: 0; color: #8fa8bd; max-width: 34em; }
     #status { position: fixed; right: 24px; top: 24px; color: #8fd0a8; font-size: 12px; }
     #status[data-state="error"] { color: #ff8a8a; }
-    #back { position: fixed; right: 24px; bottom: 22px; color: #8fd0a8; text-decoration: none; }
-    #back:hover { text-decoration: underline; }
+    #back { position: fixed; right: 24px; bottom: 22px; }
+    #back a { margin-left: 16px; color: #8fd0a8; text-decoration: none; }
+    #back a:hover { text-decoration: underline; }
     @media (max-width: 620px) {
       header p { display: none; }
     }
@@ -37,6 +38,6 @@
     <p>Brand marks as textured three.js planes, rendered through the TeaVM bindings.</p>
   </header>
   <div id="status" data-state="loading">Loading three.js…</div>
-  <a id="back" href="../">← Sphere demo</a>
+  <nav id="back"><a href="../">Sphere demo</a><a href="../logos3d/">3D marks</a><a href="../teapot/">Teapot</a><a href="../gltf/">glTF</a><a href="../lidar/">LiDAR</a></nav>
 </body>
 </html>

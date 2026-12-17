@@ -74,9 +74,14 @@ public class Box2 implements Box {
    * @return Returns the distance from any edge of this box to the specified point. If the point
    *     lies inside of this box, the distance will be 0.
    */
-  public native float distanceToPoint(Vector2 point);
+  public native double distanceToPoint(Vector2 point);
 
   /**
+   * Returns whether the other value has the same components as this one.
+   *
+   * <p>This is three.js's own comparison. It does not override {@link Object#equals(Object)}, which
+   * still compares identity, so call it with this type, not {@code Object}.
+   *
    * @param box - Box to compare with this one.
    * @return Returns true if this box and box share the same lower and upper bounds.
    */
@@ -95,7 +100,7 @@ public class Box2 implements Box {
    * @param scalar - Distance to expand the box by.
    * @return box instance of Box2
    */
-  public native Box2 expandByScalar(float scalar);
+  public native Box2 expandByScalar(double scalar);
 
   /**
    * Expands this box equilaterally by vector. The width of this box will be expanded by the x

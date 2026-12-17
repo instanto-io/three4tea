@@ -20,14 +20,14 @@ public class TorusGeometry extends BufferGeometry<TorusGeometry> {
    * @param radius - Radius of the torus, from the center of the torus to the center of the tube.
    *     Default is 1.
    */
-  public TorusGeometry(float radius) {}
+  public TorusGeometry(double radius) {}
 
   /**
    * @param radius - Radius of the torus, from the center of the torus to the center of the tube.
    *     Default is 1.
    * @param tube — Radius of the tube. Default is 0.4.
    */
-  public TorusGeometry(float radius, float tube) {}
+  public TorusGeometry(double radius, double tube) {}
 
   /**
    * @param radius - Radius of the torus, from the center of the torus to the center of the tube.
@@ -35,7 +35,7 @@ public class TorusGeometry extends BufferGeometry<TorusGeometry> {
    * @param tube — Radius of the tube. Default is 0.4.
    * @param radialSegments — Default is 8
    */
-  public TorusGeometry(float radius, float tube, int radialSegments) {}
+  public TorusGeometry(double radius, double tube, int radialSegments) {}
 
   /**
    * @param radius - Radius of the torus, from the center of the torus to the center of the tube.
@@ -44,7 +44,7 @@ public class TorusGeometry extends BufferGeometry<TorusGeometry> {
    * @param radialSegments — Default is 8
    * @param tubularSegments — Default is 6.
    */
-  public TorusGeometry(float radius, float tube, int radialSegments, int tubularSegments) {}
+  public TorusGeometry(double radius, double tube, int radialSegments, int tubularSegments) {}
 
   /**
    * @param radius - Radius of the torus, from the center of the torus to the center of the tube.
@@ -55,5 +55,5 @@ public class TorusGeometry extends BufferGeometry<TorusGeometry> {
    * @param arc — Central angle. Default is Math.PI * 2.
    */
   public TorusGeometry(
-      float radius, float tube, int radialSegments, int tubularSegments, float arc) {}
+      double radius, double tube, int radialSegments, int tubularSegments, double arc) {}
 }

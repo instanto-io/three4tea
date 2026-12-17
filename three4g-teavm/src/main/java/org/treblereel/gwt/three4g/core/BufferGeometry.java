@@ -10,13 +10,12 @@ import org.treblereel.gwt.three4g.math.Sphere;
 import org.treblereel.gwt.three4g.math.Vector3;
 
 /**
- * This class is an efficient alternative to Geometry, because it stores all data, including vertex
- * positions, face indices, normals, colors, UVs, and custom attributes within buffers; this reduces
- * the cost of passing all this data to the GPU. This also makes BufferGeometry harder to work with
- * than Geometry; rather than accessing position data as Vector3 objects, color data as Color
- * objects, and so on, you have to access the raw data from the appropriate attribute buffer. This
- * makes BufferGeometry best-suited for static objects where you don't need to manipulate the
- * geometry much after instantiating it.
+ * The shape of a mesh, line or points object, stored as attributes: arrays of vertex positions and,
+ * optionally, normals, colours and texture coordinates. Since three.js release 125 every geometry
+ * is a buffer geometry.
+ *
+ * <p>To build one from Java, fill a {@code float[]} with x, y, z triples and add it with {@code
+ * setAttribute("position", new Float32BufferAttribute(positions, 3))}.
  *
  * @author Dmitrii Tikhomirov Created by treblereel on 3/21/18.
  */

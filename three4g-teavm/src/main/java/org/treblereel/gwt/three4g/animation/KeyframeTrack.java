@@ -15,8 +15,11 @@ import org.treblereel.gwt.three4g.math.interpolants.LinearInterpolant;
 @JsType(namespace = "THREE", isNative = true)
 public class KeyframeTrack {
 
-  /** The value type name, such as "number" or "vector". */
-  public static String ValueTypeName; // TODO check it
+  /**
+   * The value type name, such as {@code "number"} or {@code "vector"}. three.js sets it on each
+   * track type's prototype, so every track instance reads its own type's name.
+   */
+  public String ValueTypeName;
 
   /**
    * The track's name can refer to morph targets or bones or possibly other values within an
@@ -29,7 +32,7 @@ public class KeyframeTrack {
    *
    * <p>Usually after the node a property will be specified directly. But you can also specify a
    * subproperty, such as .rotation[x], if you just want to drive the X component of the rotation
-   * via a float track.
+   * via a double track.
    *
    * <p>You can also specify bones or multimaterials by using an object name, for example:
    * .bones[R_hand].scale; the red channel of the diffuse color of the fourth material in a

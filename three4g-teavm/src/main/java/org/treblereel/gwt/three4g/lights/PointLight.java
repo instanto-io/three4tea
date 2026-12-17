@@ -17,7 +17,7 @@ public class PointLight extends Light {
    * The amount the light dims along the distance of the light. Default is 1. For physically correct
    * lighting, set this to 2.
    */
-  public float decay;
+  public double decay;
 
   /**
    * Default mode — When distance is zero, light does not attenuate. When distance is non-zero,
@@ -31,7 +31,7 @@ public class PointLight extends Light {
    *
    * <p>Default is 0.0.
    */
-  public float distance;
+  public double distance;
 
   /**
    * A LightShadow used to calculate shadows for this light.
@@ -48,7 +48,7 @@ public class PointLight extends Light {
    * <p>This is directly related to the intensity in the ratio power = intensity * 4π and changing
    * this will also change the intensity.
    */
-  public float power;
+  public double power;
 
   /** Creates a new PointLight. */
   @JsConstructor
@@ -69,7 +69,7 @@ public class PointLight extends Light {
    * @param intensity - (optional) numeric value of the light's strength/intensity. Default is 1.
    */
   @JsConstructor
-  public PointLight(int color, float intensity) {}
+  public PointLight(int color, double intensity) {}
 
   /**
    * Creates a new PointLight.
@@ -79,7 +79,7 @@ public class PointLight extends Light {
    * @param distance - Maximum range of the light. Default is 0 (no limit).
    */
   @JsConstructor
-  public PointLight(int color, float intensity, float distance) {}
+  public PointLight(int color, double intensity, double distance) {}
 
   /**
    * Creates a new PointLight.
@@ -91,7 +91,7 @@ public class PointLight extends Light {
    *     physically correct lighting, set this to 2.
    */
   @JsConstructor
-  public PointLight(int color, float intensity, float distance, float decay) {}
+  public PointLight(int color, double intensity, double distance, double decay) {}
 
   /**
    * Copies the value of color and intensity from the source light into this one.

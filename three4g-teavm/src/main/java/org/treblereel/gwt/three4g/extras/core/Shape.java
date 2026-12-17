@@ -49,9 +49,15 @@ public class Shape extends Path {
     return getPoints(divisions);
   }
 
+  /**
+   * Returns the points of each hole, the same as {@link #getPointsHoles(int)}.
+   *
+   * @param divisions the fineness of the result
+   * @return one array of points per hole
+   */
   @JsOverlay
   public final Vector[] getHoles(int divisions) {
-    return getHoles(divisions);
+    return getPointsHoles(divisions);
   }
 
   /**

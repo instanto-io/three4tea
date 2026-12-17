@@ -10,25 +10,25 @@ import org.treblereel.gwt.three4g.math.Color;
 public class FogExp2 extends Fog {
 
   /** Defines how fast the fog will grow dense. Default is 0.00025. */
-  public float density;
+  public double density;
 
   /**
    * The color parameter is passed to the Color constructor to set the color property. Color can be
    * a hexadecimal integer or a CSS-style string.
    *
    * @param color instance of Color
-   * @param density as float value
+   * @param density as double value
    */
-  public FogExp2(Color color, float density) {}
+  public FogExp2(Color color, double density) {}
 
   /**
    * The color parameter is passed to the Color constructor to set the color property. Color can be
    * a hexadecimal integer or a CSS-style string.
    *
    * @param color instance of Color
-   * @param density as float value
+   * @param density as double value
    */
-  public FogExp2(int color, float density) {}
+  public FogExp2(int color, double density) {}
 
   /**
    * Returns a new FogExp2 instance with the same parameters as this one.

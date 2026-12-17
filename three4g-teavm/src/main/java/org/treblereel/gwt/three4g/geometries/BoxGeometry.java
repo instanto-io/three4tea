@@ -6,6 +6,8 @@ import org.treblereel.gwt.three4g.core.BufferGeometry;
 import org.treblereel.gwt.three4g.geometries.parameters.BoxGeometryParameters;
 
 /**
+ * A rectangular box, centred on the origin, with a given width, height and depth.
+ *
  * @author Dmitrii Tikhomirov Created by treblereel on 3/7/18.
  */
 @JsType(isNative = true, namespace = "THREE")
@@ -21,7 +23,7 @@ public class BoxGeometry extends BufferGeometry<BoxGeometry> {
    * @param depth — Depth of the sides on the Z axis. Default is 1.
    */
   @JsConstructor
-  public BoxGeometry(float width, float height, float depth) {}
+  public BoxGeometry(double width, double height, double depth) {}
 
   /**
    * @param width — Width of the sides on the X axis. Default is 1.
@@ -36,9 +38,9 @@ public class BoxGeometry extends BufferGeometry<BoxGeometry> {
    */
   @JsConstructor
   public BoxGeometry(
-      float width,
-      float height,
-      float depth,
+      double width,
+      double height,
+      double depth,
       int widthSegments,
       int heightSegments,
       int depthSegments) {}

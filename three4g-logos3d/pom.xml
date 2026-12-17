@@ -10,200 +10,22 @@
 
   <parent>
     <groupId>io.instanto</groupId>
-    <artifactId>three4g-teavm-parent</artifactId>
+    <artifactId>three4g-demo-parent</artifactId>
     <version>0.1.0-SNAPSHOT</version>
+    <relativePath>../three4g-demo-parent/pom.xml</relativePath>
   </parent>
 
   <artifactId>three4g-logos3d</artifactId>
   <name>three4tea: 3D logo example</name>
   <description>
-    The Instanto, Sarto and Verrai SVG marks extruded into individual 3D objects, built with the
-    three4g bindings and served at /logos3d/.
+    The Instanto, Sarto and Verrai marks rebuilt as extruded 3D objects with the three4g
+    bindings. It is served at /logos3d/.
   </description>
 
   <properties>
-    <maven.deploy.skip>true</maven.deploy.skip>
-    <instanto.terser.phase>prepare-package</instanto.terser.phase>
-    <instanto.terser.directory>${project.build.directory}/site/logos3d</instanto.terser.directory>
-    <instanto.terser.file>logos3d.js</instanto.terser.file>
-    <instanto.terser.version>5.51.2</instanto.terser.version>
-    <instanto.terser.executable>npx</instanto.terser.executable>
-    <instanto.terser.skip>false</instanto.terser.skip>
+    <demo.main>io.instanto.three4g.demo.Logos3dDemo</demo.main>
+    <demo.path>logos3d/</demo.path>
+    <demo.script>logos3d.js</demo.script>
+    <demo.three.addons>${three.webjar}/examples/jsm/loaders/SVGLoader.js</demo.three.addons>
   </properties>
-
-  <dependencies>
-    <dependency>
-      <groupId>io.instanto</groupId>
-      <artifactId>three4g-teavm</artifactId>
-      <version>${project.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>io.instanto</groupId>
-      <artifactId>elemental2-compat</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.teavm</groupId>
-      <artifactId>teavm-classlib</artifactId>
-      <version>${teavm.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>org.teavm</groupId>
-      <artifactId>teavm-jso-apis</artifactId>
-      <version>${teavm.version}</version>
-    </dependency>
-  </dependencies>
-
-  <build>
-    <plugins>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-dependency-plugin</artifactId>
-        <version>3.9.0</version>
-        <executions>
-          <execution>
-            <id>three-webjars</id>
-            <phase>generate-resources</phase>
-            <goals>
-              <goal>unpack</goal>
-            </goals>
-            <configuration>
-              <artifactItems>
-                <artifactItem>
-                  <groupId>org.webjars.npm</groupId>
-                  <artifactId>three</artifactId>
-                  <version>${three.version}</version>
-                  <outputDirectory>${project.build.directory}/three-assets</outputDirectory>
-                  <includes>META-INF/resources/webjars/three/${three.version}/build/three.module.js,META-INF/resources/webjars/three/${three.version}/build/three.core.js,META-INF/resources/webjars/three/${three.version}/examples/jsm/controls/OrbitControls.js,META-INF/resources/webjars/three/${three.version}/examples/jsm/loaders/SVGLoader.js,META-INF/resources/webjars/three/${three.version}/LICENSE</includes>
-                </artifactItem>
-              </artifactItems>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.teavm</groupId>
-        <artifactId>teavm-maven-plugin</artifactId>
-        <version>${teavm.version}</version>
-        <executions>
-          <execution>
-            <phase>prepare-package</phase>
-            <goals>
-              <goal>compile</goal>
-            </goals>
-          </execution>
-        </executions>
-        <configuration>
-          <mainClass>io.instanto.three4g.demo.Logos3dDemo</mainClass>
-          <targetDirectory>${project.build.directory}/site/logos3d</targetDirectory>
-          <targetFileName>logos3d.js</targetFileName>
-          <optimizationLevel>${teavm.optimization}</optimizationLevel>
-          <minifying>false</minifying>
-          <sourceMapsGenerated>false</sourceMapsGenerated>
-          <sourceFilesCopied>false</sourceFilesCopied>
-        </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>exec-maven-plugin</artifactId>
-        <version>3.6.3</version>
-        <executions>
-          <execution>
-            <id>minify-teavm-js</id>
-            <phase>${instanto.terser.phase}</phase>
-            <goals>
-              <goal>exec</goal>
-            </goals>
-            <configuration combine.self="override">
-              <skip>${instanto.terser.skip}</skip>
-              <executable>${instanto.terser.executable}</executable>
-              <workingDirectory>${instanto.terser.directory}</workingDirectory>
-              <arguments>
-                <argument>--yes</argument>
-                <argument>--package=terser@${instanto.terser.version}</argument>
-                <argument>--</argument>
-                <argument>terser</argument>
-                <argument>${instanto.terser.file}</argument>
-                <argument>--compress</argument>
-                <argument>--mangle</argument>
-                <argument>--comments</argument>
-                <argument>false</argument>
-                <argument>--output</argument>
-                <argument>${instanto.terser.file}</argument>
-              </arguments>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-clean-plugin</artifactId>
-        <version>3.4.0</version>
-        <executions>
-          <execution>
-            <id>remove-source-maps</id>
-            <phase>${instanto.terser.phase}</phase>
-            <goals>
-              <goal>clean</goal>
-            </goals>
-            <configuration>
-              <excludeDefaultDirectories>true</excludeDefaultDirectories>
-              <filesets>
-                <fileset>
-                  <directory>${project.build.directory}/site</directory>
-                  <includes>
-                    <include>**/*.map</include>
-                    <include>src/**</include>
-                    <include>jacoco/**</include>
-                  </includes>
-                </fileset>
-              </filesets>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.jacoco</groupId>
-        <artifactId>jacoco-maven-plugin</artifactId>
-        <configuration>
-          <outputDirectory>${project.build.directory}/coverage</outputDirectory>
-        </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-resources-plugin</artifactId>
-        <executions>
-          <execution>
-            <id>logos3d-page</id>
-            <phase>prepare-package</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.build.directory}/site/logos3d</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${project.basedir}/src/main/webapp</directory>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>three-webjars</id>
-            <phase>prepare-package</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.build.directory}/site</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${project.build.directory}/three-assets/META-INF/resources</directory>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-    </plugins>
-  </build>
 </project>

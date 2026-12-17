@@ -7,6 +7,10 @@ import org.treblereel.gwt.three4g.materials.Material;
 import org.treblereel.gwt.three4g.math.Euler;
 
 /**
+ * The root of everything to draw: add meshes, lights and cameras to a scene, then pass it to {@link
+ * org.treblereel.gwt.three4g.renderers.WebGLRenderer#render}. It can also hold a background and
+ * fog.
+ *
  * @author Dmitrii Tikhomirov Created by treblereel on 12/5/17.
  */
 @JsType(isNative = true, namespace = "THREE")
@@ -39,10 +43,10 @@ public class Scene extends Object3D {
   public Object background;
 
   /** How much the background is blurred when used as an environment map. Default is 0. */
-  public float backgroundBlurriness;
+  public double backgroundBlurriness;
 
   /** How intense the background is when used as an environment map. Default is 1. */
-  public float backgroundIntensity;
+  public double backgroundIntensity;
 
   /** The rotation of an equirectangular background. */
   public Euler backgroundRotation;
@@ -54,7 +58,7 @@ public class Scene extends Object3D {
   public Object environment;
 
   /** How intense the environment map is. Default is 1. */
-  public float environmentIntensity;
+  public double environmentIntensity;
 
   /** The rotation of an equirectangular environment map. */
   public Euler environmentRotation;

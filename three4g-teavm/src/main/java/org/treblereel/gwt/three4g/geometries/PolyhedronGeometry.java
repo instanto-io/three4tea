@@ -24,5 +24,5 @@ public class PolyhedronGeometry extends BufferGeometry<PolyhedronGeometry> {
    * @param detail — Integer - How many levels to subdivide the geometry. The more detail, the
    *     smoother the shape.
    */
-  public PolyhedronGeometry(int[] vertices, int[] indices, float radius, int detail) {}
+  public PolyhedronGeometry(int[] vertices, int[] indices, double radius, int detail) {}
 }

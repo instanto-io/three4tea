@@ -14,12 +14,6 @@ public class FramebufferTexture extends Texture {
 
   public boolean isFramebufferTexture;
 
-  public int magFilter;
-
-  public int minFilter;
-
-  public boolean generateMipmaps;
-
   @JsConstructor
   public FramebufferTexture(int width, int height) {}
 }

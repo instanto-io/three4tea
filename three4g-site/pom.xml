@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Copyright 2026 Carl Stainton
+    SPDX-License-Identifier: Apache-2.0
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>io.instanto</groupId>
+    <artifactId>three4g-demo-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <relativePath>../three4g-demo-parent/pom.xml</relativePath>
+  </parent>
+
+  <artifactId>three4g-site</artifactId>
+  <name>three4tea: site and browser tests</name>
+  <description>
+    Puts every demo page into one site, target/site, which is what GitHub Pages publishes. Its
+    browser tests open each page in Chromium and WebKit, and run a checks page that tests the
+    bindings against the real three.js. The checks page is built into target/demo-site and is not
+    published.
+  </description>
+
+  <properties>
+    <demo.main>io.instanto.three4g.site.BindingChecks</demo.main>
+    <demo.path>checks/</demo.path>
+    <demo.script>checks.js</demo.script>
+  </properties>
+
+  <dependencies>
+    <!-- Test scope: these order the reactor so every demo page exists before this module
+         collects them. They are not compiled into the checks page. -->
+    <dependency>
+      <groupId>io.instanto</groupId>
+      <artifactId>three4g-demo</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.instanto</groupId>
+      <artifactId>three4g-logos</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.instanto</groupId>
+      <artifactId>three4g-logos3d</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.instanto</groupId>
+      <artifactId>three4g-teapot</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.instanto</groupId>
+      <artifactId>three4g-gltf</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.instanto</groupId>
+      <artifactId>three4g-lidar</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.microsoft.playwright</groupId>
+      <artifactId>playwright</artifactId>
+      <version>${playwright.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>assemble-site</id>
+            <phase>package</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/site</outputDirectory>
+              <resources>
+                <resource>
+                  <directory>${project.basedir}/../three4g-demo/target/demo-site</directory>
+                </resource>
+                <resource>
+                  <directory>${project.basedir}/../three4g-logos/target/demo-site</directory>
+                </resource>
+                <resource>
+                  <directory>${project.basedir}/../three4g-logos3d/target/demo-site</directory>
+                </resource>
+                <resource>
+                  <directory>${project.basedir}/../three4g-teapot/target/demo-site</directory>
+                </resource>
+                <resource>
+                  <directory>${project.basedir}/../three4g-gltf/target/demo-site</directory>
+                </resource>
+                <resource>
+                  <directory>${project.basedir}/../three4g-lidar/target/demo-site</directory>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <version>${maven-failsafe-plugin.version}</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>integration-test</goal>
+              <goal>verify</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

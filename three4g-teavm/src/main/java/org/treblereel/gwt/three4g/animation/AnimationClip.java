@@ -15,7 +15,7 @@ public class AnimationClip extends PropertyHolder {
 
   public String name;
 
-  public int duration;
+  public double duration;
 
   public KeyframeTrack[] tracks;
 
@@ -33,7 +33,7 @@ public class AnimationClip extends PropertyHolder {
    * @param tracks - an array of KeyframeTracks.
    */
   @JsConstructor
-  public AnimationClip(String name, int duration, KeyframeTrack[] tracks) {}
+  public AnimationClip(String name, double duration, KeyframeTrack[] tracks) {}
 
   /**
    * Optimizes each track by removing equivalent sequential keys (which are common in morph target

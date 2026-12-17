@@ -12,7 +12,6 @@ import org.treblereel.gwt.three4g.textures.Texture;
 public class PointsMaterialParameters extends MaterialParameters {
 
   public Color color;
-  public boolean lights;
   public Texture map;
   public double size;
   public boolean sizeAttenuation;

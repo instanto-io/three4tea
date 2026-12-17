@@ -2,6 +2,7 @@ package org.treblereel.gwt.three4g.loaders;
 
 import jsinterop.annotations.JsConstructor;
 import jsinterop.annotations.JsType;
+import jsinterop.base.JsPropertyMap;
 import org.treblereel.gwt.three4g.loaders.managers.LoadingManager;
 import org.treblereel.gwt.three4g.materials.Material;
 import org.treblereel.gwt.three4g.textures.Texture;
@@ -15,8 +16,8 @@ import org.treblereel.gwt.three4g.textures.Texture;
 @JsType(isNative = true, namespace = "THREE")
 public class MaterialLoader extends Loader<MaterialLoader, Material> {
 
-  /** Object holding any textures used by the material. See .setTextures. */
-  public Texture[] textures; // TODO check it
+  /** The textures materials may use, by name. See {@link #setTextures}. */
+  public JsPropertyMap<Texture> textures;
 
   @JsConstructor
   public MaterialLoader() {}
@@ -25,8 +26,11 @@ public class MaterialLoader extends Loader<MaterialLoader, Material> {
   public MaterialLoader(LoadingManager loadingManager) {}
 
   /**
-   * @param textures — object containing any textures used by the material.
-   * @return instance of MaterialLoader
+   * Supplies the textures materials refer to by name. Material JSON does not embed textures, so set
+   * them before loading.
+   *
+   * @param textures the textures, by name
+   * @return this loader
    */
-  public native MaterialLoader setTextures(Texture[] textures);
+  public native MaterialLoader setTextures(JsPropertyMap<Texture> textures);
 }

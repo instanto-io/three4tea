@@ -31,7 +31,7 @@ public class MeshPhongMaterialParameters extends MaterialParameters {
   public Texture aoMap;
 
   /** Intensity of the ambient occlusion effect. Default is 1. Zero is no occlusion effect. */
-  public float aoMapIntensity;
+  public double aoMapIntensity;
 
   /**
    * The texture to create a bump map. The black and white values map to the perceived depth in
@@ -41,7 +41,7 @@ public class MeshPhongMaterialParameters extends MaterialParameters {
   public Texture bumpMap;
 
   /** How much the bump map affects the material. Typical ranges are 0-1. Default is 1. */
-  public float bumpScale;
+  public double bumpScale;
 
   /** Color of the material, by default set to white (0xffffff). */
   public Color color;
@@ -67,13 +67,13 @@ public class MeshPhongMaterialParameters extends MaterialParameters {
    * How much the displacement map affects the mesh (where black is no displacement, and white is
    * maximum displacement). Without a displacement map set, this value is not applied. Default is 1.
    */
-  public float displacementScale;
+  public double displacementScale;
 
   /**
    * The offset of the displacement map's values on the mesh's vertices. Without a displacement map
    * set, this value is not applied. Default is 0.
    */
-  public float displacementBias;
+  public double displacementBias;
 
   /**
    * Emissive (light) color of the material, essentially a solid color unaffected by other lighting.
@@ -89,7 +89,7 @@ public class MeshPhongMaterialParameters extends MaterialParameters {
   public Texture emissiveMap;
 
   /** Intensity of the emissive light. Modulates the emissive color. Default is 1. */
-  public float emissiveIntensity;
+  public double emissiveIntensity;
 
   /** The environment map. Default is null. */
   public CubeTexture envMap;
@@ -101,7 +101,7 @@ public class MeshPhongMaterialParameters extends MaterialParameters {
   public Texture lightMap;
 
   /** Intensity of the baked light. Default is 1. */
-  public float lightMapIntensity;
+  public double lightMapIntensity;
 
   /** The color map. Default is null. The texture map color is modulated by the diffuse .color. */
   public Texture map;
@@ -132,19 +132,19 @@ public class MeshPhongMaterialParameters extends MaterialParameters {
    * How much the environment map affects the surface; also see .combine. The default value is 1 and
    * the valid range is between 0 (no reflections) and 1 (full reflections).
    */
-  public float reflectivity;
+  public double reflectivity;
 
   /**
    * The index of refraction (IOR) of air (approximately 1) divided by the index of refraction of
    * the material. It is used with environment mapping modes CubeRefractionMapping and
    * EquirectangularRefractionMapping. The refraction ratio should not exceed 1. Default is 0.98.
    */
-  public float refractionRatio;
+  public double refractionRatio;
 
   /**
    * How shiny the .specular highlight is; a higher value gives a sharper highlight. Default is 30.
    */
-  public float shininess;
+  public double shininess;
 
   /** Define whether the material uses skinning. Default is false. */
   public boolean skinning;
@@ -187,5 +187,5 @@ public class MeshPhongMaterialParameters extends MaterialParameters {
    * <p>Due to limitations in the ANGLE layer, on Windows platforms linewidth will always be 1
    * regardless of the set value.
    */
-  public float wireframeLinewidth;
+  public double wireframeLinewidth;
 }

@@ -47,7 +47,7 @@ public class MeshLambertMaterial extends Material {
   public Texture aoMap;
 
   /** Intensity of the ambient occlusion effect. Default is 1. Zero is no occlusion effect. */
-  public float aoMapIntensity;
+  public double aoMapIntensity;
 
   /** Color of the material, by default set to white (0xffffff). */
   public Color color;
@@ -74,7 +74,7 @@ public class MeshLambertMaterial extends Material {
   public Texture emissiveMap;
 
   /** Intensity of the emissive light. Modulates the emissive color. Default is 1. */
-  public float emissiveIntensity;
+  public double emissiveIntensity;
 
   /** The environment map. Default is null. */
   public Texture envMap;
@@ -96,29 +96,29 @@ public class MeshLambertMaterial extends Material {
   public Texture lightMap;
 
   /** Intensity of the baked light. Default is 1. */
-  public float lightMapIntensity;
+  public double lightMapIntensity;
 
   /** Sets the color of the points using data from a Texture. */
   public Texture map;
 
   public Texture displacementMap;
-  public float displacementScale;
-  public float displacementBias;
+  public double displacementScale;
+  public double displacementBias;
   public Texture normalMap;
   public int normalMapType;
   public Vector2 normalScale;
   public Texture bumpMap;
-  public float bumpScale;
+  public double bumpScale;
 
   /** How much the environment map affects the surface; also see .combine. */
-  public float reflectivity;
+  public double reflectivity;
 
   /**
    * The index of refraction (IOR) of air (approximately 1) divided by the index of refraction of
    * the material. It is used with environment mapping modes CubeRefractionMapping and
    * EquirectangularRefractionMapping. The refraction ratio should not exceed 1. Default is 0.98.
    */
-  public float refractionRatio;
+  public double refractionRatio;
 
   /** Specular map used by the material. Default is null. */
   public Texture specularMap;
@@ -148,7 +148,7 @@ public class MeshLambertMaterial extends Material {
    * <p>Due to limitations in the ANGLE layer, on Windows platforms linewidth will always be 1
    * regardless of the set value.
    */
-  public float wireframeLinewidth;
+  public double wireframeLinewidth;
 
   @JsConstructor
   public MeshLambertMaterial() {}
@@ -163,15 +163,29 @@ public class MeshLambertMaterial extends Material {
   @JsConstructor
   public MeshLambertMaterial(MeshLambertMaterialParameters params) {}
 
+  /**
+   * Sets the colour from a hex value such as {@code 0x2da6d7}, keeping the same {@link Color}
+   * object.
+   *
+   * @param color the colour as {@code 0xRRGGBB}
+   * @return this material
+   */
   @JsOverlay
   public final MeshLambertMaterial setColor(int color) {
-    this.color = new Color(color);
+    this.color.setHex(color);
     return this;
   }
 
+  /**
+   * Copies {@code color} into this material's colour, so later changes to {@code color} do not
+   * affect the material.
+   *
+   * @param color the colour to copy
+   * @return this material
+   */
   @JsOverlay
   public final MeshLambertMaterial setColor(Color color) {
-    this.color = color;
+    this.color.copy(color);
     return this;
   }
 }

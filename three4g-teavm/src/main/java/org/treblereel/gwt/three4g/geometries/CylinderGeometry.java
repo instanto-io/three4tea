@@ -23,7 +23,8 @@ public class CylinderGeometry extends BufferGeometry<CylinderGeometry> {
    *     Default is 8
    */
   @JsConstructor
-  public CylinderGeometry(float radiusTop, float radiusBottom, float height, int radialSegments) {}
+  public CylinderGeometry(
+      double radiusTop, double radiusBottom, double height, int radialSegments) {}
 
   /**
    * @param radiusTop — Radius of the cylinder at the top. Default is 1.
@@ -34,7 +35,11 @@ public class CylinderGeometry extends BufferGeometry<CylinderGeometry> {
    * @param heightSegments — Number of rows of faces along the height of the cylinder. Default is 1.
    */
   public CylinderGeometry(
-      float radiusTop, float radiusBottom, float height, int radialSegments, int heightSegments) {}
+      double radiusTop,
+      double radiusBottom,
+      double height,
+      int radialSegments,
+      int heightSegments) {}
 
   /**
    * @param radiusTop — Radius of the cylinder at the top. Default is 1.
@@ -47,9 +52,9 @@ public class CylinderGeometry extends BufferGeometry<CylinderGeometry> {
    *     Default is false, meaning capped.
    */
   public CylinderGeometry(
-      float radiusTop,
-      float radiusBottom,
-      float height,
+      double radiusTop,
+      double radiusBottom,
+      double height,
       int radialSegments,
       int heightSegments,
       boolean openEnded) {}
@@ -66,13 +71,13 @@ public class CylinderGeometry extends BufferGeometry<CylinderGeometry> {
    * @param thetaStart — Start angle for first segment, default = 0 (three o'clock position).
    */
   public CylinderGeometry(
-      float radiusTop,
-      float radiusBottom,
-      float height,
+      double radiusTop,
+      double radiusBottom,
+      double height,
       int radialSegments,
       int heightSegments,
       boolean openEnded,
-      float thetaStart) {}
+      double thetaStart) {}
 
   /**
    * @param radiusTop — Radius of the cylinder at the top. Default is 1.
@@ -89,12 +94,12 @@ public class CylinderGeometry extends BufferGeometry<CylinderGeometry> {
    */
   @JsConstructor
   public CylinderGeometry(
-      float radiusTop,
-      float radiusBottom,
-      float height,
+      double radiusTop,
+      double radiusBottom,
+      double height,
       int radialSegments,
       int heightSegments,
       boolean openEnded,
-      float thetaStart,
-      float thetaLength) {}
+      double thetaStart,
+      double thetaLength) {}
 }

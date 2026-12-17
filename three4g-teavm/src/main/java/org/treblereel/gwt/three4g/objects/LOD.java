@@ -5,6 +5,7 @@ import jsinterop.annotations.JsType;
 import org.treblereel.gwt.three4g.cameras.Camera;
 import org.treblereel.gwt.three4g.core.Object3D;
 import org.treblereel.gwt.three4g.core.Raycaster;
+import org.treblereel.gwt.three4g.core.extra.Intersect;
 
 /**
  * Level of Detail - show meshes with more or less geometry based on distance from the camera.
@@ -46,10 +47,10 @@ public class LOD extends Object3D {
    * @param distance - The distance at which to display this level of detail.
    * @return instance of LOD
    */
-  public native LOD addLevel(Object3D object, float distance);
+  public native LOD addLevel(Object3D object, double distance);
 
   /** Removes the level at the supplied distance. */
-  public native void removeLevel(float distance);
+  public native void removeLevel(double distance);
 
   /** Returns the index of the currently active level. */
   public native int getCurrentLevel();
@@ -67,21 +68,19 @@ public class LOD extends Object3D {
   /**
    * Get a reference to the first Object3D (mesh) that is greater than distance.
    *
-   * @param distance as float value
+   * @param distance as double value
    * @return instance of Object3D
    */
-  public native Object3D getObjectForDistance(float distance);
+  public native Object3D getObjectForDistance(double distance);
 
   /**
    * Get intersections between a casted Ray and this LOD. Raycaster.intersectObject will call this
    * method.
    *
-   * @param raycaster instance of Raycaster
-   * @param intersects objects to check
-   * @return array of intersects objects
+   * @param raycaster the raycaster
+   * @param intersects the hits found so far; this method adds its own
    */
-  public native Object[] raycast(
-      Raycaster raycaster, Object[] intersects); // TODO fix method signature
+  public native void raycast(Raycaster raycaster, Intersect[] intersects);
 
   /**
    * Create a JSON structure with details of this LOD object.

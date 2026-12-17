@@ -138,7 +138,7 @@ public class Texture extends EventDispatcher {
    * How much the texture is rotated around the center point, in radians. Postive values are
    * counter-clockwise. Default is 0.
    */
-  public float rotation;
+  public double rotation;
 
   /**
    * Indicates where the center of rotation is. To rotate around the center point set this value to

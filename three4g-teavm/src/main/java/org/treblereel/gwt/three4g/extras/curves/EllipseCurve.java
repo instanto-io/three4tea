@@ -12,21 +12,21 @@ import org.treblereel.gwt.three4g.extras.core.Curve;
 @JsType(isNative = true, namespace = "THREE")
 public class EllipseCurve extends Curve {
 
-  public float aX;
+  public double aX;
 
-  public float aY;
+  public double aY;
 
-  public float xRadius;
+  public double xRadius;
 
-  public float yRadius;
+  public double yRadius;
 
-  public float aStartAngle;
+  public double aStartAngle;
 
-  public float aEndAngle;
+  public double aEndAngle;
 
   public boolean aClockwise;
 
-  public float aRotation;
+  public double aRotation;
 
   /**
    * Used to check whether this or derived classes are ellipses. Default is true.
@@ -49,12 +49,12 @@ public class EllipseCurve extends Curve {
    * @param aClockwise – Whether the ellipse is drawn clockwise. Default is false.
    */
   public EllipseCurve(
-      float aX,
-      float aY,
-      float xRadius,
-      float yRadius,
-      float aStartAngle,
-      float aEndAngle,
+      double aX,
+      double aY,
+      double xRadius,
+      double yRadius,
+      double aStartAngle,
+      double aEndAngle,
       boolean aClockwise) {}
 
   /**
@@ -71,12 +71,12 @@ public class EllipseCurve extends Curve {
    *     positive X axis (optional). Default is 0.
    */
   public EllipseCurve(
-      float aX,
-      float aY,
-      float xRadius,
-      float yRadius,
-      float aStartAngle,
-      float aEndAngle,
+      double aX,
+      double aY,
+      double xRadius,
+      double yRadius,
+      double aStartAngle,
+      double aEndAngle,
       boolean aClockwise,
-      float aRotation) {}
+      double aRotation) {}
 }

@@ -21,12 +21,12 @@ public class CapsuleGeometry extends BufferGeometry<CapsuleGeometry> {
   public CapsuleGeometry() {}
 
   @JsConstructor
-  public CapsuleGeometry(float radius, float height) {}
+  public CapsuleGeometry(double radius, double height) {}
 
   @JsConstructor
-  public CapsuleGeometry(float radius, float height, int capSegments, int radialSegments) {}
+  public CapsuleGeometry(double radius, double height, int capSegments, int radialSegments) {}
 
   @JsConstructor
   public CapsuleGeometry(
-      float radius, float height, int capSegments, int radialSegments, int heightSegments) {}
+      double radius, double height, int capSegments, int radialSegments, int heightSegments) {}
 }

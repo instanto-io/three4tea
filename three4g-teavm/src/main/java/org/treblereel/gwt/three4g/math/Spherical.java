@@ -9,11 +9,11 @@ import jsinterop.annotations.JsType;
 @JsType(isNative = true, namespace = "THREE")
 public class Spherical {
 
-  public float radius;
+  public double radius;
 
-  public float phi;
+  public double phi;
 
-  public float theta;
+  public double theta;
 
   @JsConstructor
   public Spherical() {}
@@ -26,7 +26,7 @@ public class Spherical {
    *     to the origin. Default is 1.0.
    */
   @JsConstructor
-  public Spherical(float radius) {}
+  public Spherical(double radius) {}
 
   /**
    * The poles (phi) are at the positive and negative y axis. The equator (theta) starts at positive
@@ -37,7 +37,7 @@ public class Spherical {
    * @param phi - polar angle from the y (up) axis. Default is 0.
    */
   @JsConstructor
-  public Spherical(float radius, float phi) {}
+  public Spherical(double radius, double phi) {}
 
   /**
    * The poles (phi) are at the positive and negative y axis. The equator (theta) starts at positive
@@ -49,7 +49,7 @@ public class Spherical {
    * @param theta - equator angle around the y (up) axis. Default is 0.
    */
   @JsConstructor
-  public Spherical(float radius, float phi, float theta) {}
+  public Spherical(double radius, double phi, double theta) {}
 
   /**
    * Returns a new plane with the same radius, phi and theta properties as this one.
@@ -76,12 +76,12 @@ public class Spherical {
   /**
    * Sets values of this spherical's radius, phi and theta properties.
    *
-   * @param radius as float
-   * @param phi as float
-   * @param theta as float
+   * @param radius as double
+   * @param phi as double
+   * @param theta as double
    * @return instance of Spherical
    */
-  public native Spherical set(float radius, float phi, float theta);
+  public native Spherical set(double radius, double phi, double theta);
 
   /**
    * Sets values of this spherical's radius, phi and theta properties from the Vector3. The radius
@@ -101,5 +101,5 @@ public class Spherical {
    * @param z - coordinate x
    * @return instance of Spherical
    */
-  public native Spherical setFromCartesianCoords(float x, float y, float z);
+  public native Spherical setFromCartesianCoords(double x, double y, double z);
 }

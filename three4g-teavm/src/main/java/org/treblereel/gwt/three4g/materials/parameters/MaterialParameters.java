@@ -16,7 +16,7 @@ public class MaterialParameters {
    * Sets the alpha value to be used when running an alpha test. The material will not be renderered
    * if the opacity is lower than this value. Default is 0.
    */
-  public float alphaTest;
+  public double alphaTest;
 
   /**
    * Blending destination. Default is OneMinusSrcAlphaFactor. See the destination factors constants
@@ -144,7 +144,7 @@ public class MaterialParameters {
    * not set to true, the material will remain fully opaque and this value will only affect its
    * color. Default is 1.0.
    */
-  public float opacity;
+  public double opacity;
 
   /**
    * Whether to use polygon offset. Default is false. This corresponds to the GL_POLYGON_OFFSET_FILL
@@ -207,11 +207,8 @@ public class MaterialParameters {
    */
   public String uuid;
 
-  /**
-   * Defines whether vertex coloring is used. Default is NoColors. Other options are VertexColors
-   * and FaceColors.
-   */
-  public int vertexColors;
+  /** Whether the geometry's {@code color} attribute colours the vertices. Default is false. */
+  public boolean vertexColors;
 
   /**
    * Defines whether precomputed vertex tangents, which must be provided in a vec4 "tangent"

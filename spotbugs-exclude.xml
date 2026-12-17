@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Copyright 2026 Carl Stainton
+    SPDX-License-Identifier: Apache-2.0
+
+    The bindings declare JavaScript objects, not Java classes. A native JsType has public,
+    mutable fields named as three.js names them, methods such as equals(Vector3) and clone()
+    that are the JavaScript methods, and properties redeclared where three.js documents them
+    again. These patterns describe that shape, not defects, so they are not reported for the
+    binding packages. Every other pattern, and every pattern elsewhere, still is.
+-->
+<FindBugsFilter>
+  <Match>
+    <Package name="~org\.treblereel\.gwt\.three4g(\..*)?"/>
+    <Bug pattern="UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD,URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD,MS_SHOULD_BE_FINAL,PA_PUBLIC_PRIMITIVE_ATTRIBUTE,RI_REDUNDANT_INTERFACES,NM_FIELD_NAMING_CONVENTION,NM_METHOD_NAMING_CONVENTION,NM_CLASS_NAMING_CONVENTION,MF_CLASS_MASKS_FIELD,CN_IMPLEMENTS_CLONE_BUT_NOT_CLONEABLE,HE_EQUALS_USE_HASHCODE,EQ_SELF_USE_OBJECT"/>
+  </Match>
+  <!-- ThreeResources keeps the one import of three.js in static fields. Browser code runs on a
+       single thread, so the lazy initialisation cannot race. -->
+  <Match>
+    <Class name="org.treblereel.gwt.three4g.ThreeResources"/>
+    <Bug pattern="LI_LAZY_INIT_STATIC"/>
+  </Match>
+</FindBugsFilter>

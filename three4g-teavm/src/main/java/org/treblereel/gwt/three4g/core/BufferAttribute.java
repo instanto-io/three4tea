@@ -108,7 +108,7 @@ public class BufferAttribute<T extends BufferAttribute> {
   /** Copies a double array into {@link #array}. */
   public native T copyArray(double[] array);
 
-  /** Copies a float array into {@link #array}. */
+  /** Copies a double array into {@link #array}. */
   public native T copyArray(float[] array);
 
   /** Copies a JavaScript array into {@link #array}. */

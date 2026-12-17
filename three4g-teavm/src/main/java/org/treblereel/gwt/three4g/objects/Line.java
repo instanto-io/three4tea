@@ -54,7 +54,7 @@ public class Line extends Object3D {
    * vertex in the geometry, the method calculates the cumulative length from the current point to
    * the very beginning of the line.
    *
-   * @return float
+   * @return double
    */
   public native Line computeLineDistances();
 

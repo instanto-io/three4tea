@@ -45,14 +45,14 @@ public class DirectionalLightHelper extends Object3D {
    * @param light-- The light to be visualized.
    * @param size -- (optional) dimensions of the plane. Default is 1.
    */
-  public DirectionalLightHelper(DirectionalLight light, int size) {}
+  public DirectionalLightHelper(DirectionalLight light, double size) {}
 
   /**
    * @param light-- The light to be visualized.
    * @param size -- (optional) dimensions of the plane. Default is 1.
    * @param color -- (optional) if this is not the set the helper will take the color of the light.
    */
-  public DirectionalLightHelper(DirectionalLight light, int size, int color) {}
+  public DirectionalLightHelper(DirectionalLight light, double size, int color) {}
 
   /** Dispose of the directionalLightHelper. */
   public native void dispose();

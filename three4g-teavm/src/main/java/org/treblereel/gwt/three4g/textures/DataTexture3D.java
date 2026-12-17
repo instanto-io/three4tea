@@ -18,5 +18,5 @@ public class DataTexture3D extends Texture {
    */
   public boolean isDataTexture3D;
 
-  public DataTexture3D(ArrayBufferView data, float width, float height, float depth) {}
+  public DataTexture3D(ArrayBufferView data, double width, double height, double depth) {}
 }

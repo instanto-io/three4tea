@@ -26,21 +26,21 @@ public class Quaternion {
    *
    * <p>Changing this property will result in onChangeCallback being called.
    */
-  public float x, y, z, w;
+  public double x, y, z, w;
 
   @JsConstructor
   public Quaternion() {}
 
   @JsConstructor
-  public Quaternion(float x, float y, float z, float w) {}
+  public Quaternion(double x, double y, double z, double w) {}
 
   /**
    * Returns the angle between this quaternion and quaternion q in radians.
    *
    * @param q in radians.
-   * @return float value
+   * @return double value
    */
-  public native float angleTo(Quaternion q);
+  public native double angleTo(Quaternion q);
 
   /**
    * Returns a new Quaternion with the same x and y values as this one.
@@ -66,6 +66,11 @@ public class Quaternion {
   public native Quaternion copy(Quaternion quaternion);
 
   /**
+   * Returns whether the other value has the same components as this one.
+   *
+   * <p>This is three.js's own comparison. It does not override {@link Object#equals(Object)}, which
+   * still compares identity, so call it with this type, not {@code Object}.
+   *
    * @param quaternion - Quaternion that this quaternion will be compared to.
    * @return boolean
    */
@@ -75,9 +80,9 @@ public class Quaternion {
    * Calculates the dot product of quaternions v and this one.
    *
    * @param quaternion Quaternion
-   * @return float
+   * @return double
    */
-  public native float dot(Quaternion quaternion);
+  public native double dot(Quaternion quaternion);
 
   /**
    * Sets this quaternion's x, y, z and w properties from an array.
@@ -94,7 +99,7 @@ public class Quaternion {
    * @param offset - (optional) offset into the array. Default is 0.
    * @return Quaternion
    */
-  public native Quaternion fromArray(float[] array, float offset);
+  public native Quaternion fromArray(float[] array, double offset);
 
   /**
    * Sets this quaternion's x, y, z and w properties from an array.
@@ -111,7 +116,7 @@ public class Quaternion {
    * @param offset - (optional) offset into the array. Default is 0.
    * @return Quaternion
    */
-  public native Quaternion fromArray(JsArrayLike array, float offset);
+  public native Quaternion fromArray(JsArrayLike array, double offset);
 
   /**
    * Inverts this quaternion - calculate the conjugate and then normalizes the result.
@@ -124,18 +129,18 @@ public class Quaternion {
    * Computes the Euclidean length (straight-line length) of this quaternion, considered as a 4
    * dimensional vector.
    *
-   * @return float
+   * @return double
    */
-  public native float length();
+  public native double length();
 
   /**
    * Computes the Euclidean length (straight-line length) of this quaternion, considered as a 4
    * dimensional vector. This can be useful if you are comparing the lengths of two quaternions, as
    * this is a slightly more efficient calculation than length().
    *
-   * @return float
+   * @return double
    */
-  public native float lengthSq();
+  public native double lengthSq();
 
   /**
    * Normalizes this quaternion - that is, calculated the quaternion that performs the same rotation
@@ -178,7 +183,7 @@ public class Quaternion {
    * @param step - The angular step in radians.
    * @return instance of Quaternion
    */
-  public native Quaternion rotateTowards(Quaternion q, float step);
+  public native Quaternion rotateTowards(Quaternion q, double step);
 
   /**
    * Handles the spherical linear interpolation between quaternions. t represents the amount of
@@ -190,7 +195,7 @@ public class Quaternion {
    * @param t - interpolation factor in the closed interval [0, 1].
    * @return instance of Quaternion
    */
-  public native Quaternion slerp(Quaternion qb, float t);
+  public native Quaternion slerp(Quaternion qb, double t);
 
   /**
    * Sets the x, y and z components of this quaternion.
@@ -201,7 +206,7 @@ public class Quaternion {
    * @param w components
    * @return instance of Quaternion
    */
-  public native Quaternion set(float x, float y, float z, float w);
+  public native Quaternion set(double x, double y, double z, double w);
 
   /**
    * Sets this quaternion from rotation specified by axis and angle. Adapted from the method here.
@@ -211,7 +216,7 @@ public class Quaternion {
    * @param angle is in radians
    * @return instance of Quaternion
    */
-  public native Quaternion setFromAxisAngle(Vector3 axis, float angle);
+  public native Quaternion setFromAxisAngle(Vector3 axis, double angle);
 
   /**
    * Applies euler transform to this vector by converting the Euler object to a Quaternion and
@@ -254,7 +259,7 @@ public class Quaternion {
       float[] dst, int dstOffset, float[] src0, int srcOffset0, float[] src1, int srcOffset1);
 
   /** Spherically interpolates between two quaternions into this one. */
-  public native Quaternion slerpQuaternions(Quaternion qa, Quaternion qb, float t);
+  public native Quaternion slerpQuaternions(Quaternion qa, Quaternion qb, double t);
 
   /** Converts this quaternion to three.js JSON format. */
   public native String toJSON();
@@ -297,7 +302,7 @@ public class Quaternion {
    * @param t - interpolation factor in the closed interval [0, 1].
    * @return instance of Quaternion
    */
-  public native Quaternion slerp(Quaternion qStart, Quaternion qEnd, Quaternion qTarget, float t);
+  public native Quaternion slerp(Quaternion qStart, Quaternion qEnd, Quaternion qTarget, double t);
 
   /**
    * Like the static slerp method above, but operates directly on flat arrays of numbers.
@@ -317,5 +322,5 @@ public class Quaternion {
       int srcOffset0,
       float[] src1,
       int srcOffset1,
-      float t);
+      double t);
 }

@@ -36,7 +36,7 @@ public class SphericalHarmonics3 {
    * @param sh - The SH to add.
    * @param scale - The scale factor.
    */
-  public native void addScaledSH(SphericalHarmonics3 sh, float scale);
+  public native void addScaledSH(SphericalHarmonics3 sh, double scale);
 
   /**
    * @return Returns a new instance of SphericalHarmonics3 with equal coefficients.
@@ -82,7 +82,7 @@ public class SphericalHarmonics3 {
    * @param alpha - The alpha factor.
    * @return Linear interpolates between the given SH and this instance by the given alpha factor.
    */
-  public native SphericalHarmonics3 lerp(SphericalHarmonics3 sh, float alpha);
+  public native SphericalHarmonics3 lerp(SphericalHarmonics3 sh, double alpha);
 
   /**
    * Scales this SH by the given scale factor.
@@ -90,7 +90,7 @@ public class SphericalHarmonics3 {
    * @param scale - The scale factor.
    * @return instance of SphericalHarmonics3.
    */
-  public native SphericalHarmonics3 scale(float scale);
+  public native SphericalHarmonics3 scale(double scale);
 
   /**
    * @param coefficients - An array of SH coefficients.

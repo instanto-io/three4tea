@@ -1,11 +1,12 @@
 # Unity asset transformation
 
-How Unity content becomes a three4tea asset: an offline export to glTF/GLB, a
-small metadata manifest, and the runtime `GLTFLoader` binding.
+How to show Unity content in a three4tea page. You export it from the Unity
+Editor to glTF, the standard file format for 3D models, as a single binary
+`.glb` file. The page then loads that file with the `GLTFLoader` binding.
 
-The application never parses Unity files at runtime. Unity scenes, prefabs and
-materials are converted before deployment, and the browser only sees glTF 2.0
-plus the manifest.
+The browser never reads Unity files. Unity scenes, prefabs and materials are
+converted before deployment; the page sees only the GLB, and optionally a small
+JSON manifest describing it.
 
 ## Pipeline
 
@@ -156,9 +157,8 @@ Field notes:
 - `extensions` lists required glTF extensions so the loader can reject
   unsupported assets early.
 
-A future `UnityAssetLoader` will read this manifest, load the requested LOD,
-attach collider/anchor metadata and expose the result as an `Object3D`. Until
-then, load the GLB directly with `GLTFLoader`.
+three4tea does not read the manifest for you: your application reads it, picks
+the GLB to load and uses the anchors and colliders as it needs.
 
 ## Runtime loading
 
@@ -166,6 +166,7 @@ then, load the GLB directly with `GLTFLoader`.
 as an addon:
 
 ```java
+Scene scene = new Scene();
 ThreeResources.whenReady(
     ThreeResources.DEFAULT_BASE_URL,
     List.of(OrbitControls.MODULE, GLTFLoader.MODULE),
@@ -182,7 +183,8 @@ ThreeResources.whenReady(
     message -> DomGlobal.console.error(message));
 ```
 
-The result exposes `scene`, `scenes`, `animations`, `cameras`, `asset`, `parser`
+The [`three4g-gltf`](three4g-gltf) demo is a complete example, including
+playing the model's animation. The result exposes `scene`, `scenes`, `animations`, `cameras`, `asset`, `parser`
 and `userData`. Animation playback uses the existing `AnimationMixer` and
 `AnimationAction` bindings.
 
@@ -219,10 +221,3 @@ For each asset:
 - Some Unity texture channel conventions need explicit conversion.
 - Very large scenes should be split into streamed assets rather than one GLB.
 
-## Next steps
-
-1. Export one representative Unity prefab to GLB and add it as a fixture.
-2. Record the actual generator string, material conversions and asset size.
-3. Compare orientation, materials and animation against Unity screenshots.
-4. Add the `UnityAssetLoader` manifest reader.
-5. Add KTX2 and meshopt bindings if asset size requires them.

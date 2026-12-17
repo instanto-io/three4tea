@@ -40,13 +40,13 @@ public class MeshDepthMaterial extends Material {
    * How much the displacement map affects the mesh (where black is no displacement, and white is
    * maximum displacement). Without a displacement map set, this value is not applied. Default is 1.
    */
-  public float displacementScale;
+  public double displacementScale;
 
   /**
    * The offset of the displacement map's values on the mesh's vertices. Without a displacement map
    * set, this value is not applied. Default is 0.
    */
-  public float displacementBias;
+  public double displacementBias;
 
   /** Whether the material is affected by fog. Default is false. */
   public boolean fog;
@@ -70,7 +70,7 @@ public class MeshDepthMaterial extends Material {
    * <p>Due to limitations in the ANGLE layer, on Windows platforms linewidth will always be 1
    * regardless of the set value.
    */
-  public float wireframeLinewidth;
+  public double wireframeLinewidth;
 
   @JsConstructor
   public MeshDepthMaterial() {}

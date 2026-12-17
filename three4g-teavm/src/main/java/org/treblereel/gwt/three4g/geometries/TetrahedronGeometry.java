@@ -19,5 +19,5 @@ public class TetrahedronGeometry extends BufferGeometry<TetrahedronGeometry> {
    * @param detail — Default is 0. Setting this to a value greater than 0 adds vertices making it no
    *     longer a tetrahedron.
    */
-  public TetrahedronGeometry(float radius, int detail) {}
+  public TetrahedronGeometry(double radius, int detail) {}
 }
