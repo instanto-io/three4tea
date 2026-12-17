@@ -7,6 +7,7 @@ package org.treblereel.gwt.three4g.extensions.controls;
 
 import elemental2.dom.HTMLElement;
 import jsinterop.annotations.JsConstructor;
+import jsinterop.annotations.JsMethod;
 import jsinterop.annotations.JsOverlay;
 import jsinterop.annotations.JsType;
 import org.treblereel.gwt.three4g.cameras.Camera;
@@ -139,4 +140,20 @@ public class OrbitControls extends Controls {
 
   /** Returns to the state last saved. */
   public native void reset();
+
+  /**
+   * Applies the input since the last call, like {@link #update()}, and returns whether the camera
+   * moved or zoomed. With damping enabled the camera keeps moving after the input ends; call this
+   * every frame until it returns false.
+   */
+  @JsMethod(name = "update")
+  public native boolean updateChanged();
+
+  /**
+   * As {@link #updateChanged()}, for controls that move over time.
+   *
+   * @param deltaTime seconds since the last call
+   */
+  @JsMethod(name = "update")
+  public native boolean updateChanged(double deltaTime);
 }
