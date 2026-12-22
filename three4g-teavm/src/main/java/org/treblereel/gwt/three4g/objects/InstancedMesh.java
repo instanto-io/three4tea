@@ -72,6 +72,7 @@ public class InstancedMesh extends Mesh {
   public native void setMorphAt(int index, Object morph);
 
   /** Updates the morph targets. */
+  @Override
   public native void updateMorphTargets();
 
   /** Performs a raycast against all instances. */

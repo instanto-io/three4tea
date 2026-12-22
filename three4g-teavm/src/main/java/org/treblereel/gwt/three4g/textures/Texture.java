@@ -251,11 +251,6 @@ public class Texture extends EventDispatcher {
       int anisotropy,
       String colorSpace) {}
 
-  /**
-   * Readonly - unique number for this texture instance.
-   *
-   * @return id - unique number for this texture instance.
-   */
   /** Returns the texture's {@link #id}. */
   @JsOverlay
   public final int getId() {
@@ -292,6 +287,7 @@ public class Texture extends EventDispatcher {
    *
    * @return JSON String
    */
+  @Override
   public native String toJSON();
 
   /**

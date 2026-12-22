@@ -120,5 +120,6 @@ public class ShaderMaterial extends Material {
    *
    * @return ShaderMaterial
    */
+  @Override
   public native ShaderMaterial clone();
 }

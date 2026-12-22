@@ -74,6 +74,7 @@ public class Scene extends Object3D {
    *
    * @return to JSON String
    */
+  @Override
   public native String toJSON();
 
   /** Return the scene data in JSON format using the supplied metadata. */

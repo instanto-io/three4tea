@@ -49,7 +49,7 @@ public final class ThreeApiAudit {
       Pattern.compile("\\n\\s+(?:static |async |get |set )?(\\w+)\\s*\\(");
   private static final Pattern THIS_FIELD = Pattern.compile("this\\.(\\w+)\\s*=[^=]");
   private static final Pattern PROTOTYPE_FIELD =
-      Pattern.compile("(?:this|\\w+)\\.prototype\\.(\\w+)\\s*=[^=]");
+      Pattern.compile("\\w+\\.prototype\\.(\\w+)\\s*=[^=]");
   private static final Pattern DEFINED_FIELD =
       Pattern.compile("Object\\.defineProperty\\(\\s*this\\s*,\\s*'(\\w+)'");
   private static final Pattern CLASS_FIELD = Pattern.compile("\\n\\s+(?:static )?(\\w+)\\s*=[^=]");
@@ -62,7 +62,7 @@ public final class ThreeApiAudit {
   private static final Pattern NESTED_TYPE = Pattern.compile("\\n\\s+(?:public )?static class ");
   private static final Pattern DECLARATION =
       Pattern.compile(
-          "((?:\\s*@\\w+(?:\\([^)]*\\))?)*)\\s*\\n\\s+public "
+          "((?:\\s*@\\w+(?:\\([^)]*\\))?)*+)\\s*\\n\\s+public "
               + "(?!static class|class|interface|enum)(?:static )?(?:final )?(?:native )?"
               + "(?:<[^>]+> )?([\\w<>\\[\\],.? ]+?) (\\w+)\\s*[(;=]");
   private static final Pattern BEAN_NAME = Pattern.compile("^(get|set|is)([A-Z]\\w*)");

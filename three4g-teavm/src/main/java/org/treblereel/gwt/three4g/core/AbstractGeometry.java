@@ -128,6 +128,7 @@ public class AbstractGeometry<T> extends EventDispatcher {
   public native T scale(double x, double y, double z);
 
   /** Converts the geometry to three.js JSON format. */
+  @Override
   public native String toJSON();
 
   /** Converts the geometry to three.js JSON format using the supplied metadata. */

@@ -26,6 +26,7 @@ public class PositionalAudio extends Audio {
    *
    * @return PannerNode
    */
+  @Override
   public native PannerNode getOutput();
 
   /**

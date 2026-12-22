@@ -57,6 +57,7 @@ public class Sprite extends Object3D {
    *
    * @return instance of Sprite
    */
+  @Override
   public native Sprite clone();
 
   /**

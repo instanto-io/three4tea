@@ -27,7 +27,7 @@
     <sonar.sources>src/main/java</sonar.sources>
     <!-- The bindings declare JavaScript objects, so the rules below describe their required shape,
          not defects. They stay active for every other module. -->
-    <sonar.issue.ignore.multicriteria>b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13</sonar.issue.ignore.multicriteria>
+    <sonar.issue.ignore.multicriteria>b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15,b16,b17,b18</sonar.issue.ignore.multicriteria>
     <!-- Public static fields are the JavaScript globals and properties three.js reads and writes. -->
     <sonar.issue.ignore.multicriteria.b1.ruleKey>java:S1444</sonar.issue.ignore.multicriteria.b1.ruleKey>
     <sonar.issue.ignore.multicriteria.b1.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b1.resourceKey>
@@ -67,6 +67,21 @@
     <!-- Several JavaScript properties share one declaration, as three4g wrote them. -->
     <sonar.issue.ignore.multicriteria.b13.ruleKey>java:S1659</sonar.issue.ignore.multicriteria.b13.ruleKey>
     <sonar.issue.ignore.multicriteria.b13.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b13.resourceKey>
+    <!-- Constructors and callbacks have no Java body; three.js runs the real one. -->
+    <sonar.issue.ignore.multicriteria.b14.ruleKey>java:S1186</sonar.issue.ignore.multicriteria.b14.ruleKey>
+    <sonar.issue.ignore.multicriteria.b14.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b14.resourceKey>
+    <!-- The class hierarchy is three.js's own. -->
+    <sonar.issue.ignore.multicriteria.b15.ruleKey>java:S110</sonar.issue.ignore.multicriteria.b15.ruleKey>
+    <sonar.issue.ignore.multicriteria.b15.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b15.resourceKey>
+    <!-- Parameter lists follow three.js. -->
+    <sonar.issue.ignore.multicriteria.b16.ruleKey>java:S107</sonar.issue.ignore.multicriteria.b16.ruleKey>
+    <sonar.issue.ignore.multicriteria.b16.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b16.resourceKey>
+    <!-- Classes with only static members are three.js namespaces, for example MathUtils. -->
+    <sonar.issue.ignore.multicriteria.b17.ruleKey>java:S1118</sonar.issue.ignore.multicriteria.b17.ruleKey>
+    <sonar.issue.ignore.multicriteria.b17.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b17.resourceKey>
+    <!-- three.js exports both spellings, for example LinearMipMapLinearFilter. -->
+    <sonar.issue.ignore.multicriteria.b18.ruleKey>java:S1845</sonar.issue.ignore.multicriteria.b18.ruleKey>
+    <sonar.issue.ignore.multicriteria.b18.resourceKey>src/main/java/org/treblereel/**/*.java</sonar.issue.ignore.multicriteria.b18.resourceKey>
   </properties>
 
   <dependencies>

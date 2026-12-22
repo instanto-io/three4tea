@@ -456,6 +456,7 @@ public class Object3D extends EventDispatcher {
    *
    * @return JSON String
    */
+  @Override
   public native String toJSON();
 
   /**

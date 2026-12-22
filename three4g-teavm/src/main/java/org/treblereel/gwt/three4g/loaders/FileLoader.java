@@ -62,5 +62,6 @@ public class FileLoader extends Loader<FileLoader, File> {
    * @param value if true, use credentials
    * @return instance of FileLoader
    */
+  @Override
   public native FileLoader setWithCredentials(boolean value);
 }
