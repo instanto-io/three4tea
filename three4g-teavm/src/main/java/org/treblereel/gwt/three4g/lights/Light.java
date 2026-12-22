@@ -75,5 +75,6 @@ public class Light extends Object3D {
    *
    * @return JSON
    */
+  @Override
   public native String toJSON();
 }

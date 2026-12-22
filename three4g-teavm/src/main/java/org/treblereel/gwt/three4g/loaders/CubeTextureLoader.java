@@ -59,7 +59,7 @@ public class CubeTextureLoader extends Loader<CubeTextureLoader, CubeTexture> {
    *     receives the error as an argument.
    */
   public native void load(
-      String url[],
+      String[] url,
       OnLoadCallback<CubeTexture> onLoad,
       OnProgressCallback onProgress,
       OnErrorCallback onError);

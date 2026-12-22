@@ -188,5 +188,6 @@ public class PerspectiveCamera extends Camera {
    *
    * @return String
    */
+  @Override
   public native String toJSON();
 }

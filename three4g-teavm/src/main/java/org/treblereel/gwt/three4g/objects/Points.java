@@ -72,5 +72,6 @@ public class Points extends Object3D {
    *
    * @return Points
    */
+  @Override
   public native Points clone();
 }

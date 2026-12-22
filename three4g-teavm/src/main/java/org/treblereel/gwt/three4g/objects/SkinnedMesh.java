@@ -64,6 +64,7 @@ public class SkinnedMesh extends Mesh {
    *
    * @return instance of SkinnedMesh
    */
+  @Override
   public native SkinnedMesh clone();
 
   /** Computes the bounding box, taking the current pose into account. */
@@ -76,6 +77,7 @@ public class SkinnedMesh extends Mesh {
   public native SkinnedMesh copy(SkinnedMesh mesh, boolean recursive);
 
   /** Writes the vertex position at the supplied index into the target. */
+  @Override
   public native Vector3 getVertexPosition(int index, Vector3 target);
 
   /** Applies the bone transform associated with the supplied index to a position. */
@@ -88,8 +90,10 @@ public class SkinnedMesh extends Mesh {
   public native void pose();
 
   /** Updates the MatrixWorld. */
+  @Override
   public native void updateMatrixWorld();
 
   /** Updates the MatrixWorld. */
+  @Override
   public native void updateMatrixWorld(boolean force);
 }

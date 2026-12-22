@@ -63,6 +63,7 @@ public class LOD extends Object3D {
    *
    * @return instance of LOD
    */
+  @Override
   public native LOD clone();
 
   /**
@@ -87,6 +88,7 @@ public class LOD extends Object3D {
    *
    * @return JSON String
    */
+  @Override
   public native String toJSON();
 
   /**

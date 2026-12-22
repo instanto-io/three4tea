@@ -21,5 +21,6 @@ public class InstancedBufferGeometry extends BufferGeometry {
    *
    * @return String
    */
+  @Override
   public native String toJSON();
 }

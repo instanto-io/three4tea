@@ -79,5 +79,6 @@ public class Line extends Object3D {
    *
    * @return Line
    */
+  @Override
   public native Line clone();
 }

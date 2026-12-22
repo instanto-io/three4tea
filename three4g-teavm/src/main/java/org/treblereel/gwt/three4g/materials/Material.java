@@ -312,6 +312,7 @@ public class Material extends EventDispatcher {
    *
    * @return String
    */
+  @Override
   public native String toJSON();
 
   /**
@@ -320,5 +321,6 @@ public class Material extends EventDispatcher {
    * @param meta -- object containing metadata such as textures or images for the material.
    * @return String
    */
+  @Override
   public native String toJSON(String meta);
 }

@@ -45,6 +45,7 @@ public class Camera extends Object3D {
    *
    * @return Camera
    */
+  @Override
   public native Camera clone();
 
   /**
@@ -62,5 +63,6 @@ public class Camera extends Object3D {
    * @param target — the result will be copied into this Vector3.
    * @return Vector3
    */
+  @Override
   public native Vector3 getWorldDirection(Vector3 target);
 }

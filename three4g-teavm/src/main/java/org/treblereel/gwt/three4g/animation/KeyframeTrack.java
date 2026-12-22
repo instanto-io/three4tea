@@ -168,13 +168,13 @@ public class KeyframeTrack {
   @JsMethod(name = "InterpolantFactoryMethodSmooth")
   public native CubicInterpolant InterpolantFactoryMethodSmooth(Float32Array result);
 
+  /** Returns a copy of this track. */
+  public native KeyframeTrack clone();
+
   /**
    * Removes equivalent sequential keys, which are common in morph target sequences. Called
    * automatically by the constructor.
    */
-  /** Returns a copy of this track. */
-  public native KeyframeTrack clone();
-
   public native void optimize();
 
   /**

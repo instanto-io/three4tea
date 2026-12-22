@@ -44,5 +44,6 @@ public class TubeGeometry extends BufferGeometry<TubeGeometry> {
    *
    * @return JSON String
    */
+  @Override
   public native String toJSON();
 }

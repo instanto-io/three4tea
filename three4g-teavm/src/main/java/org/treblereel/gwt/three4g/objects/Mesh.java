@@ -80,6 +80,7 @@ public class Mesh extends Object3D {
    *
    * @return Mesh
    */
+  @Override
   public native Mesh clone();
 
   /** Copies another mesh into this one, optionally including its children. */

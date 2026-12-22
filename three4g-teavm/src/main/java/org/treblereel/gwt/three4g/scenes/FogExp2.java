@@ -35,6 +35,7 @@ public class FogExp2 extends Fog {
    *
    * @return instance of FogExp2
    */
+  @Override
   public native FogExp2 clone();
 
   /**
@@ -42,5 +43,6 @@ public class FogExp2 extends Fog {
    *
    * @return JSON String
    */
+  @Override
   public native String toJSON();
 }

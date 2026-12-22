@@ -60,15 +60,15 @@ public class Color extends PropertyHolder {
   @JsConstructor
   public Color(double r, double g, double b) {}
 
+  /** Multiplies this colour's RGB components by a Matrix3. */
+  public native Color applyMatrix3(Matrix3 matrix3);
+
   /**
    * Adds the RGB values of color to the RGB values of this color.
    *
    * @param color Color
    * @return Color
    */
-  /** Multiplies this colour's RGB components by a Matrix3. */
-  public native Color applyMatrix3(Matrix3 matrix3);
-
   public native Color add(Color color);
 
   /**
@@ -147,15 +147,15 @@ public class Color extends PropertyHolder {
    */
   public native boolean equals(Color color);
 
+  /** Sets this colour from a buffer attribute's components. */
+  public native Color fromBufferAttribute(BufferAttribute attribute, int index);
+
   /**
    * Sets this color's components based on an array formatted like [ r, g, b ].
    *
    * @param array - Array of floats in the form [ r, g, b ].
    * @return Color
    */
-  /** Sets this colour from a buffer attribute's components. */
-  public native Color fromBufferAttribute(BufferAttribute attribute, int index);
-
   public native Color fromArray(float[] array);
 
   /**
@@ -372,5 +372,6 @@ public class Color extends PropertyHolder {
   public native float[] toArray(JsArrayLike array, int offset);
 
   /** Converts this colour to three.js JSON format. */
+  @Override
   public native String toJSON();
 }

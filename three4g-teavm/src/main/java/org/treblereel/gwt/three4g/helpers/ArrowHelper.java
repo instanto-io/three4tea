@@ -44,6 +44,7 @@ public class ArrowHelper extends Object3D {
    *
    * @return instance of ArrowHelper
    */
+  @Override
   public native ArrowHelper clone();
 
   /**

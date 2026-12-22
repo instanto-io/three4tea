@@ -47,5 +47,6 @@ public class PlaneHelper extends LineSegments {
    * This overrides the method in the base Object3D class so that it also updates the wireframe box
    * to the extent of the .box property.
    */
+  @Override
   public native void updateMatrixWorld(boolean force);
 }

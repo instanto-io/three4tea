@@ -90,5 +90,6 @@ public class OrthographicCamera extends Camera {
   /**
    * @return the camera's data in JSON format.
    */
+  @Override
   public native String toJSON();
 }

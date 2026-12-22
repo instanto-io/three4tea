@@ -203,11 +203,6 @@ public class Matrix3 implements Matrix {
    */
   public native float[] toArray(float[] array, int offset);
 
-  /**
-   * Transposes this matrix.
-   *
-   * @return instance of Matrix3
-   */
   /** Extracts the basis vectors from this matrix into the supplied column vectors. */
   public native Matrix3 extractBasis(Vector3 xAxis, Vector3 yAxis, Vector3 zAxis);
 
@@ -226,6 +221,11 @@ public class Matrix3 implements Matrix {
   /** Post-multiplies this matrix by a translation matrix. */
   public native Matrix3 translate(double x, double y);
 
+  /**
+   * Transposes this matrix.
+   *
+   * @return instance of Matrix3
+   */
   public native Matrix3 transpose();
 
   /**

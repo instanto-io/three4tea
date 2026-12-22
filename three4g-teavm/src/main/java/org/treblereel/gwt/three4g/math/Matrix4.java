@@ -401,6 +401,9 @@ public class Matrix4 implements Matrix {
       double n43,
       double n44);
 
+  /** Sets the upper-left 3x3 of this matrix from a Matrix3. */
+  public native Matrix4 setFromMatrix3(Matrix3 matrix3);
+
   /**
    * Sets the position component for this matrix from vector v, without affecting the rest of the
    * matrix - i.e. if the matrix is currently: a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p
@@ -412,9 +415,6 @@ public class Matrix4 implements Matrix {
    * @param v Vector3
    * @return instance of Matrix4
    */
-  /** Sets the upper-left 3x3 of this matrix from a Matrix3. */
-  public native Matrix4 setFromMatrix3(Matrix3 matrix3);
-
   public native Matrix4 setPosition(Vector3 v);
 
   /**
